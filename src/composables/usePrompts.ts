@@ -29,14 +29,15 @@ export function usePrompts() {
 
   const prompts = useCollection<Prompt>(promptsQuery)
 
-  async function createPrompt(): Promise<string> {
+  async function createPrompt(folderId: string | null = null): Promise<string> {
     if (!user.value) throw new Error('Not authenticated')
     const ref = await addDoc(collection(db, 'prompts'), {
       userId: user.value.uid,
-      folderId: null,
+      folderId,
       title: 'Nuovo prompt',
       content: '',
       tags: [],
+      variableValues: {},
       isFavorite: false,
       isPinned: false,
       isArchived: false,

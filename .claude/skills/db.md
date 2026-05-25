@@ -32,6 +32,7 @@ interface Prompt {
   title: string
   content: string
   tags: string[]
+  variableValues: Record<string, string>
   isFavorite: boolean
   isPinned: boolean
   isArchived: boolean

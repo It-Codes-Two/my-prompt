@@ -45,3 +45,17 @@ html, body {
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
 }
+
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  label:has(input[type="checkbox"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}

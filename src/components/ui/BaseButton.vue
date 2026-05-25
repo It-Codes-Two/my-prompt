@@ -3,7 +3,7 @@
     :type="type ?? 'button'"
     :disabled="disabled || loading"
     :class="[
-      'w-full flex items-center justify-center gap-2 rounded-[var(--radius-sm)] border text-sm font-medium cursor-pointer transition-all disabled:opacity-50 disabled:cursor-default',
+      'w-full flex items-center justify-center gap-2 rounded-[var(--radius-sm)] border text-sm font-medium cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed',
       size === 'auth' ? 'py-3 px-4' : 'py-2.5 px-4',
       variant === 'primary'
         ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-semibold hover:brightness-110'
