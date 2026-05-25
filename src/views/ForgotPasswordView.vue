@@ -47,7 +47,9 @@
       <!-- Step 2: success -->
       <template v-else>
         <div class="text-center py-4">
-          <div class="w-14 h-14 rounded-full bg-[var(--success-bg)] inline-grid place-items-center text-[28px] mb-4">✓</div>
+          <div class="w-14 h-14 rounded-full bg-[var(--success-bg)] inline-grid place-items-center mb-4">
+            <CheckCircle :size="28" class="text-[var(--success)] shrink-0" />
+          </div>
           <h2 class="text-lg font-semibold mb-1">Email inviata</h2>
           <p class="text-[13px] text-[var(--muted)] mb-6">
             Controlla la tua casella di posta a <strong class="text-[var(--fg)]">{{ email }}</strong>
@@ -61,7 +63,10 @@
 
       <!-- Back link -->
       <p class="text-center mt-5 text-[13px] text-[var(--fg-secondary)]">
-        <RouterLink to="/login" class="text-[var(--accent)] hover:underline">← Torna al login</RouterLink>
+        <RouterLink to="/login" class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline">
+          <ArrowLeft :size="14" />
+          Torna al login
+        </RouterLink>
       </p>
     </div>
   </div>
@@ -69,6 +74,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { ArrowLeft, CheckCircle } from '@lucide/vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { useAuth } from '@/composables/useAuth'

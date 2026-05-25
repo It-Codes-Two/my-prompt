@@ -9,7 +9,7 @@
     <!-- Search -->
     <div class="px-4 py-2.5 shrink-0">
       <div class="relative">
-        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)] text-sm pointer-events-none">⌕</span>
+        <Search :size="16" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none shrink-0" />
         <input
           type="text"
           placeholder="Cerca prompt..."
@@ -33,7 +33,7 @@
         ]"
         @click="$emit('filter', item.filter)"
       >
-        <span class="w-[18px] text-center text-[14px]">{{ item.icon }}</span>
+        <component :is="item.icon" :size="18" class="shrink-0" />
         {{ item.label }}
       </button>
 
@@ -47,7 +47,7 @@
           :key="folder.id"
           class="w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer transition-colors text-left"
         >
-          <span class="w-[18px] text-center text-[14px]">📁</span>
+          <Folder :size="18" class="shrink-0" />
           <span class="truncate">{{ folder.name }}</span>
         </button>
       </template>
@@ -62,7 +62,7 @@
           :key="tag"
           class="w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer transition-colors text-left"
         >
-          <span class="w-[18px] text-center text-[var(--muted)] font-mono">#</span>
+          <Hash :size="18" class="shrink-0 text-[var(--muted)]" />
           <span class="truncate">{{ tag }}</span>
         </button>
       </template>
@@ -79,19 +79,23 @@
       </div>
       <RouterLink
         to="/settings"
-        class="w-7 h-7 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors text-[15px] shrink-0"
-      >⚙</RouterLink>
+        class="w-7 h-7 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0"
+      >
+        <Settings :size="18" />
+      </RouterLink>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
-import type { Folder } from '@/types'
+import { ClipboardList, Clock, Folder, Hash, Search, Settings, Star } from '@lucide/vue'
+import type { LucideIcon } from '@lucide/vue'
+import type { Folder as FolderType } from '@/types'
 
 defineProps<{
   searchQuery: string
   activeFilter: string
-  folders: (Folder & { id: string })[] | null
+  folders: (FolderType & { id: string })[] | null
   allTags: string[]
   initials: string
   displayName: string
@@ -103,9 +107,9 @@ defineEmits<{
   'filter': [value: string]
 }>()
 
-const NAV_ITEMS = [
-  { filter: 'all',       icon: '📋', label: 'Tutti i prompt' },
-  { filter: 'favorites', icon: '★',  label: 'Preferiti' },
-  { filter: 'recent',    icon: '🕐', label: 'Recenti' },
+const NAV_ITEMS: { filter: string; icon: LucideIcon; label: string }[] = [
+  { filter: 'all',       icon: ClipboardList, label: 'Tutti i prompt' },
+  { filter: 'favorites', icon: Star,          label: 'Preferiti' },
+  { filter: 'recent',    icon: Clock,         label: 'Recenti' },
 ]
 </script>

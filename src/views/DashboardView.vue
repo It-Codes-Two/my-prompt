@@ -18,19 +18,23 @@
       <header class="h-[52px] flex items-center px-5 gap-3 border-b border-[var(--border)] shrink-0 bg-[var(--bg)]">
         <div class="text-[13px] text-[var(--muted)] flex items-center gap-1.5 flex-1">
           <span>MyPrompt</span>
-          <span>›</span>
+          <ChevronRight :size="14" class="shrink-0" />
           <span class="text-[var(--fg)] font-medium">{{ filterLabel }}</span>
         </div>
         <button
           class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity"
           @click="handleCreatePrompt"
         >
-          + Nuovo Prompt
+          <Plus :size="16" />
+          Nuovo Prompt
         </button>
         <button
-          class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors text-base"
+          class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors"
           @click="toggleTheme"
-        >{{ isDark ? '☀️' : '🌙' }}</button>
+        >
+          <Sun v-if="isDark" :size="18" />
+          <Moon v-else :size="18" />
+        </button>
       </header>
 
       <!-- Content -->
@@ -43,7 +47,7 @@
           </div>
           <div class="flex-1 overflow-y-auto p-2">
             <div v-if="filteredPrompts.length === 0" class="flex flex-col items-center justify-center h-full text-[var(--muted)] text-center py-10">
-              <div class="text-3xl mb-3 opacity-50">📋</div>
+              <ClipboardList :size="40" class="mb-3 opacity-50 shrink-0" />
               <p class="text-sm">Nessun prompt trovato</p>
             </div>
             <PromptCard
@@ -61,7 +65,7 @@
         <div class="flex-1 flex flex-col overflow-hidden p-6">
           <!-- Empty state -->
           <div v-if="!selectedPrompt" class="flex flex-col items-center justify-center h-full text-[var(--muted)] text-center">
-            <div class="text-4xl mb-3 opacity-40">✏️</div>
+            <SquarePen :size="48" class="mb-3 opacity-40 shrink-0" />
             <h3 class="text-base font-medium text-[var(--fg)] mb-1.5">Nessun prompt selezionato</h3>
             <p class="text-sm max-w-[240px]">Seleziona un prompt dalla lista o creane uno nuovo</p>
           </div>
@@ -83,7 +87,9 @@
                 class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent)] text-[11px] font-medium"
               >
                 {{ tag }}
-                <button class="opacity-50 hover:opacity-100 text-xs leading-none" @click="removeTag(tag)">×</button>
+                <button class="opacity-50 hover:opacity-100 leading-none" @click="removeTag(tag)">
+                  <X :size="12" />
+                </button>
               </span>
               <input
                 type="text"
@@ -119,15 +125,24 @@
               <button
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-xs font-medium border border-[var(--accent)] hover:opacity-90 transition-opacity"
                 @click="copyCurrentPrompt"
-              >📋 Copia</button>
+              >
+                <Copy :size="14" />
+                Copia
+              </button>
               <button
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--fg)] text-xs font-medium border border-[var(--border)] hover:bg-[var(--hover)] transition-colors"
                 @click="saveCurrentPrompt"
-              >💾 Salva</button>
+              >
+                <Save :size="14" />
+                Salva
+              </button>
               <button
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--fg)] text-xs font-medium border border-[var(--border)] hover:bg-[var(--hover)] transition-colors"
                 @click="duplicateCurrentPrompt"
-              >📄 Duplica</button>
+              >
+                <Files :size="14" />
+                Duplica
+              </button>
               <button
                 :class="[
                   'inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] text-xs font-medium border transition-colors',
@@ -136,11 +151,20 @@
                     : 'bg-[var(--surface)] text-[var(--fg)] border-[var(--border)] hover:bg-[var(--hover)]',
                 ]"
                 @click="toggleFavorite"
-              >★ {{ selectedPrompt?.isFavorite ? 'Preferito' : 'Aggiungi' }}</button>
+              >
+                <Star
+                  :size="14"
+                  :fill="selectedPrompt?.isFavorite ? 'currentColor' : 'none'"
+                />
+                {{ selectedPrompt?.isFavorite ? 'Preferito' : 'Aggiungi' }}
+              </button>
               <button
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--surface)] text-xs font-medium border transition-colors text-[var(--danger)] border-[var(--danger)]/30 hover:bg-[var(--danger-bg)]"
                 @click="deleteCurrentPrompt"
-              >🗑 Elimina</button>
+              >
+                <Trash2 :size="14" />
+                Elimina
+              </button>
             </div>
           </template>
         </div>
@@ -152,6 +176,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useCurrentUser } from 'vuefire'
+import {
+  ChevronRight,
+  ClipboardList,
+  Copy,
+  Files,
+  Moon,
+  Plus,
+  Save,
+  SquarePen,
+  Star,
+  Sun,
+  Trash2,
+  X,
+} from '@lucide/vue'
 import DashboardSidebar from '@/components/pages/DashboardSidebar.vue'
 import PromptCard from '@/components/pages/PromptCard.vue'
 import { useDashboard } from '@/composables/useDashboard'

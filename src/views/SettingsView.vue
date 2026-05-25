@@ -6,8 +6,10 @@
       <div class="flex items-center gap-3 mb-9">
         <RouterLink
           to="/dashboard"
-          class="w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--surface)] grid place-items-center text-[var(--fg)] hover:bg-[var(--hover)] transition-colors text-base no-underline"
-        >←</RouterLink>
+          class="w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--surface)] grid place-items-center text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
+        >
+          <ArrowLeft :size="18" />
+        </RouterLink>
         <h1 class="text-[22px] font-bold tracking-tight">Impostazioni</h1>
       </div>
 
@@ -172,8 +174,9 @@
         v-if="isDirty || saveSuccess"
         class="sticky bottom-0 bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] px-5 py-3.5 flex items-center justify-between mt-8"
       >
-        <span :class="['text-[13px]', saveSuccess ? 'text-[var(--success)]' : 'text-[var(--muted)]']">
-          {{ saveSuccess ? 'Modifiche salvate ✓' : 'Hai modifiche non salvate' }}
+        <span :class="['text-[13px] flex items-center gap-1.5', saveSuccess ? 'text-[var(--success)]' : 'text-[var(--muted)]']">
+          <Check v-if="saveSuccess" :size="14" class="shrink-0" />
+          {{ saveSuccess ? 'Modifiche salvate' : 'Hai modifiche non salvate' }}
         </span>
         <BaseButton v-if="isDirty" variant="primary" :loading="saving" @click="save">
           Salva modifiche
@@ -186,6 +189,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { ArrowLeft, Check } from '@lucide/vue'
 import BaseToggle from '@/components/ui/BaseToggle.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { useSettings } from '@/composables/useSettings'

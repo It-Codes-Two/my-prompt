@@ -50,6 +50,16 @@ Ordine fisso dei blocchi nei `.vue`:
 - Tutti i riferimenti alle collection Firestore centralizzati in `src/firebase.ts`
 - Nessun riferimento diretto a Firestore nei componenti o nelle view
 
+## Icone
+
+- Libreria: **Lucide Vue** (`@lucide/vue`)
+- Import per icona (tree-shaking): `import { Search, Star } from '@lucide/vue'`
+- Uso nel template: `<Search :size="18" class="shrink-0" />`
+- Props comuni: `size`, `stroke-width`, `color`, `class`
+- Per icone dinamiche (es. nav): salvare il **componente** nell'array, non una stringa emoji
+- Niente emoji o caratteri Unicode come icone UI (⌕, ★, ⚙, ←, ecc.)
+- Dimensioni standard: `18` sidebar/inline, `20` bottoni, `32–40` empty state
+
 ## TypeScript
 
 - Tipi e interfacce in `src/types/`

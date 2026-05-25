@@ -9,7 +9,12 @@
     @click="$emit('click')"
   >
     <div class="flex items-center gap-1.5 text-[13px] font-medium mb-0.5 truncate">
-      <span v-if="prompt.isFavorite" class="text-[var(--accent)] text-xs shrink-0">★</span>
+      <Star
+        v-if="prompt.isFavorite"
+        :size="14"
+        fill="currentColor"
+        class="text-[var(--accent)] shrink-0"
+      />
       <span class="truncate">{{ prompt.title || 'Senza titolo' }}</span>
     </div>
     <div class="text-xs text-[var(--muted)] truncate">
@@ -27,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { Star } from '@lucide/vue'
 import type { Prompt } from '@/types'
 
 defineProps<{
