@@ -1,0 +1,112 @@
+<template>
+  <div>
+    <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+      Cartelle
+    </div>
+
+    <button
+      type="button"
+      class="w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] text-[var(--accent)] hover:bg-[var(--hover)] cursor-pointer transition-colors text-left"
+      @click="folders.startCreateFolder()"
+    >
+      <FolderPlus :size="18" class="shrink-0" />
+      Nuova cartella
+    </button>
+
+    <div v-if="isCreatingFolder" class="px-2 py-1.5">
+      <input
+        ref="folderInputRef"
+        v-model="newFolderName"
+        type="text"
+        placeholder="Nome cartella..."
+        class="w-full px-2.5 py-1.5 text-[13px] rounded-[var(--radius-sm)] border border-[var(--accent)] bg-[var(--bg)] text-[var(--fg)] outline-none"
+        @keydown="folders.handleCreateFolderKeydown($event)"
+        @keydown.escape.prevent="folders.cancelCreateFolder()"
+      />
+      <div class="flex gap-1.5 mt-1.5">
+        <button
+          type="button"
+          class="flex-1 px-2 py-1 text-[11px] rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-medium cursor-pointer"
+          @click="folders.submitCreateFolder()"
+        >
+          Crea
+        </button>
+        <button
+          type="button"
+          class="flex-1 px-2 py-1 text-[11px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--muted)] cursor-pointer hover:bg-[var(--hover)]"
+          @click="folders.cancelCreateFolder()"
+        >
+          Annulla
+        </button>
+      </div>
+    </div>
+
+    <div
+      v-if="draggingPromptId"
+      :class="[
+        'mx-1 mb-1 px-3 py-2 rounded-[var(--radius-sm)] border border-dashed text-[12px] transition-colors',
+        isDropTargetUncategorized
+          ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent)]'
+          : 'border-[var(--border)] text-[var(--muted)]',
+      ]"
+      @dragover.prevent="folders.onFolderDragOver(null)"
+      @dragleave="folders.onFolderDragLeave()"
+      @drop.prevent="folders.onPromptDrop(null, $event)"
+    >
+      Trascina qui per rimuovere dalla cartella
+    </div>
+
+    <button
+      v-for="folder in foldersList"
+      :key="folder.id"
+      type="button"
+      :class="[
+        'w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] cursor-pointer transition-colors text-left',
+        activeFolderId === folder.id && !draggingPromptId
+          ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
+          : 'text-[var(--fg)] hover:bg-[var(--hover)]',
+        draggingPromptId && dropTargetFolderId === folder.id
+          ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-bg)]'
+          : '',
+      ]"
+      @click="filters.setFolderFilter(folder.id)"
+      @dragover.prevent="folders.onFolderDragOver(folder.id)"
+      @dragleave="folders.onFolderDragLeave()"
+      @drop.prevent="folders.onPromptDrop(folder.id, $event)"
+    >
+      <Folder :size="18" class="shrink-0" />
+      <span class="truncate flex-1">{{ folder.name }}</span>
+      <span class="text-[11px] text-[var(--muted)] shrink-0">{{ folderPromptCounts[folder.id] ?? 0 }}</span>
+    </button>
+
+    <p v-if="draggingPromptId && foldersList.length" class="px-3 py-2 text-[11px] text-[var(--muted)]">
+      Rilascia su una cartella per spostare il prompt
+    </p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, watch, nextTick, computed } from 'vue'
+import { Folder, FolderPlus } from '@lucide/vue'
+import { useDashboardContext } from '@/composables/useDashboardContext'
+
+const { filters, folders } = useDashboardContext()
+
+const isCreatingFolder = folders.isCreatingFolder
+const newFolderName = folders.newFolderName
+const draggingPromptId = folders.draggingPromptId
+const dropTargetFolderId = folders.dropTargetFolderId
+const isDropTargetUncategorized = folders.isDropTargetUncategorized
+const activeFolderId = filters.activeFolderId
+const folderPromptCounts = filters.folderPromptCounts
+const foldersList = computed(() => folders.folders.value ?? [])
+
+const folderInputRef = ref<HTMLInputElement | null>(null)
+
+watch(isCreatingFolder, async open => {
+  if (open) {
+    await nextTick()
+    folderInputRef.value?.focus()
+  }
+})
+</script>

@@ -2,7 +2,7 @@
   <header class="h-[52px] flex items-center px-5 gap-3 border-b border-[var(--border)] shrink-0 bg-[var(--bg)]">
     <div class="flex-1 min-w-0">
       <div class="text-[13px] text-[var(--muted)] flex items-center gap-1.5">
-        <span v-if="greeting" class="hidden sm:inline">{{ greeting }}</span>
+        <span class="hidden sm:inline">{{ greeting }}</span>
         <template v-if="greeting">
           <span class="hidden sm:inline text-[var(--border)]">·</span>
         </template>
@@ -14,7 +14,7 @@
     <button
       type="button"
       class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
-      @click="$emit('create')"
+      @click="editor.handleCreatePrompt()"
     >
       <Plus :size="16" />
       <span class="hidden sm:inline">Nuovo Prompt</span>
@@ -33,16 +33,20 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ChevronRight, Moon, Plus, Sun } from '@lucide/vue'
+import { useDashboardContext } from '@/composables/useDashboardContext'
 
 defineProps<{
-  filterLabel: string
-  greeting?: string
   isDark: boolean
 }>()
 
 defineEmits<{
-  create: []
   'toggle-theme': []
 }>()
+
+const { user, filters, editor } = useDashboardContext()
+
+const filterLabel = filters.filterLabel
+const greeting = computed(() => `Ciao, ${user.firstName.value}`)
 </script>

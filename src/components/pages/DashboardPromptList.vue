@@ -35,38 +35,33 @@
         :prompt="p"
         :active="selectedId === p.id"
         :time-ago="timeAgo(p.updatedAt)"
-        :folders="folders"
+        :folders="foldersList"
         :is-dragging="draggingPromptId === p.id"
-        @click="$emit('select', p.id)"
-        @move="folderId => $emit('move', p.id, folderId)"
-        @drag-start="$emit('drag-start', $event)"
-        @drag-end="$emit('drag-end')"
+        @click="selection.selectPrompt(p.id)"
+        @move="folderId => folders.movePromptToFolder(p.id, folderId)"
+        @drag-start="folders.onPromptDragStart($event)"
+        @drag-end="folders.onPromptDragEnd()"
       />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ClipboardList } from '@lucide/vue'
 import PromptCard from '@/components/pages/PromptCard.vue'
-import type { Folder, Prompt } from '@/types'
+import { useDashboardContext } from '@/composables/useDashboardContext'
+import { timeAgo } from '@/utils/timeAgo'
 
-defineProps<{
-  prompts: (Prompt & { id: string })[]
-  selectedId: string | null
-  filterLabel: string
-  filterDescription: string
-  count: number
-  isLibraryEmpty: boolean
-  folders: (Folder & { id: string })[]
-  draggingPromptId: string | null
-  timeAgo: (ts: { toMillis?: () => number } | null) => string
-}>()
+const { filters, selection, folders } = useDashboardContext()
 
-defineEmits<{
-  select: [id: string]
-  move: [promptId: string, folderId: string | null]
-  'drag-start': [promptId: string]
-  'drag-end': []
-}>()
+const prompts = filters.filteredPrompts
+const filterLabel = filters.filterLabel
+const filterDescription = filters.filterDescription
+const isLibraryEmpty = filters.isLibraryEmpty
+const selectedId = selection.selectedId
+const draggingPromptId = folders.draggingPromptId
+
+const count = computed(() => prompts.value.length)
+const foldersList = computed(() => folders.folders.value ?? [])
 </script>
