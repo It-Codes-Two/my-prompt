@@ -1,0 +1,27 @@
+{
+  "/home/tommaso/Projects/my-prompt/raw/login.html": {
+    "mtime": 1779732416.6128802,
+    "ast_hash": "46150a08bbcc7cb30e44b3c1defc4a8c",
+    "semantic_hash": "46150a08bbcc7cb30e44b3c1defc4a8c"
+  },
+  "/home/tommaso/Projects/my-prompt/raw/myprompt-design-system.html": {
+    "mtime": 1779732416.656397,
+    "ast_hash": "69dabbcb3324d8f62a80ed8a8a972821",
+    "semantic_hash": "69dabbcb3324d8f62a80ed8a8a972821"
+  },
+  "/home/tommaso/Projects/my-prompt/raw/register.html": {
+    "mtime": 1779730957.122105,
+    "ast_hash": "a130faabf7951a4831829bfb533f2ba7",
+    "semantic_hash": "a130faabf7951a4831829bfb533f2ba7"
+  },
+  "/home/tommaso/Projects/my-prompt/raw/dashboard.html": {
+    "mtime": 1779732416.5523217,
+    "ast_hash": "4f510ddf7f3964bfae4e0f3753733a7d",
+    "semantic_hash": "4f510ddf7f3964bfae4e0f3753733a7d"
+  },
+  "/home/tommaso/Projects/my-prompt/raw/settings.html": {
+    "mtime": 1779732416.5641482,
+    "ast_hash": "985b88ae47edfaeb49200d3ffa0305ac",
+    "semantic_hash": "985b88ae47edfaeb49200d3ffa0305ac"
+  }
+}

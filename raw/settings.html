@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyPrompt — Impostazioni</title>
+  <style>
+    :root {
+      --bg:           oklch(12% 0.008 250);
+      --surface:      oklch(16% 0.01 250);
+      --surface-2:    oklch(20% 0.008 250);
+      --fg:           oklch(92% 0.005 250);
+      --fg-secondary: oklch(70% 0.005 250);
+      --muted:        oklch(55% 0.01 250);
+      --border:       oklch(24% 0.008 250);
+      --accent:       oklch(62% 0.18 255);
+      --accent-bg:    oklch(62% 0.18 255 / 0.12);
+      --hover:        oklch(22% 0.008 250);
+      --danger:       oklch(58% 0.16 25);
+      --danger-bg:    oklch(58% 0.16 25 / 0.12);
+      --success:      oklch(58% 0.14 145);
+      --success-bg:   oklch(58% 0.14 145 / 0.12);
+      --radius:       10px;
+      --radius-sm:    6px;
+      --radius-lg:    14px;
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+      --font-mono:    'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    }
+    [data-theme="light"] {
+      --bg:           oklch(99% 0.002 240);
+      --surface:      oklch(100% 0 0);
+      --surface-2:    oklch(97% 0.003 240);
+      --fg:           oklch(18% 0.012 250);
+      --fg-secondary: oklch(38% 0.01 250);
+      --muted:        oklch(54% 0.012 250);
+      --border:       oklch(92% 0.005 250);
+      --accent:       oklch(58% 0.18 255);
+      --accent-bg:    oklch(58% 0.18 255 / 0.1);
+      --hover:        oklch(95% 0.005 240);
+      --danger:       oklch(55% 0.16 25);
+      --danger-bg:    oklch(55% 0.16 25 / 0.08);
+      --success:      oklch(55% 0.14 145);
+      --success-bg:   oklch(55% 0.14 145 / 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.6 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .top-bar h1 {
+      font: 700 22px/1.2 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .top-bar .back {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.12s;
+      text-decoration: none;
+    }
+    .top-bar .back:hover { background: var(--hover); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 18px 20px 0;
+    }
+    .section-header h2 {
+      font: 600 15px/1.3 var(--font-display);
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .section-header .desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-body {
+      padding: 16px 20px 20px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+    .row + .row {
+      border-top: 1px solid var(--border);
+    }
+    .row-info {
+      flex: 1;
+    }
+    .row-info .ri-label {
+      font-size: 14px;
+      font-weight: 450;
+    }
+    .row-info .ri-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .avatar-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 4px;
+    }
+    .avatar-block .avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .avatar-block .avatar-info .av-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .avatar-block .avatar-info .av-email {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn {
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font: 500 13px/1 var(--font-body);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .btn:hover { background: var(--hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { filter: brightness(1.1); }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-danger:hover { background: var(--danger-bg); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg-secondary);
+      border-color: transparent;
+    }
+    .btn-secondary:hover { background: var(--hover); color: var(--fg); }
+    .btn-sm { padding: 5px 12px; font-size: 11px; }
+
+    .toggle-switch {
+      position: relative;
+      width: 40px; height: 22px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .toggle-switch .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-switch .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 2px; bottom: 2px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    .toggle-switch input:checked + .slider {
+      background: var(--accent);
+    }
+    .toggle-switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--fg);
+      font: 13px/1.4 var(--font-body);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field input::placeholder { color: var(--muted); }
+
+    .inline-fields {
+      display: flex;
+      gap: 12px;
+    }
+    .inline-fields .field { flex: 1; }
+
+    .color-options {
+      display: flex;
+      gap: 8px;
+    }
+    .color-opt {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+    .color-opt.selected { border-color: var(--fg); }
+    .color-opt:hover { border-color: var(--muted); }
+
+    .danger-zone {
+      margin-top: 24px;
+    }
+    .danger-zone .section {
+      border-color: var(--danger);
+    }
+
+    .save-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+    }
+    .save-bar .sb-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .save-bar .sb-text.saved {
+      color: var(--success);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 13px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 500px) {
+      .page { padding: 20px 16px 60px; }
+      .inline-fields { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar">
+      <a class="back" href="dashboard.html" aria-label="Torna alla dashboard">←</a>
+      <h1>Impostazioni</h1>
+    </div>
+
+    <!-- Profilo -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Profilo</h2>
+        <div class="desc">Le tue informazioni personali</div>
+      </div>
+      <div class="section-body">
+        <div class="avatar-block">
+          <div class="avatar">M</div>
+          <div class="avatar-info">
+            <div class="av-name">Mario Rossi</div>
+            <div class="av-email">mario.rossi@esempio.com</div>
+          </div>
+          <button class="btn btn-sm" style="margin-left:auto" onclick="showToast('Simulato: caricamento foto')">Cambia foto</button>
+        </div>
+        <div class="inline-fields" style="margin-top:16px">
+          <div class="field">
+            <label for="settings-name">Nome</label>
+            <input type="text" id="settings-name" value="Mario Rossi" />
+          </div>
+          <div class="field">
+            <label for="settings-email">Email</label>
+            <input type="email" id="settings-email" value="mario.rossi@esempio.com" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aspetto -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Aspetto</h2>
+        <div class="desc">Tema e personalizzazione visiva</div>
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Tema scuro</div>
+            <div class="ri-desc">Passa tra tema scuro e chiaro</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="theme-switch" checked onchange="toggleTheme()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Colore accento</div>
+            <div class="ri-desc">Scegli il colore primario dell'interfaccia</div>
+          </div>
+        </div>
+        <div class="color-options">
+          <div class="color-opt selected" style="background:oklch(62% 0.18 255)" data-color="oklch(62% 0.18 255)" onclick="pickColor(this)"></div>
+          <div class="color-opt" style="background:oklch(62% 0.18 145)" data-color="oklch(62% 0.18 145)" onclick="pickColor(this)"></div>
+          <div class="color-opt" style="background:oklch(62% 0.18 45)" data-color="oklch(62% 0.18 45)" onclick="pickColor(this)"></div>
+          <div class="color-opt" style="background:oklch(62% 0.18 325)" data-color="oklch(62% 0.18 325)" onclick="pickColor(this)"></div>
+          <div class="color-opt" style="background:oklch(62% 0.12 20)" data-color="oklch(62% 0.12 20)" onclick="pickColor(this)"></div>
+          <div class="color-opt" style="background:oklch(62% 0.14 170)" data-color="oklch(62% 0.14 170)" onclick="pickColor(this)"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div class="row-info">
+            <div class="ri-label">Dimensione testo</div>
+            <div class="ri-desc">Regola la dimensione del contenuto</div>
+          </div>
+          <select id="font-size" onchange="markUnsaved()" style="width:auto;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--fg);font:13px var(--font-body);outline:none">
+            <option value="14">Piccolo</option>
+            <option value="15" selected>Normale</option>
+            <option value="17">Grande</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifiche -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Notifiche</h2>
+        <div class="desc">Gestisci le preferenze di notifica</div>
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Notifiche push</div>
+            <div class="ri-desc">Ricevi aggiornamenti sulle novità</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="markUnsaved()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Email settimanali</div>
+            <div class="ri-desc">Riepilogo dei prompt più usati</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" onchange="markUnsaved()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Suoni</div>
+            <div class="ri-desc">Effetti sonori per azioni principali</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="markUnsaved()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrazioni -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Integrazioni</h2>
+        <div class="desc">Connetti MyPrompt ai tuoi strumenti</div>
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">Estensione browser</div>
+            <div class="ri-desc">Collegata — Chrome 125+</div>
+          </div>
+          <span style="font-size:12px;color:var(--success);font-weight:500">Attiva</span>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="ri-label">API Key</div>
+            <div class="ri-desc">Per integrazioni custom e automazioni</div>
+          </div>
+          <button class="btn btn-sm" onclick="showToast('API key generata: mp_sk_••••')">Gestisci</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zona pericolo -->
+    <div class="danger-zone">
+      <div class="section">
+        <div class="section-header">
+          <h2 style="color:var(--danger)">Zona pericolo</h2>
+          <div class="desc">Azioni irreversibili — fai attenzione</div>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="row-info">
+              <div class="ri-label">Esporta dati</div>
+              <div class="ri-desc">Scarica tutti i tuoi prompt e le impostazioni</div>
+            </div>
+            <button class="btn btn-sm" onclick="showToast('Esportazione avviata — controlla i download')">Esporta</button>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <div class="ri-label">Elimina account</div>
+              <div class="ri-desc">Cancella definitivamente account e dati</div>
+            </div>
+            <button class="btn btn-sm btn-danger" onclick="showToast('Conferma: clicca di nuovo per procedere')">Elimina</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save bar -->
+    <div class="save-bar" id="save-bar">
+      <span class="sb-text" id="save-text">Tutte le modifiche sono salvate</span>
+      <button class="btn btn-accent" id="save-btn" style="display:none" onclick="saveSettings()">Salva modifiche</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var html = document.documentElement;
+
+    try {
+      var saved = localStorage.getItem('mp-theme');
+      if (saved === 'light' || saved === 'dark') {
+        html.setAttribute('data-theme', saved);
+        document.getElementById('theme-switch').checked = saved === 'dark';
+      }
+      var savedAccent = localStorage.getItem('mp-accent');
+      if (savedAccent) {
+        document.documentElement.style.setProperty('--accent', savedAccent);
+        document.documentElement.style.setProperty('--accent-bg', savedAccent + ' / 0.12');
+        document.querySelectorAll('.color-opt').forEach(function (el) {
+          el.classList.toggle('selected', el.dataset.color === savedAccent);
+        });
+      }
+    } catch (_) {}
+
+    function toggleTheme() {
+      var checked = document.getElementById('theme-switch').checked;
+      html.setAttribute('data-theme', checked ? 'dark' : 'light');
+      try { localStorage.setItem('mp-theme', checked ? 'dark' : 'light'); } catch (_) {}
+      markUnsaved();
+    }
+
+    function pickColor(el) {
+      document.querySelectorAll('.color-opt').forEach(function (c) { c.classList.remove('selected'); });
+      el.classList.add('selected');
+      var hex = el.dataset.color;
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-bg', hex + ' / 0.12');
+      try { localStorage.setItem('mp-accent', hex); } catch (_) {}
+      showToast('Colore accento aggiornato');
+    }
+
+    var unsaved = false;
+    function markUnsaved() {
+      unsaved = true;
+      document.getElementById('save-text').textContent = 'Hai modifiche non salvate';
+      document.getElementById('save-btn').style.display = '';
+    }
+
+    function saveSettings() {
+      var name = document.getElementById('settings-name').value;
+      var email = document.getElementById('settings-email').value;
+      var size = document.getElementById('font-size').value;
+      try { localStorage.setItem('mp-font-size', size); } catch (_) {}
+      unsaved = false;
+      document.getElementById('save-text').textContent = 'Modifiche salvate ✓';
+      document.getElementById('save-text').className = 'sb-text saved';
+      document.getElementById('save-btn').style.display = 'none';
+      showToast('Impostazioni salvate');
+      setTimeout(function () {
+        document.getElementById('save-text').className = 'sb-text';
+      }, 2000);
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function () { t.classList.remove('show'); }, 2500);
+    }
+  </script>
+</body>
+</html>
