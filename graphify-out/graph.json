@@ -1,0 +1,1905 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "registration_flow",
+        "label": "User Registration Flow",
+        "nodes": [
+          "raw_register_register_form",
+          "raw_register_validate",
+          "raw_register_spinner"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "raw/register.html"
+      },
+      {
+        "id": "password_validation_strength",
+        "label": "Password Validation and Strength Check",
+        "nodes": [
+          "raw_register_password_field",
+          "raw_register_calc_strength",
+          "raw_register_password_strength"
+        ],
+        "relation": "implement",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "raw/register.html"
+      },
+      {
+        "id": "theme_system",
+        "label": "Dark/Light Theme Toggle System",
+        "nodes": [
+          "raw_register_theme_toggle_btn",
+          "raw_register_toggle_theme",
+          "raw_register_theme_persistence"
+        ],
+        "relation": "implement",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "raw/register.html"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "tsconfig.node.json",
+      "file_type": "code",
+      "source_file": "tsconfig.node.json",
+      "source_location": "L1",
+      "community": 13,
+      "norm_label": "tsconfig.node.json",
+      "id": "tsconfig_node_json"
+    },
+    {
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L1",
+      "community": 10,
+      "norm_label": "tsconfig.json",
+      "id": "tsconfig_json"
+    },
+    {
+      "label": "files",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "community": 10,
+      "norm_label": "files",
+      "id": "my_prompt_tsconfig_files"
+    },
+    {
+      "label": "references",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "community": 10,
+      "norm_label": "references",
+      "id": "my_prompt_tsconfig_references"
+    },
+    {
+      "label": "tsconfig.app.json",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L1",
+      "community": 3,
+      "norm_label": "tsconfig.app.json",
+      "id": "tsconfig_app_json"
+    },
+    {
+      "label": "extends",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L2",
+      "community": 3,
+      "norm_label": "extends",
+      "id": "my_prompt_tsconfig_app_extends"
+    },
+    {
+      "label": "include",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L3",
+      "community": 3,
+      "norm_label": "include",
+      "id": "my_prompt_tsconfig_app_include"
+    },
+    {
+      "label": "exclude",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L4",
+      "community": 3,
+      "norm_label": "exclude",
+      "id": "my_prompt_tsconfig_app_exclude"
+    },
+    {
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L5",
+      "community": 3,
+      "norm_label": "compileroptions",
+      "id": "my_prompt_tsconfig_app_compileroptions"
+    },
+    {
+      "label": "noUncheckedIndexedAccess",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L7",
+      "community": 3,
+      "norm_label": "nouncheckedindexedaccess",
+      "id": "my_prompt_tsconfig_app_compileroptions_nouncheckedindexedaccess"
+    },
+    {
+      "label": "paths",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L10",
+      "community": 3,
+      "norm_label": "paths",
+      "id": "my_prompt_tsconfig_app_compileroptions_paths"
+    },
+    {
+      "label": "@/*",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L11",
+      "community": 3,
+      "norm_label": "@/*",
+      "id": "my_prompt_tsconfig_app_paths"
+    },
+    {
+      "label": "tsBuildInfoFile",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L16",
+      "community": 3,
+      "norm_label": "tsbuildinfofile",
+      "id": "my_prompt_tsconfig_app_compileroptions_tsbuildinfofile"
+    },
+    {
+      "label": "vite.config.ts",
+      "file_type": "code",
+      "source_file": "vite.config.ts",
+      "source_location": "L1",
+      "community": 14,
+      "norm_label": "vite.config.ts",
+      "id": "vite_config_ts"
+    },
+    {
+      "label": "env.d.ts",
+      "file_type": "code",
+      "source_file": "env.d.ts",
+      "source_location": "L1",
+      "community": 15,
+      "norm_label": "env.d.ts",
+      "id": "env_d_ts"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "community": 0,
+      "norm_label": "package.json",
+      "id": "package_json"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "community": 0,
+      "norm_label": "name",
+      "id": "my_prompt_package_name"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "community": 0,
+      "norm_label": "version",
+      "id": "my_prompt_package_version"
+    },
+    {
+      "label": "private",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "community": 0,
+      "norm_label": "private",
+      "id": "my_prompt_package_private"
+    },
+    {
+      "label": "type",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "community": 0,
+      "norm_label": "type",
+      "id": "my_prompt_package_type"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "community": 0,
+      "norm_label": "scripts",
+      "id": "my_prompt_package_scripts"
+    },
+    {
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "community": 0,
+      "norm_label": "dev",
+      "id": "my_prompt_package_scripts_dev"
+    },
+    {
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "community": 0,
+      "norm_label": "build",
+      "id": "my_prompt_package_scripts_build"
+    },
+    {
+      "label": "preview",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "community": 0,
+      "norm_label": "preview",
+      "id": "my_prompt_package_scripts_preview"
+    },
+    {
+      "label": "build-only",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "community": 0,
+      "norm_label": "build-only",
+      "id": "my_prompt_package_scripts_build_only"
+    },
+    {
+      "label": "type-check",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "community": 0,
+      "norm_label": "type-check",
+      "id": "my_prompt_package_scripts_type_check"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "community": 6,
+      "norm_label": "dependencies",
+      "id": "my_prompt_package_dependencies"
+    },
+    {
+      "label": "@tailwindcss/vite",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "community": 6,
+      "norm_label": "@tailwindcss/vite",
+      "id": "my_prompt_package_dependencies_tailwindcss_vite"
+    },
+    {
+      "label": "firebase",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "community": 6,
+      "norm_label": "firebase",
+      "id": "my_prompt_package_dependencies_firebase"
+    },
+    {
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "community": 6,
+      "norm_label": "tailwindcss",
+      "id": "my_prompt_package_dependencies_tailwindcss"
+    },
+    {
+      "label": "vue",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "community": 6,
+      "norm_label": "vue",
+      "id": "my_prompt_package_dependencies_vue"
+    },
+    {
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "community": 2,
+      "norm_label": "devdependencies",
+      "id": "my_prompt_package_devdependencies"
+    },
+    {
+      "label": "@tsconfig/node24",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "community": 2,
+      "norm_label": "@tsconfig/node24",
+      "id": "my_prompt_package_devdependencies_tsconfig_node24"
+    },
+    {
+      "label": "@types/node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "community": 2,
+      "norm_label": "@types/node",
+      "id": "my_prompt_package_devdependencies_types_node"
+    },
+    {
+      "label": "@vitejs/plugin-vue",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "community": 2,
+      "norm_label": "@vitejs/plugin-vue",
+      "id": "my_prompt_package_devdependencies_vitejs_plugin_vue"
+    },
+    {
+      "label": "@vue/tsconfig",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "community": 2,
+      "norm_label": "@vue/tsconfig",
+      "id": "my_prompt_package_devdependencies_vue_tsconfig"
+    },
+    {
+      "label": "npm-run-all2",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "community": 2,
+      "norm_label": "npm-run-all2",
+      "id": "my_prompt_package_devdependencies_npm_run_all2"
+    },
+    {
+      "label": "typescript",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "community": 2,
+      "norm_label": "typescript",
+      "id": "my_prompt_package_devdependencies_typescript"
+    },
+    {
+      "label": "vite",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "community": 2,
+      "norm_label": "vite",
+      "id": "my_prompt_package_devdependencies_vite"
+    },
+    {
+      "label": "vite-plugin-vue-devtools",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "community": 2,
+      "norm_label": "vite-plugin-vue-devtools",
+      "id": "my_prompt_package_devdependencies_vite_plugin_vue_devtools"
+    },
+    {
+      "label": "vue-tsc",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "community": 2,
+      "norm_label": "vue-tsc",
+      "id": "my_prompt_package_devdependencies_vue_tsc"
+    },
+    {
+      "label": "engines",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "community": 0,
+      "norm_label": "engines",
+      "id": "my_prompt_package_engines"
+    },
+    {
+      "label": "node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "community": 0,
+      "norm_label": "node",
+      "id": "my_prompt_package_engines_node"
+    },
+    {
+      "label": "settings.local.json",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L1",
+      "community": 9,
+      "norm_label": "settings.local.json",
+      "id": "claude_settings_local_json"
+    },
+    {
+      "label": "permissions",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L2",
+      "community": 9,
+      "norm_label": "permissions",
+      "id": "claude_settings_local_permissions"
+    },
+    {
+      "label": "allow",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L3",
+      "community": 9,
+      "norm_label": "allow",
+      "id": "claude_settings_local_permissions_allow"
+    },
+    {
+      "label": "extensions.json",
+      "file_type": "code",
+      "source_file": ".vscode/extensions.json",
+      "source_location": "L1",
+      "community": 12,
+      "norm_label": "extensions.json",
+      "id": "vscode_extensions_json"
+    },
+    {
+      "label": "recommendations",
+      "file_type": "code",
+      "source_file": ".vscode/extensions.json",
+      "source_location": "L2",
+      "community": 12,
+      "norm_label": "recommendations",
+      "id": "vscode_extensions_recommendations"
+    },
+    {
+      "label": "App.vue",
+      "file_type": "code",
+      "source_file": "src/App.vue",
+      "source_location": "L1",
+      "community": 11,
+      "norm_label": "app.vue",
+      "id": "src_app_vue"
+    },
+    {
+      "label": "main.ts",
+      "file_type": "code",
+      "source_file": "src/main.ts",
+      "source_location": "L1",
+      "community": 11,
+      "norm_label": "main.ts",
+      "id": "src_main_ts"
+    },
+    {
+      "label": "firebase.ts",
+      "file_type": "code",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L1",
+      "community": 8,
+      "norm_label": "firebase.ts",
+      "id": "src_config_firebase_ts"
+    },
+    {
+      "label": "firebaseConfig",
+      "file_type": "code",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L9",
+      "community": 8,
+      "norm_label": "firebaseconfig",
+      "id": "config_firebase_firebaseconfig"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L20",
+      "community": 8,
+      "norm_label": "app",
+      "id": "config_firebase_app"
+    },
+    {
+      "label": "analytics",
+      "file_type": "code",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L21",
+      "community": 8,
+      "norm_label": "analytics",
+      "id": "config_firebase_analytics"
+    },
+    {
+      "label": "tsconfig.node.json - Node TypeScript Config",
+      "file_type": "code",
+      "source_file": "tsconfig.node.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "tsconfig.node.json - node typescript config",
+      "id": "tsconfig_node_tsconfig_node"
+    },
+    {
+      "label": "tsconfig.json - Root TypeScript Config",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "tsconfig.json - root typescript config",
+      "id": "tsconfig_tsconfig"
+    },
+    {
+      "label": "tsconfig.app.json - App TypeScript Config",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "tsconfig.app.json - app typescript config",
+      "id": "tsconfig_app_tsconfig_app"
+    },
+    {
+      "label": "vite.config.ts - Vite Build Configuration",
+      "file_type": "code",
+      "source_file": "vite.config.ts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "vite.config.ts - vite build configuration",
+      "id": "vite_config_vite_config"
+    },
+    {
+      "label": "env.d.ts - Vite Client Type Reference",
+      "file_type": "code",
+      "source_file": "env.d.ts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "env.d.ts - vite client type reference",
+      "id": "env_d_env_d"
+    },
+    {
+      "label": "package.json - Project Manifest",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 7,
+      "norm_label": "package.json - project manifest",
+      "id": "package_package"
+    },
+    {
+      "label": "App.vue - Root Vue Component",
+      "file_type": "code",
+      "source_file": "src/App.vue",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "app.vue - root vue component",
+      "id": "src_app_app"
+    },
+    {
+      "label": "main.ts - Vue Application Entry Point",
+      "file_type": "code",
+      "source_file": "src/main.ts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "main.ts - vue application entry point",
+      "id": "src_main_main"
+    },
+    {
+      "label": "firebase.ts - Firebase Configuration & Initialization",
+      "file_type": "code",
+      "source_file": "src/config/firebase.ts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 7,
+      "norm_label": "firebase.ts - firebase configuration & initialization",
+      "id": "config_firebase_firebase"
+    },
+    {
+      "label": "README.md - Project Documentation",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 7,
+      "norm_label": "readme.md - project documentation",
+      "id": "readme_readme"
+    },
+    {
+      "label": "index.html - HTML Entry Point",
+      "file_type": "code",
+      "source_file": "index.html",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "index.html - html entry point",
+      "id": "index_index"
+    },
+    {
+      "label": "extensions.json - VS Code Extension Recommendations",
+      "file_type": "code",
+      "source_file": ".vscode/extensions.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "extensions.json - vs code extension recommendations",
+      "id": "vscode_extensions_extensions"
+    },
+    {
+      "label": "settings.local.json - Claude Code Local Permissions",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 16,
+      "norm_label": "settings.local.json - claude code local permissions",
+      "id": "claude_settings_local_settings_local"
+    },
+    {
+      "label": "Firebase Config via import.meta.env - Environment Variable Pattern",
+      "file_type": "rationale",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "lines 10-17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 7,
+      "norm_label": "firebase config via import.meta.env - environment variable pattern",
+      "id": "firebase_env_config_pattern"
+    },
+    {
+      "label": "Vue 3 + Tailwind + Firebase Tech Stack",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 7,
+      "norm_label": "vue 3 + tailwind + firebase tech stack",
+      "id": "vue_tailwind_firebase_stack"
+    },
+    {
+      "label": "MyPrompt Registration Page",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_page",
+      "community": 5,
+      "norm_label": "myprompt registration page"
+    },
+    {
+      "label": "Registration Form",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 407",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_register_form",
+      "community": 1,
+      "norm_label": "registration form"
+    },
+    {
+      "label": "Full Name Input Field",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 408",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_name_field",
+      "community": 1,
+      "norm_label": "full name input field"
+    },
+    {
+      "label": "Email Input Field",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 414",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_email_field",
+      "community": 1,
+      "norm_label": "email input field"
+    },
+    {
+      "label": "Password Input Field",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 420",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_password_field",
+      "community": 1,
+      "norm_label": "password input field"
+    },
+    {
+      "label": "Confirm Password Input Field",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 428",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_confirm_field",
+      "community": 1,
+      "norm_label": "confirm password input field"
+    },
+    {
+      "label": "Password Strength Indicator",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 423",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_password_strength",
+      "community": 1,
+      "norm_label": "password strength indicator"
+    },
+    {
+      "label": "calcStrength Function",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 478",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_calc_strength",
+      "community": 1,
+      "norm_label": "calcstrength function"
+    },
+    {
+      "label": "validate Function",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 512",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_validate",
+      "community": 1,
+      "norm_label": "validate function"
+    },
+    {
+      "label": "handleGoogleSignUp Function",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 561",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_handle_google_signup",
+      "community": 1,
+      "norm_label": "handlegooglesignup function"
+    },
+    {
+      "label": "toggleTheme Function",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 465",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_toggle_theme",
+      "community": 5,
+      "norm_label": "toggletheme function"
+    },
+    {
+      "label": "Theme Toggle Button",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 395",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_theme_toggle_btn",
+      "community": 5,
+      "norm_label": "theme toggle button"
+    },
+    {
+      "label": "Google Sign-Up Button",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 440",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_google_signup_btn",
+      "community": 1,
+      "norm_label": "google sign-up button"
+    },
+    {
+      "label": "localStorage/sessionStorage Sandbox Shim",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_localstorage_shim",
+      "community": 5,
+      "norm_label": "localstorage/sessionstorage sandbox shim"
+    },
+    {
+      "label": "Theme Persistence via localStorage",
+      "file_type": "rationale",
+      "source_file": "raw/register.html",
+      "source_location": "line 461",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_theme_persistence",
+      "community": 5,
+      "norm_label": "theme persistence via localstorage"
+    },
+    {
+      "label": "Client-Side Form Validation Pattern",
+      "file_type": "rationale",
+      "source_file": "raw/register.html",
+      "source_location": "line 512",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_form_validation",
+      "community": 1,
+      "norm_label": "client-side form validation pattern"
+    },
+    {
+      "label": "Google OAuth Sign-Up (Simulated)",
+      "file_type": "concept",
+      "source_file": "raw/register.html",
+      "source_location": "line 561",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_google_oauth",
+      "community": 1,
+      "norm_label": "google oauth sign-up (simulated)"
+    },
+    {
+      "label": "Login Page (login.html)",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 451",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_login_page",
+      "community": 5,
+      "norm_label": "login page (login.html)"
+    },
+    {
+      "label": "Dark/Light Theme System",
+      "file_type": "concept",
+      "source_file": "raw/register.html",
+      "source_location": "line 64",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_dark_theme",
+      "community": 5,
+      "norm_label": "dark/light theme system"
+    },
+    {
+      "label": "Loading Spinner UI Component",
+      "file_type": "code",
+      "source_file": "raw/register.html",
+      "source_location": "line 287",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "raw_register_spinner",
+      "community": 1,
+      "norm_label": "loading spinner ui component"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_json",
+      "target": "my_prompt_tsconfig_files"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_json",
+      "target": "my_prompt_tsconfig_references"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_app_json",
+      "target": "my_prompt_tsconfig_app_extends"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_app_json",
+      "target": "my_prompt_tsconfig_app_include"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_app_json",
+      "target": "my_prompt_tsconfig_app_exclude"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_app_json",
+      "target": "my_prompt_tsconfig_app_compileroptions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_tsconfig_app_compileroptions",
+      "target": "my_prompt_tsconfig_app_compileroptions_nouncheckedindexedaccess"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_tsconfig_app_compileroptions",
+      "target": "my_prompt_tsconfig_app_compileroptions_paths"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_tsconfig_app_compileroptions",
+      "target": "my_prompt_tsconfig_app_compileroptions_tsbuildinfofile"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.app.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_tsconfig_app_compileroptions_paths",
+      "target": "my_prompt_tsconfig_app_paths"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_private"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_type"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_scripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_dependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_devdependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "my_prompt_package_engines"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_scripts",
+      "target": "my_prompt_package_scripts_dev"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_scripts",
+      "target": "my_prompt_package_scripts_build"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_scripts",
+      "target": "my_prompt_package_scripts_preview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_scripts",
+      "target": "my_prompt_package_scripts_build_only"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_scripts",
+      "target": "my_prompt_package_scripts_type_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_dependencies",
+      "target": "my_prompt_package_dependencies_tailwindcss_vite"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_dependencies",
+      "target": "my_prompt_package_dependencies_firebase"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_dependencies",
+      "target": "my_prompt_package_dependencies_tailwindcss"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_dependencies",
+      "target": "my_prompt_package_dependencies_vue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_tsconfig_node24"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_types_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_vitejs_plugin_vue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_vue_tsconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_npm_run_all2"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_typescript"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_vite"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_vite_plugin_vue_devtools"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_devdependencies",
+      "target": "my_prompt_package_devdependencies_vue_tsc"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "my_prompt_package_engines",
+      "target": "my_prompt_package_engines_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "claude_settings_local_json",
+      "target": "claude_settings_local_permissions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "claude_settings_local_permissions",
+      "target": "claude_settings_local_permissions_allow"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".vscode/extensions.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "vscode_extensions_json",
+      "target": "vscode_extensions_recommendations"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_main_ts",
+      "target": "src_app_vue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_config_firebase_ts",
+      "target": "config_firebase_firebaseconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_config_firebase_ts",
+      "target": "config_firebase_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/config/firebase.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_config_firebase_ts",
+      "target": "config_firebase_analytics"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.json",
+      "source_location": "line 4",
+      "weight": 1.0,
+      "source": "tsconfig_tsconfig",
+      "target": "tsconfig_node_tsconfig_node"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.node.json",
+      "source_location": "line 5",
+      "weight": 1.0,
+      "source": "tsconfig_node_tsconfig_node",
+      "target": "vite_config_vite_config"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.json",
+      "source_location": "line 7",
+      "weight": 1.0,
+      "source": "tsconfig_tsconfig",
+      "target": "tsconfig_app_tsconfig_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.app.json",
+      "source_location": "line 3",
+      "weight": 1.0,
+      "source": "tsconfig_app_tsconfig_app",
+      "target": "env_d_env_d"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "tsconfig.app.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "tsconfig_app_tsconfig_app",
+      "target": "vite_config_vite_config"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "vite.config.ts",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "vite_config_vite_config",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "index.html",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "index_index",
+      "target": "vite_config_vite_config"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "package.json",
+      "source_location": "lines 13-17",
+      "weight": 1.0,
+      "source": "package_package",
+      "target": "vue_tailwind_firebase_stack"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/main.ts",
+      "source_location": "line 2",
+      "weight": 1.0,
+      "source": "src_main_main",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": ".vscode/extensions.json",
+      "source_location": "line 2",
+      "weight": 1.0,
+      "source": "vscode_extensions_extensions",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source_location": "line 11",
+      "weight": 1.0,
+      "source": "index_index",
+      "target": "src_main_main"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/main.ts",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "src_main_main",
+      "target": "vue_tailwind_firebase_stack"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/config/firebase.ts",
+      "source_location": "lines 10-17",
+      "weight": 1.0,
+      "source": "config_firebase_firebase",
+      "target": "firebase_env_config_pattern"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/config/firebase.ts",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "config_firebase_firebase",
+      "target": "vue_tailwind_firebase_stack"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_readme",
+      "target": "vue_tailwind_firebase_stack"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "src/config/firebase.ts",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "firebase_env_config_pattern",
+      "target": "vue_tailwind_firebase_stack"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 407",
+      "weight": 1.0,
+      "source": "raw_register_page",
+      "target": "raw_register_register_form"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 395",
+      "weight": 1.0,
+      "source": "raw_register_page",
+      "target": "raw_register_theme_toggle_btn"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 2",
+      "weight": 1.0,
+      "source": "raw_register_page",
+      "target": "raw_register_localstorage_shim"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 451",
+      "weight": 1.0,
+      "source": "raw_register_page",
+      "target": "raw_register_login_page"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 408",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_name_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 414",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_email_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 420",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_password_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 428",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_confirm_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 440",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_google_signup_btn"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 548",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_validate"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 551",
+      "weight": 1.0,
+      "source": "raw_register_register_form",
+      "target": "raw_register_spinner"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "raw/register.html",
+      "source_location": null,
+      "weight": 0.65,
+      "source": "raw_register_google_oauth",
+      "target": "raw_register_register_form"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 515",
+      "weight": 1.0,
+      "source": "raw_register_validate",
+      "target": "raw_register_name_field"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 522",
+      "weight": 1.0,
+      "source": "raw_register_validate",
+      "target": "raw_register_email_field"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 423",
+      "weight": 1.0,
+      "source": "raw_register_password_field",
+      "target": "raw_register_password_strength"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 529",
+      "weight": 1.0,
+      "source": "raw_register_validate",
+      "target": "raw_register_password_field"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 536",
+      "weight": 1.0,
+      "source": "raw_register_validate",
+      "target": "raw_register_confirm_field"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 490",
+      "weight": 1.0,
+      "source": "raw_register_password_strength",
+      "target": "raw_register_calc_strength"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "raw/register.html",
+      "source_location": null,
+      "weight": 0.75,
+      "source": "raw_register_form_validation",
+      "target": "raw_register_password_strength"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 512",
+      "weight": 1.0,
+      "source": "raw_register_validate",
+      "target": "raw_register_form_validation"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 440",
+      "weight": 1.0,
+      "source": "raw_register_google_signup_btn",
+      "target": "raw_register_handle_google_signup"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 564",
+      "weight": 1.0,
+      "source": "raw_register_handle_google_signup",
+      "target": "raw_register_spinner"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "raw/register.html",
+      "source_location": "line 561",
+      "weight": 0.85,
+      "source": "raw_register_handle_google_signup",
+      "target": "raw_register_google_oauth"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 395",
+      "weight": 1.0,
+      "source": "raw_register_theme_toggle_btn",
+      "target": "raw_register_toggle_theme"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 465",
+      "weight": 1.0,
+      "source": "raw_register_toggle_theme",
+      "target": "raw_register_dark_theme"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html",
+      "source_location": "line 470",
+      "weight": 1.0,
+      "source": "raw_register_toggle_theme",
+      "target": "raw_register_theme_persistence"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "raw/register.html",
+      "source_location": "line 2",
+      "weight": 0.85,
+      "source": "raw_register_localstorage_shim",
+      "target": "raw_register_theme_persistence"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "registration_flow",
+      "label": "User Registration Flow",
+      "nodes": [
+        "raw_register_register_form",
+        "raw_register_validate",
+        "raw_register_spinner"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html"
+    },
+    {
+      "id": "password_validation_strength",
+      "label": "Password Validation and Strength Check",
+      "nodes": [
+        "raw_register_password_field",
+        "raw_register_calc_strength",
+        "raw_register_password_strength"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html"
+    },
+    {
+      "id": "theme_system",
+      "label": "Dark/Light Theme Toggle System",
+      "nodes": [
+        "raw_register_theme_toggle_btn",
+        "raw_register_toggle_theme",
+        "raw_register_theme_persistence"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "raw/register.html"
+    }
+  ],
+  "built_at_commit": "526af2f85ce92a9fe864959cec5c1adfa4e04d3f"
+}
