@@ -13,12 +13,19 @@ src/
 └── firebase.ts      # riferimenti Firestore centralizzati
 ```
 
+## Struttura file Vue
+
+Ordine fisso dei blocchi nei `.vue`:
+1. `<template>`
+2. `<script setup lang="ts">`
+
 ## Componenti
 
 - Naming: PascalCase (`MyComponent.vue`)
-- `components/ui/` → componenti generici riutilizzabili in tutto il progetto
+- `components/ui/` → base components riutilizzabili (`BaseButton.vue`, `BaseInput.vue`, ecc.) — vanno creati subito, non inline
+- **Riutilizzo obbligatorio**: prima di creare un nuovo componente, verificare sempre se ne esiste già uno adatto in `components/ui/` o `components/pages/`
 - `components/pages/` → componenti legati a una specifica pagina/feature
-- `views/` → solo le view del router, niente logica diretta
+- `views/` → solo le view del router, con suffisso `View` (es. `LoginView.vue`), niente logica diretta
 
 ## Stile
 
@@ -31,6 +38,12 @@ src/
 - I componenti Vue non contengono funzioni proprie: le importano dai composables
 - Stato e dati: solo VueFire (`useCollection`, `useDocument`)
 - Niente Pinia o altri store
+
+## Autenticazione Firebase
+
+- Provider supportati: **solo email + password** (`signInWithEmailAndPassword`)
+- Niente Google OAuth, magic link o altri provider
+- La logica auth va in `src/composables/useAuth.ts`
 
 ## Firestore
 

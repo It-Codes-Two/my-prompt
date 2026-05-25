@@ -1,1 +1,39 @@
 @import "tailwindcss";
+
+:root {
+  --bg:           oklch(12% 0.008 250);
+  --surface:      oklch(16% 0.01 250);
+  --surface-2:    oklch(20% 0.008 250);
+  --fg:           oklch(92% 0.005 250);
+  --fg-secondary: oklch(70% 0.005 250);
+  --muted:        oklch(55% 0.01 250);
+  --border:       oklch(24% 0.008 250);
+  --accent:       oklch(62% 0.18 255);
+  --accent-bg:    oklch(62% 0.18 255 / 0.12);
+  --hover:        oklch(22% 0.008 250);
+  --danger:       oklch(58% 0.16 25);
+  --danger-bg:    oklch(58% 0.16 25 / 0.12);
+  --radius:       10px;
+  --radius-sm:    6px;
+}
+
+[data-theme="light"] {
+  --bg:           oklch(99% 0.002 240);
+  --surface:      oklch(100% 0 0);
+  --surface-2:    oklch(97% 0.003 240);
+  --fg:           oklch(18% 0.012 250);
+  --fg-secondary: oklch(38% 0.01 250);
+  --muted:        oklch(54% 0.012 250);
+  --border:       oklch(92% 0.005 250);
+  --accent:       oklch(58% 0.18 255);
+  --accent-bg:    oklch(58% 0.18 255 / 0.1);
+  --hover:        oklch(95% 0.005 240);
+  --danger:       oklch(55% 0.16 25);
+  --danger-bg:    oklch(55% 0.16 25 / 0.08);
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}

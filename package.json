@@ -15,6 +15,7 @@
     "firebase": "^12.13.0",
     "tailwindcss": "^4.3.0",
     "vue": "^3.5.32",
+    "vue-router": "^5.0.7",
     "vuefire": "^3.2.3"
   },
   "devDependencies": {
