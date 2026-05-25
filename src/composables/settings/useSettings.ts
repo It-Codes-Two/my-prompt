@@ -2,18 +2,19 @@ import { ref, computed, watch, nextTick } from 'vue'
 import { useCurrentUser } from 'vuefire'
 import { useUserProfile } from '@/composables/data/useUserProfile'
 import { useTheme, ACCENT_COLORS } from '@/composables/ui/useTheme'
+import { useAuth } from '@/composables/auth/useAuth'
 
 export function useSettings() {
   const user = useCurrentUser()
   const { profile, saveProfile, savePreferences, deleteAccount } = useUserProfile()
   const { isDark, toggleTheme, setAccent, currentAccent } = useTheme()
+  const { logout } = useAuth()
 
   const name = ref('')
   const email = ref('')
   const notifPush = ref(true)
   const notifEmail = ref(false)
   const notifSounds = ref(true)
-  const fontSize = ref('15')
   const saving = ref(false)
   const saveSuccess = ref(false)
   const initialized = ref(false)
@@ -29,7 +30,6 @@ export function useSettings() {
         notifPush.value = (prefs.notifPush as boolean) ?? true
         notifEmail.value = (prefs.notifEmail as boolean) ?? false
         notifSounds.value = (prefs.notifSounds as boolean) ?? true
-        fontSize.value = String(prefs.fontSize ?? '15')
         nextTick(() => {
           initialized.value = true
         })
@@ -38,7 +38,7 @@ export function useSettings() {
     { immediate: true },
   )
 
-  watch([name, email, notifPush, notifEmail, notifSounds, fontSize], () => {
+  watch([name, email, notifPush, notifEmail, notifSounds], () => {
     if (initialized.value) isDirty.value = true
   })
 
@@ -59,7 +59,6 @@ export function useSettings() {
         notifPush: notifPush.value,
         notifEmail: notifEmail.value,
         notifSounds: notifSounds.value,
-        fontSize: fontSize.value,
       })
       isDirty.value = false
       saveSuccess.value = true
@@ -78,7 +77,6 @@ export function useSettings() {
     notifPush,
     notifEmail,
     notifSounds,
-    fontSize,
     saving,
     saveSuccess,
     isDirty,
@@ -90,5 +88,6 @@ export function useSettings() {
     ACCENT_COLORS,
     save,
     deleteAccount,
+    logout,
   }
 }
