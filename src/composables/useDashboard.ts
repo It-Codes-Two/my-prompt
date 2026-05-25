@@ -6,6 +6,7 @@ import { useDashboardFilters } from './dashboard/useDashboardFilters'
 import { useDashboardSelection } from './dashboard/useDashboardSelection'
 import { usePromptEditorState } from './dashboard/usePromptEditorState'
 import { useFolderManager } from './dashboard/useFolderManager'
+import { useDashboardLayout } from './dashboard/useDashboardLayout'
 import type { DashboardContext } from './dashboard/types'
 
 export type { DashboardContext, DashboardFilter } from './dashboard/types'
@@ -41,5 +42,7 @@ export function useDashboard(): DashboardContext {
     setFolderFilter: filters.setFolderFilter,
   })
 
-  return { user, filters, selection, editor, folders: foldersCtx }
+  const layout = useDashboardLayout()
+
+  return { user, filters, selection, editor, folders: foldersCtx, layout }
 }

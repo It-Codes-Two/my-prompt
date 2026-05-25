@@ -9,7 +9,17 @@
     </div>
     <div class="p-4 space-y-3">
       <div v-for="v in variables" :key="v" class="flex flex-col gap-1">
-        <label class="text-[11px] font-mono text-[var(--accent)]">&#123;&#123;{{ v }}&#125;&#125;</label>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-[11px] font-mono text-[var(--accent)]">&#123;&#123;{{ v }}&#125;&#125;</label>
+          <button
+            type="button"
+            class="inline-flex items-center gap-1 text-[11px] text-[var(--muted)] hover:text-[var(--danger)] transition-colors cursor-pointer shrink-0"
+            @click="editor.removeVariable(v)"
+          >
+            <X :size="12" />
+            Rimuovi
+          </button>
+        </div>
         <input
           :value="variableValues[v] ?? ''"
           type="text"
@@ -30,13 +40,13 @@
     <p class="text-[12px] text-[var(--muted)] leading-relaxed">
       Aggiungi variabili come
       <span class="font-mono text-[11px] text-[var(--accent)]">&#123;&#123;cliente&#125;&#125;</span>
-      nel testo per creare prompt riutilizzabili. Compila i valori prima di copiare.
+      nel testo per creare prompt riutilizzabili.
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Braces } from '@lucide/vue'
+import { Braces, X } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/useDashboardContext'
 
 const { editor } = useDashboardContext()

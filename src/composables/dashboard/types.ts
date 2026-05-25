@@ -32,6 +32,18 @@ export interface DashboardSelectionContext {
   clearSelection: () => void
 }
 
+export interface DashboardLayoutContext {
+  navWidth: Ref<number>
+  onNavResizeStart: (event: PointerEvent) => void
+  listWidth: Ref<number>
+  onListResizeStart: (event: PointerEvent) => void
+}
+
+export interface DashboardFeedback {
+  kind: 'confirm-delete'
+  title: string
+}
+
 export interface DashboardEditorContext {
   editorTitle: Ref<string>
   editorContent: Ref<string>
@@ -54,6 +66,17 @@ export interface DashboardEditorContext {
   showInsertVar: Ref<boolean>
   newVarName: Ref<string>
   submitInsertVar: () => void
+  removeVariable: (name: string) => void
+  saveSuccess: Ref<boolean>
+  copySuccess: Ref<boolean>
+  feedback: Ref<DashboardFeedback | null>
+  deleteModalKey: Ref<number>
+  closeFeedback: () => void
+  requestDelete: () => void
+  requestDeletePrompt: (id: string, title: string) => void
+  confirmDelete: () => Promise<void>
+  duplicatePrompt: (prompt: Prompt & { id: string }) => Promise<void>
+  toggleFavoritePrompt: (prompt: Prompt & { id: string }) => Promise<void>
 }
 
 export interface DashboardFoldersContext {
@@ -81,4 +104,5 @@ export interface DashboardContext {
   selection: DashboardSelectionContext
   editor: DashboardEditorContext
   folders: DashboardFoldersContext
+  layout: DashboardLayoutContext
 }

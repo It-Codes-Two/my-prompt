@@ -21,3 +21,17 @@ export function syncVariableValues(
   }
   return next
 }
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+export function removeVariableFromContent(content: string, name: string): string {
+  const pattern = new RegExp(`\\{\\{\\s*${escapeRegExp(name)}\\s*\\}\\}`, 'g')
+  return content
+    .replace(pattern, '')
+    .replace(/ {2,}/g, ' ')
+    .replace(/ +\n/g, '\n')
+    .replace(/\n +/g, '\n')
+    .trimEnd()
+}

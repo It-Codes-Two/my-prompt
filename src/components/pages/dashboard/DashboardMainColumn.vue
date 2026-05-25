@@ -6,11 +6,7 @@
       <DashboardPromptList v-if="!isLibraryEmpty" />
 
       <div class="flex-1 flex flex-col overflow-hidden p-6 lg:p-8 overflow-y-auto">
-        <DashboardWelcome
-          v-if="isLibraryEmpty"
-          :first-name="firstName"
-          @create="editor.handleCreatePrompt()"
-        />
+        <DashboardWelcome v-if="isLibraryEmpty" :first-name="firstName" />
 
         <DashboardEmptyEditor v-else-if="!hasSelection" />
 
@@ -36,7 +32,7 @@ const emit = defineEmits<{
   'toggle-theme': []
 }>()
 
-const { user, filters, selection, editor } = useDashboardContext()
+const { user, filters, selection } = useDashboardContext()
 
 const firstName = user.firstName
 const isLibraryEmpty = filters.isLibraryEmpty
