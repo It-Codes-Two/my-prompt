@@ -1,6 +1,6 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/composables/auth/useAuth'
 
 export function useLoginForm() {
   const router = useRouter()

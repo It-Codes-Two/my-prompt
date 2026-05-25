@@ -10,8 +10,8 @@
 import DashboardSidebar from '@/components/pages/dashboard/DashboardSidebar.vue'
 import DashboardMainColumn from '@/components/pages/dashboard/DashboardMainColumn.vue'
 import DashboardFeedbackModal from '@/components/pages/dashboard/DashboardFeedbackModal.vue'
-import { provideDashboard } from '@/composables/useDashboardContext'
-import { useTheme } from '@/composables/useTheme'
+import { provideDashboard } from '@/composables/dashboard/useDashboardContext'
+import { useTheme } from '@/composables/ui/useTheme'
 
 provideDashboard()
 

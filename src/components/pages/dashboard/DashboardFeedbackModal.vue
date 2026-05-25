@@ -33,7 +33,7 @@
 import { computed } from 'vue'
 import { Trash2 } from '@lucide/vue'
 import BaseModal from '@/components/ui/BaseModal.vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
 

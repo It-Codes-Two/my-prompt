@@ -1,7 +1,7 @@
 import { ref, computed, watch, nextTick } from 'vue'
 import { useCurrentUser } from 'vuefire'
-import { useUserProfile } from './useUserProfile'
-import { useTheme, ACCENT_COLORS } from './useTheme'
+import { useUserProfile } from '@/composables/data/useUserProfile'
+import { useTheme, ACCENT_COLORS } from '@/composables/ui/useTheme'
 
 export function useSettings() {
   const user = useCurrentUser()

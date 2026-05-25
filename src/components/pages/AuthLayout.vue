@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import { Moon, Sun } from '@lucide/vue'
 import AuthPromptPreview from '@/components/pages/AuthPromptPreview.vue'
-import { useTheme } from '@/composables/useTheme'
+import { useTheme } from '@/composables/ui/useTheme'
 
 defineProps<{
   title: string

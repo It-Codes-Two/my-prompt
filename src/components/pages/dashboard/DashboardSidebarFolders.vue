@@ -88,7 +88,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, computed } from 'vue'
 import { Folder, FolderPlus } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { filters, folders } = useDashboardContext()
 

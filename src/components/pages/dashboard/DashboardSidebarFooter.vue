@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Settings } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { user } = useDashboardContext()
 

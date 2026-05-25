@@ -76,7 +76,7 @@ import AuthLayout from '@/components/pages/AuthLayout.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import PasswordStrength from '@/components/ui/PasswordStrength.vue'
-import { useRegisterForm } from '@/composables/useRegisterForm'
+import { useRegisterForm } from '@/composables/auth/useRegisterForm'
 
 const {
   name,

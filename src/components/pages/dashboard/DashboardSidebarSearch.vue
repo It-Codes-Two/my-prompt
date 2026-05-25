@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { Search } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { filters } = useDashboardContext()
 

@@ -108,8 +108,8 @@
 import { ref } from 'vue'
 import { ChevronDown, Files, FolderInput, GripVertical, MoreVertical, Star, Trash2 } from '@lucide/vue'
 import PromptFolderPicker from '@/components/ui/PromptFolderPicker.vue'
-import { useDropdown } from '@/composables/useDropdown'
-import { setPromptDragData } from '@/composables/usePromptDrag'
+import { useDropdown } from '@/composables/ui/useDropdown'
+import { setPromptDragData } from '@/composables/ui/usePromptDrag'
 import type { Folder, Prompt } from '@/types'
 
 const props = defineProps<{

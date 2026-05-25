@@ -1,15 +1,15 @@
 import { useCurrentUser } from 'vuefire'
-import { usePrompts } from '@/composables/usePrompts'
-import { useFolders } from '@/composables/useFolders'
-import { useDashboardUser } from './dashboard/useDashboardUser'
-import { useDashboardFilters } from './dashboard/useDashboardFilters'
-import { useDashboardSelection } from './dashboard/useDashboardSelection'
-import { usePromptEditorState } from './dashboard/usePromptEditorState'
-import { useFolderManager } from './dashboard/useFolderManager'
-import { useDashboardLayout } from './dashboard/useDashboardLayout'
-import type { DashboardContext } from './dashboard/types'
+import { usePrompts } from '@/composables/data/usePrompts'
+import { useFolders } from '@/composables/data/useFolders'
+import { useDashboardUser } from './useDashboardUser'
+import { useDashboardFilters } from './useDashboardFilters'
+import { useDashboardSelection } from './useDashboardSelection'
+import { usePromptEditorState } from './usePromptEditorState'
+import { useFolderManager } from './useFolderManager'
+import { useDashboardLayout } from './useDashboardLayout'
+import type { DashboardContext } from './types'
 
-export type { DashboardContext, DashboardFilter } from './dashboard/types'
+export type { DashboardContext, DashboardFilter } from './types'
 
 export function useDashboard(): DashboardContext {
   const userRef = useCurrentUser()

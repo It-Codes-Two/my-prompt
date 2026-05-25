@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import { useTypewriter } from '@/composables/useTypewriter'
+import { useTypewriter } from '@/composables/auth/useTypewriter'
 import type { AuthPreviewPrompt } from '@/types'
 
 export const AUTH_PREVIEW_PROMPTS: AuthPreviewPrompt[] = [

@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { DASHBOARD_NAV_ITEMS } from '@/constants/dashboardNav'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { filters } = useDashboardContext()
 

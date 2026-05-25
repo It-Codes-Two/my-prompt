@@ -61,7 +61,7 @@ import { ArrowLeft, CheckCircle } from '@lucide/vue'
 import AuthLayout from '@/components/pages/AuthLayout.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import { useForgotPasswordForm } from '@/composables/useForgotPasswordForm'
+import { useForgotPasswordForm } from '@/composables/auth/useForgotPasswordForm'
 
 const {
   step,

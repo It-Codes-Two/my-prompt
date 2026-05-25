@@ -57,7 +57,7 @@
 import AuthLayout from '@/components/pages/AuthLayout.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import { useLoginForm } from '@/composables/useLoginForm'
+import { useLoginForm } from '@/composables/auth/useLoginForm'
 
 const {
   email,

@@ -192,7 +192,7 @@ import { useRouter } from 'vue-router'
 import { ArrowLeft, Check } from '@lucide/vue'
 import BaseToggle from '@/components/ui/BaseToggle.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import { useSettings } from '@/composables/useSettings'
+import { useSettings } from '@/composables/settings/useSettings'
 
 const router = useRouter()
 

@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { X } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
 const editorTags = editor.editorTags

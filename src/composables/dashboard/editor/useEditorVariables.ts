@@ -4,7 +4,7 @@ import {
   fillPromptTemplate,
   removeVariableFromContent,
   syncVariableValues,
-} from '@/composables/usePromptVariables'
+} from '@/composables/data/usePromptVariables'
 import type { Prompt } from '@/types'
 
 export function useEditorVariables(

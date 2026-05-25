@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { Plus, SquarePen } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
 </script>

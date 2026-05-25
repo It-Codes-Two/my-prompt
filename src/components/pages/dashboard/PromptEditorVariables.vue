@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
 import { Braces, X } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
 

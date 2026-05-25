@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { fillPromptTemplate } from '@/composables/usePromptVariables'
+import { fillPromptTemplate } from '@/composables/data/usePromptVariables'
 import type { Prompt } from '@/types'
 import type { PromptEditorDeps, EditorForm } from './types'
 import type { EditorVariables } from './useEditorVariables'

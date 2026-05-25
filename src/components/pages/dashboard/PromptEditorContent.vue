@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { Plus } from '@lucide/vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
 

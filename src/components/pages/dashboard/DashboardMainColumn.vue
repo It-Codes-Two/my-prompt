@@ -22,7 +22,7 @@ import DashboardPromptList from '@/components/pages/DashboardPromptList.vue'
 import DashboardWelcome from '@/components/pages/DashboardWelcome.vue'
 import DashboardEmptyEditor from '@/components/pages/DashboardEmptyEditor.vue'
 import PromptEditor from '@/components/pages/dashboard/PromptEditor.vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 defineProps<{
   isDark: boolean

@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { toRef } from 'vue'
-import { usePasswordStrength } from '@/composables/usePasswordStrength'
+import { usePasswordStrength } from '@/composables/auth/usePasswordStrength'
 
 const props = defineProps<{ password: string }>()
 

@@ -1,6 +1,6 @@
 import { inject, provide, type InjectionKey } from 'vue'
-import { useDashboard } from '@/composables/useDashboard'
-import type { DashboardContext } from '@/composables/dashboard/types'
+import { useDashboard } from './useDashboard'
+import type { DashboardContext } from './types'
 
 export const DashboardKey: InjectionKey<DashboardContext> = Symbol('dashboard')
 

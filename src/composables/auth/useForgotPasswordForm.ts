@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/composables/auth/useAuth'
 
 export function useForgotPasswordForm() {
   const { sendPasswordReset, loading, error } = useAuth()

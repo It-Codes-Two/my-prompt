@@ -31,7 +31,7 @@ import DashboardSidebarFolders from './DashboardSidebarFolders.vue'
 import DashboardSidebarLibrary from './DashboardSidebarLibrary.vue'
 import DashboardSidebarTags from './DashboardSidebarTags.vue'
 import DashboardSidebarFooter from './DashboardSidebarFooter.vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { layout } = useDashboardContext()
 

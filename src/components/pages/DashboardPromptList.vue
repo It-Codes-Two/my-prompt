@@ -60,7 +60,7 @@ import { computed } from 'vue'
 import { ClipboardList, Plus } from '@lucide/vue'
 import PromptCard from '@/components/pages/PromptCard.vue'
 import ResizeHandle from '@/components/ui/ResizeHandle.vue'
-import { useDashboardContext } from '@/composables/useDashboardContext'
+import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 import { timeAgo } from '@/utils/timeAgo'
 
 const { filters, selection, folders, editor, layout } = useDashboardContext()

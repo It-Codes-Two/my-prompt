@@ -1,4 +1,4 @@
-import { useResizablePanel } from '@/composables/useResizablePanel'
+import { useResizablePanel } from '@/composables/ui/useResizablePanel'
 import type { DashboardLayoutContext } from './types'
 
 export function useDashboardLayout(): DashboardLayoutContext {

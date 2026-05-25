@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { useAuthPreview } from '@/composables/useAuthPreview'
+import { useAuthPreview } from '@/composables/auth/useAuthPreview'
 
 const { currentLabel, segments, tagline } = useAuthPreview()
 </script>

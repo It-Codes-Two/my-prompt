@@ -1,5 +1,5 @@
 import { ref, type Ref } from 'vue'
-import { getPromptIdFromDragEvent } from '@/composables/usePromptDrag'
+import { getPromptIdFromDragEvent } from '@/composables/ui/usePromptDrag'
 import type { Folder, Prompt } from '@/types'
 import type { DashboardFoldersContext } from './types'
 
