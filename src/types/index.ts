@@ -32,3 +32,8 @@ export interface Prompt {
   lastOpenedAt: Timestamp | null
   usageCount: number
 }
+
+export interface AuthPreviewPrompt {
+  label: string
+  text: string
+}
