@@ -1,6 +1,14 @@
 import { ref } from 'vue'
-import { signInWithEmailAndPassword, signOut, type AuthError } from 'firebase/auth'
-import { auth } from '@/config/firebase'
+import {
+  signInWithEmailAndPassword,
+  signOut,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
+  type AuthError,
+} from 'firebase/auth'
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { auth, db } from '@/config/firebase'
 
 export function useAuth() {
   const loading = ref(false)
@@ -18,20 +26,55 @@ export function useAuth() {
     }
   }
 
+  async function register(name: string, email: string, password: string) {
+    loading.value = true
+    error.value = null
+    try {
+      const { user } = await createUserWithEmailAndPassword(auth, email, password)
+      await updateProfile(user, { displayName: name })
+      await setDoc(doc(db, 'users', user.uid), {
+        displayName: name,
+        email,
+        photoURL: null,
+        createdAt: serverTimestamp(),
+        lastLogin: serverTimestamp(),
+        preferences: {},
+      })
+    } catch (err) {
+      error.value = mapAuthError((err as AuthError).code)
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function sendPasswordReset(email: string) {
+    loading.value = true
+    error.value = null
+    try {
+      await sendPasswordResetEmail(auth, email)
+    } catch (err) {
+      error.value = mapAuthError((err as AuthError).code)
+    } finally {
+      loading.value = false
+    }
+  }
+
   async function logout() {
     await signOut(auth)
   }
 
-  return { login, logout, loading, error }
+  return { login, register, sendPasswordReset, logout, loading, error }
 }
 
 function mapAuthError(code: string): string {
   switch (code) {
-    case 'auth/invalid-email':      return 'Email non valida'
-    case 'auth/user-not-found':     return 'Account non trovato'
-    case 'auth/wrong-password':     return 'Password errata'
-    case 'auth/invalid-credential': return 'Credenziali non valide'
-    case 'auth/too-many-requests':  return 'Troppi tentativi. Riprova tra qualche minuto.'
-    default:                        return 'Errore durante l\'accesso'
+    case 'auth/invalid-email':        return 'Email non valida'
+    case 'auth/user-not-found':       return 'Account non trovato'
+    case 'auth/wrong-password':       return 'Password errata'
+    case 'auth/invalid-credential':   return 'Credenziali non valide'
+    case 'auth/email-already-in-use': return 'Email già registrata'
+    case 'auth/weak-password':        return 'La password è troppo debole'
+    case 'auth/too-many-requests':    return 'Troppi tentativi. Riprova tra qualche minuto.'
+    default:                          return "Errore durante l'operazione"
   }
 }

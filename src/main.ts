@@ -5,6 +5,14 @@ import router from './router'
 import App from './App.vue'
 import './assets/main.css'
 
+const savedTheme = localStorage.getItem('mp-theme') ?? 'dark'
+document.documentElement.setAttribute('data-theme', savedTheme)
+const savedAccent = localStorage.getItem('mp-accent')
+if (savedAccent) {
+  document.documentElement.style.setProperty('--accent', savedAccent)
+  document.documentElement.style.setProperty('--accent-bg', savedAccent.replace(')', ' / 0.12)'))
+}
+
 createApp(App)
   .use(VueFire, {
     firebaseApp,

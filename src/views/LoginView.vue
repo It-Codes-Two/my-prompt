@@ -38,9 +38,9 @@
             <input type="checkbox" class="w-3.5 h-3.5 accent-[var(--accent)]" />
             Ricordami
           </label>
-          <a href="/forgot-password" class="text-xs text-[var(--accent)] hover:underline">
+          <RouterLink to="/forgot-password" class="text-xs text-[var(--accent)] hover:underline">
             Password dimenticata?
-          </a>
+          </RouterLink>
         </div>
 
         <!-- Firebase error -->
@@ -56,7 +56,7 @@
       <!-- Switch to register -->
       <p class="text-center mt-5 text-[13px] text-[var(--fg-secondary)]">
         Non hai un account?
-        <a href="/register" class="text-[var(--accent)] hover:underline">Registrati</a>
+        <RouterLink to="/register" class="text-[var(--accent)] hover:underline">Registrati</RouterLink>
       </p>
     </div>
   </div>
@@ -64,10 +64,12 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { useAuth } from '@/composables/useAuth'
 
+const router = useRouter()
 const { login, loading, error } = useAuth()
 
 const email = ref('')
@@ -96,5 +98,6 @@ function validate(): boolean {
 async function handleSubmit() {
   if (!validate()) return
   await login(email.value, password.value)
+  if (!error.value) router.push('/dashboard')
 }
 </script>
