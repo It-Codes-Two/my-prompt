@@ -1,5 +1,5 @@
 <template>
-  <div class="px-3 pt-3 pb-1">
+  <div id="tour-community" class="px-3 pt-3 pb-1">
     <RouterLink
       :to="{ name: 'dashboard-community' }"
       :class="navLinkClass"

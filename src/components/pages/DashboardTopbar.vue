@@ -31,6 +31,7 @@
       </div>
     </div>
     <button
+      id="tour-new-prompt"
       type="button"
       class="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
       @click="editor.handleCreatePrompt()"
