@@ -1,6 +1,5 @@
 import { ref, watch, onMounted } from 'vue'
 import { driver } from 'driver.js'
-import 'driver.js/dist/driver.css'
 import { useCurrentUser } from 'vuefire'
 import { doc, updateDoc } from 'firebase/firestore'
 import { db } from '@/config/firebase'
@@ -24,6 +23,7 @@ export function useTour() {
 
   function startTour() {
     const driverObj = driver({
+      allowClose: false,
       showProgress: true,
       progressText: '{{current}} of {{total}}',
       nextBtnText: 'Next →',
