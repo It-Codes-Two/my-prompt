@@ -28,20 +28,20 @@
       >
         <div class="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
           <Braces :size="15" class="text-[var(--accent)] shrink-0" />
-          <span class="text-[13px] font-medium">Variabili</span>
+          <span class="text-[13px] font-medium">Variables</span>
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto p-3">
           <slot name="variables" />
         </div>
         <div v-if="$slots.preview" class="shrink-0 border-t border-[var(--border)] p-3 max-h-[140px] overflow-y-auto bg-[var(--bg)]">
-          <div class="text-[10px] font-medium text-[var(--muted)] uppercase tracking-wider mb-1.5">Anteprima</div>
+          <div class="text-[10px] font-medium text-[var(--muted)] uppercase tracking-wider mb-1.5">Preview</div>
           <slot name="preview" />
         </div>
       </aside>
 
       <section class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div class="shrink-0 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)] text-[13px] font-medium">
-          Contenuto del prompt
+          Prompt content
         </div>
         <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
           <slot name="content" />

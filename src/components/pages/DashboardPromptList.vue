@@ -19,7 +19,7 @@
         >
           <ClipboardList :size="36" class="mb-4 text-[var(--muted)] opacity-40 shrink-0" />
           <p class="text-[14px] font-medium text-[var(--fg)] mb-1">
-            {{ isLibraryEmpty ? 'Nessun prompt' : 'Nessun risultato' }}
+            {{ isLibraryEmpty ? 'No prompts' : 'No results' }}
           </p>
           <button
             v-if="isLibraryEmpty"
@@ -28,7 +28,7 @@
             @click="editor.handleCreatePrompt()"
           >
             <Plus :size="18" />
-            Crea prompt
+            Create prompt
           </button>
         </div>
 
@@ -43,7 +43,7 @@
           @click="selection.selectPrompt(p.id)"
           @duplicate="editor.duplicatePrompt(p)"
           @favorite="editor.toggleFavoritePrompt(p)"
-          @delete="editor.requestDeletePrompt(p.id, p.title || 'Senza titolo')"
+          @delete="editor.requestDeletePrompt(p.id, p.title || 'Untitled')"
           @move="folderId => folders.movePromptToFolder(p.id, folderId)"
           @drag-start="folders.onPromptDragStart($event)"
           @drag-end="folders.onPromptDragEnd()"

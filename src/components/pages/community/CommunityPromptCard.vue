@@ -5,7 +5,7 @@
   >
     <div class="flex items-start justify-between gap-3">
       <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-[var(--fg)] line-clamp-2 leading-snug">
-        {{ prompt.title || 'Senza titolo' }}
+        {{ prompt.title || 'Untitled' }}
       </h3>
       <ArrowUpRight :size="16" class="text-[var(--muted)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
     </div>
@@ -25,7 +25,7 @@
     </div>
 
     <div class="flex items-center gap-3 text-[11px] text-[var(--muted)] pt-1 mt-auto">
-      <span class="truncate">di {{ prompt.authorName }}</span>
+      <span class="truncate">by {{ prompt.authorName }}</span>
       <span class="text-[var(--border)]">·</span>
       <span class="inline-flex items-center gap-1">
         <Copy :size="12" />

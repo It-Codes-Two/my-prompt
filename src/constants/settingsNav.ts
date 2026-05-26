@@ -16,26 +16,26 @@ export interface SettingsNavGroup {
 
 export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
   {
-    label: 'Generale',
+    label: 'General',
     items: [
-      { id: 'profile', label: 'Profilo', icon: User },
+      { id: 'profile', label: 'Profile', icon: User },
     ],
   },
   {
-    label: 'Personalizzazione',
+    label: 'Customization',
     items: [
-      { id: 'appearance', label: 'Aspetto', icon: Palette },
+      { id: 'appearance', label: 'Appearance', icon: Palette },
     ],
   },
   {
-    label: 'Preferenze',
+    label: 'Preferences',
     items: [
-      { id: 'notifications', label: 'Notifiche', icon: Bell },
-      { id: 'integrations', label: 'Integrazioni', icon: Plug },
+      { id: 'notifications', label: 'Notifications', icon: Bell },
+      { id: 'integrations', label: 'Integrations', icon: Plug },
     ],
   },
   {
-    label: 'Sicurezza',
+    label: 'Security',
     items: [
       { id: 'account', label: 'Account', icon: Shield },
     ],
@@ -44,23 +44,23 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
 
 export const SETTINGS_SECTION_LABELS: Record<SettingsSection, { title: string; description: string }> = {
   profile: {
-    title: 'Profilo',
-    description: 'Nome, email e avatar.',
+    title: 'Profile',
+    description: 'Name, email, and avatar.',
   },
   appearance: {
-    title: 'Aspetto',
-    description: 'Tema e colore accento.',
+    title: 'Appearance',
+    description: 'Theme and accent color.',
   },
   notifications: {
-    title: 'Notifiche',
-    description: 'Come e quando ricevere aggiornamenti.',
+    title: 'Notifications',
+    description: 'How and when to receive updates.',
   },
   integrations: {
-    title: 'Integrazioni',
-    description: 'Estensione browser e connessioni esterne.',
+    title: 'Integrations',
+    description: 'Browser extension and external connections.',
   },
   account: {
     title: 'Account',
-    description: 'Esportazione dati e eliminazione account.',
+    description: 'Data export and account deletion.',
   },
 }

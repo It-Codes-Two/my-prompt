@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-      Cartelle
+      Folders
     </div>
 
     <button
@@ -10,7 +10,7 @@
       @click="folders.startCreateFolder()"
     >
       <FolderPlus :size="18" class="shrink-0" />
-      Nuova cartella
+      New folder
     </button>
 
     <div v-if="isCreatingFolder" class="px-2 py-1.5">
@@ -18,7 +18,7 @@
         ref="folderInputRef"
         v-model="newFolderName"
         type="text"
-        placeholder="Nome cartella..."
+        placeholder="Folder name..."
         class="w-full px-2.5 py-1.5 text-[13px] rounded-[var(--radius-sm)] border border-[var(--accent)] bg-[var(--bg)] text-[var(--fg)] outline-none"
         @keydown="folders.handleCreateFolderKeydown($event)"
         @keydown.escape.prevent="folders.cancelCreateFolder()"
@@ -29,14 +29,14 @@
           class="flex-1 px-2 py-1 text-[11px] rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-medium cursor-pointer"
           @click="folders.submitCreateFolder()"
         >
-          Crea
+          Create
         </button>
         <button
           type="button"
           class="flex-1 px-2 py-1 text-[11px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--muted)] cursor-pointer hover:bg-[var(--hover)]"
           @click="folders.cancelCreateFolder()"
         >
-          Annulla
+          Cancel
         </button>
       </div>
     </div>
@@ -53,7 +53,7 @@
       @dragleave="folders.onFolderDragLeave()"
       @drop.prevent="folders.onPromptDrop(null, $event)"
     >
-      Trascina qui per rimuovere dalla cartella
+      Drag here to remove from folder
     </div>
 
     <button
@@ -80,7 +80,7 @@
     </button>
 
     <p v-if="draggingPromptId && foldersList.length" class="px-3 py-2 text-[11px] text-[var(--muted)]">
-      Rilascia su una cartella per spostare il prompt
+      Drop on a folder to move the prompt
     </p>
   </div>
 </template>

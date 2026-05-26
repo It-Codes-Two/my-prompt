@@ -50,7 +50,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
 
     const description = publishDescription.value.trim()
     if (!description) {
-      publishError.value = 'Aggiungi una descrizione breve per la community.'
+      publishError.value = 'Add a short description for the community.'
       return
     }
 
@@ -68,7 +68,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
       showPublishModal.value = false
       flashSuccess()
     } catch (err) {
-      publishError.value = err instanceof Error ? err.message : 'Pubblicazione fallita'
+      publishError.value = err instanceof Error ? err.message : 'Publishing failed'
     } finally {
       publishing.value = false
     }
@@ -87,7 +87,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
       variableValues: { ...variables.editorVariableValues.value },
     }
     await updatePublishedPrompt({ slug, prompt: promptWithLatest }).catch(() => {
-      // best effort: l'utente vedrà l'errore solo se rilancia esplicitamente
+      // best effort: user only sees the error if they explicitly retry
     })
   }
 
@@ -101,7 +101,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
       await unpublishPrompt(slug, selectedPrompt.value.id)
       flashSuccess()
     } catch (err) {
-      publishError.value = err instanceof Error ? err.message : 'Operazione fallita'
+      publishError.value = err instanceof Error ? err.message : 'Operation failed'
     } finally {
       publishing.value = false
     }

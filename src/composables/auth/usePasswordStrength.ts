@@ -13,7 +13,7 @@ export function usePasswordStrength(password: Ref<string>) {
   })
 
   const label = computed(() => {
-    const labels = ['', 'Debole', 'Discreta', 'Forte', 'Molto forte']
+    const labels = ['', 'Weak', 'Fair', 'Strong', 'Very strong']
     return labels[score.value] ?? ''
   })
 

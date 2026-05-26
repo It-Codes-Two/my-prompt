@@ -1,14 +1,14 @@
 <template>
   <AuthLayout
-    title="Bentornato"
-    subtitle="Accedi per gestire i tuoi prompt."
+    title="Welcome back"
+    subtitle="Sign in to manage your prompts."
   >
     <form @submit.prevent="submit" novalidate class="flex flex-col gap-5">
       <BaseInput
         label="Email"
         type="email"
         name="email"
-        placeholder="nome@esempio.com"
+        placeholder="name@example.com"
         autocomplete="email"
         variant="auth"
         v-model="email"
@@ -30,7 +30,7 @@
             to="/forgot-password"
             class="text-[12px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
-            Password dimenticata?
+            Forgot password?
           </RouterLink>
         </div>
       </div>
@@ -40,14 +40,14 @@
       </p>
 
       <BaseButton type="submit" variant="primary" size="auth" show-arrow :loading="loading">
-        Accedi
+        Sign in
       </BaseButton>
     </form>
 
     <template #footer>
-      Non hai un account?
+      Don't have an account?
       <RouterLink :to="{ path: '/register', query: $route.query }" class="text-[var(--accent)] hover:underline ml-1">
-        Registrati
+        Sign up
       </RouterLink>
     </template>
   </AuthLayout>

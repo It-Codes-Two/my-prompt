@@ -10,7 +10,7 @@
 
     <div class="space-y-4 text-left">
       <div class="flex flex-col gap-1.5">
-        <label class="text-[12px] font-medium text-[var(--muted)]">Nome</label>
+        <label class="text-[12px] font-medium text-[var(--muted)]">Name</label>
         <input
           v-model="name"
           type="text"

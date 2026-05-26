@@ -14,7 +14,7 @@
       </header>
 
       <div v-if="pending" class="text-center py-16">
-        <p class="text-[14px] text-[var(--muted)]">Caricamento...</p>
+        <p class="text-[14px] text-[var(--muted)]">Loading...</p>
       </div>
 
       <CommunityEmptyState
@@ -50,14 +50,14 @@ const prompts = data.displayPrompts
 const pending = data.pending
 
 const emptyTitle = computed(() => {
-  if (navigation.isSearchActive.value) return 'Nessun risultato'
-  if (navigation.category.value) return 'Nessun prompt in questa categoria'
-  return 'Nessun prompt disponibile'
+  if (navigation.isSearchActive.value) return 'No results'
+  if (navigation.category.value) return 'No prompts in this category'
+  return 'No prompts available'
 })
 
 const emptyMessage = computed(() => {
-  if (navigation.isSearchActive.value) return 'Prova con parole chiave diverse.'
-  if (navigation.category.value) return 'Non ci sono ancora prompt in questa categoria.'
-  return 'Torna a controllare presto.'
+  if (navigation.isSearchActive.value) return 'Try different keywords.'
+  if (navigation.category.value) return 'There are no prompts in this category yet.'
+  return 'Check back soon.'
 })
 </script>

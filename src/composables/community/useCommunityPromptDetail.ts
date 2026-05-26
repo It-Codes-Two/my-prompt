@@ -70,7 +70,7 @@ export function useCommunityPromptDetail(slug: Ref<string> | ComputedRef<string>
       saveSuccess.value = true
       setTimeout(() => router.push('/dashboard'), 600)
     } catch {
-      // fork fallito
+      // fork failed
     } finally {
       saving.value = false
     }

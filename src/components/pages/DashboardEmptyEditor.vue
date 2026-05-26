@@ -2,10 +2,10 @@
   <div class="flex flex-col items-center justify-center h-full px-8 text-center max-w-sm mx-auto">
     <SquarePen :size="40" class="mb-4 text-[var(--muted)] opacity-40 shrink-0" />
     <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-[var(--fg)] mb-2">
-      Seleziona un prompt
+      Select a prompt
     </h3>
     <p class="text-[14px] text-[var(--muted)] mb-8">
-      Scegli un prompt dalla lista, oppure creane uno nuovo.
+      Choose a prompt from the list, or create a new one.
     </p>
     <button
       type="button"
@@ -13,7 +13,7 @@
       @click="editor.handleCreatePrompt()"
     >
       <Plus :size="18" />
-      Crea prompt
+      Create prompt
     </button>
   </div>
 </template>

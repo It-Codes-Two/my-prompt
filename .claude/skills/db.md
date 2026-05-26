@@ -40,13 +40,13 @@ interface Prompt {
   updatedAt: Timestamp
   lastOpenedAt: Timestamp | null
   usageCount: number
-  publishedSlug: string | null   // slug del prompt pubblico associato, null se non pubblicato
+  publishedSlug: string | null   // slug of the associated public prompt, null if not published
 }
 ```
 
 ## publicPrompts/{slug}
 
-Doc ID = slug (URL pubblico stabile).
+Doc ID = slug (stable public URL).
 
 ```ts
 type PublicPromptStatus = 'published' | 'draft'
@@ -70,7 +70,7 @@ interface PublicPrompt {
 }
 ```
 
-### Regole Firestore (da configurare in Firebase Console)
+### Firestore rules (configure in Firebase Console)
 
 ```
 match /publicPrompts/{slug} {
@@ -85,4 +85,4 @@ match /publicPrompts/{slug} {
 }
 ```
 
-I contatori `forkCount` / `copyCount` sono incrementabili da chiunque autenticato (MVP); irrigidire con Cloud Function quando serve.
+The `forkCount` / `copyCount` counters can be incremented by any authenticated user (MVP); tighten with a Cloud Function when needed.

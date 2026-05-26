@@ -13,7 +13,7 @@ export function useForgotPasswordForm() {
   async function submit() {
     emailError.value = ''
     if (!email.value || !email.value.includes('@')) {
-      emailError.value = 'Inserisci un indirizzo email valido'
+      emailError.value = 'Enter a valid email address'
       return
     }
     await sendPasswordReset(email.value)

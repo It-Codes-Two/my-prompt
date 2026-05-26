@@ -1,7 +1,7 @@
 <template>
   <AuthLayout
-    :title="step === 1 ? 'Recupera accesso' : 'Email inviata'"
-    :subtitle="step === 1 ? 'Ti invieremo un link per reimpostare la password.' : 'Controlla la tua casella di posta.'"
+    :title="step === 1 ? 'Recover access' : 'Email sent'"
+    :subtitle="step === 1 ? 'We will send you a link to reset your password.' : 'Check your inbox.'"
   >
     <template v-if="step === 1">
       <form @submit.prevent="submit" novalidate class="flex flex-col gap-5">
@@ -9,7 +9,7 @@
           label="Email"
           type="email"
           name="email"
-          placeholder="nome@esempio.com"
+          placeholder="name@example.com"
           autocomplete="email"
           variant="auth"
           v-model="email"
@@ -21,7 +21,7 @@
         </p>
 
         <BaseButton type="submit" variant="primary" size="auth" show-arrow :loading="loading">
-          Invia link di recupero
+          Send recovery link
         </BaseButton>
       </form>
     </template>
@@ -32,13 +32,13 @@
           <CheckCircle :size="24" class="text-[var(--success)] shrink-0" />
         </div>
         <p class="text-[14px] text-[var(--muted)] leading-relaxed">
-          Abbiamo inviato le istruzioni a
+          We sent instructions to
           <span class="text-[var(--fg)] font-medium">{{ email }}</span>.
-          Segui il link nell'email per reimpostare la password.
+          Follow the link in the email to reset your password.
         </p>
         <RouterLink to="/login" class="w-full">
           <BaseButton variant="primary" size="auth" show-arrow>
-            Torna al login
+            Back to sign in
           </BaseButton>
         </RouterLink>
       </div>
@@ -50,7 +50,7 @@
         class="inline-flex items-center gap-1.5 text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
       >
         <ArrowLeft :size="14" />
-        Torna al login
+        Back to sign in
       </RouterLink>
     </template>
   </AuthLayout>

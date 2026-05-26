@@ -1,13 +1,13 @@
 <template>
   <AuthLayout
-    title="Crea il tuo spazio"
-    subtitle="Organizza, cerca e riusa i tuoi prompt."
+    title="Create your workspace"
+    subtitle="Organize, search, and reuse your prompts."
   >
     <form @submit.prevent="submit" novalidate class="flex flex-col gap-5">
       <BaseInput
-        label="Nome completo"
+        label="Full name"
         name="name"
-        placeholder="Mario Rossi"
+        placeholder="Jane Doe"
         autocomplete="name"
         variant="auth"
         v-model="name"
@@ -17,7 +17,7 @@
         label="Email"
         type="email"
         name="email"
-        placeholder="mario@esempio.com"
+        placeholder="jane@example.com"
         autocomplete="email"
         variant="auth"
         v-model="email"
@@ -29,7 +29,7 @@
           label="Password"
           type="password"
           name="password"
-          placeholder="Almeno 8 caratteri"
+          placeholder="At least 8 characters"
           autocomplete="new-password"
           variant="auth"
           v-model="password"
@@ -39,10 +39,10 @@
       </div>
 
       <BaseInput
-        label="Conferma password"
+        label="Confirm password"
         type="password"
         name="confirm"
-        placeholder="Ripeti la password"
+        placeholder="Repeat your password"
         autocomplete="new-password"
         variant="auth"
         v-model="confirm"
@@ -54,18 +54,18 @@
       </p>
 
       <BaseButton type="submit" variant="primary" size="auth" show-arrow :loading="loading">
-        Crea account
+        Create account
       </BaseButton>
 
       <p class="text-[11px] text-[var(--muted)] leading-relaxed text-center -mt-1">
-        Registrandoti accetti i Termini di Servizio e la Privacy Policy.
+        By signing up, you agree to the Terms of Service and Privacy Policy.
       </p>
     </form>
 
     <template #footer>
-      Hai già un account?
+      Already have an account?
       <RouterLink :to="{ path: '/login', query: $route.query }" class="text-[var(--accent)] hover:underline ml-1">
-        Accedi
+        Sign in
       </RouterLink>
     </template>
   </AuthLayout>

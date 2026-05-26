@@ -35,7 +35,7 @@
         @click="showLogoutModal = true"
       >
         <LogOut :size="18" class="shrink-0" />
-        Esci
+        Log out
       </button>
     </div>
 

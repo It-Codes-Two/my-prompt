@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MyPrompt — Impostazioni</title>
+  <title>MyPrompt — Settings</title>
   <style>
     :root {
       --bg:           oklch(12% 0.008 250);
@@ -320,49 +320,49 @@
 <body>
   <div class="page">
     <div class="top-bar">
-      <a class="back" href="dashboard.html" aria-label="Torna alla dashboard">←</a>
-      <h1>Impostazioni</h1>
+      <a class="back" href="dashboard.html" aria-label="Back to dashboard">←</a>
+      <h1>Settings</h1>
     </div>
 
-    <!-- Profilo -->
+    <!-- Profile -->
     <div class="section">
       <div class="section-header">
-        <h2>Profilo</h2>
-        <div class="desc">Le tue informazioni personali</div>
+        <h2>Profile</h2>
+        <div class="desc">Your personal information</div>
       </div>
       <div class="section-body">
         <div class="avatar-block">
-          <div class="avatar">M</div>
+          <div class="avatar">J</div>
           <div class="avatar-info">
-            <div class="av-name">Mario Rossi</div>
-            <div class="av-email">mario.rossi@esempio.com</div>
+            <div class="av-name">John Smith</div>
+            <div class="av-email">name@example.com</div>
           </div>
-          <button class="btn btn-sm" style="margin-left:auto" onclick="showToast('Simulato: caricamento foto')">Cambia foto</button>
+          <button class="btn btn-sm" style="margin-left:auto" onclick="showToast('Simulated: photo upload')">Change photo</button>
         </div>
         <div class="inline-fields" style="margin-top:16px">
           <div class="field">
-            <label for="settings-name">Nome</label>
-            <input type="text" id="settings-name" value="Mario Rossi" />
+            <label for="settings-name">Name</label>
+            <input type="text" id="settings-name" value="John Smith" />
           </div>
           <div class="field">
             <label for="settings-email">Email</label>
-            <input type="email" id="settings-email" value="mario.rossi@esempio.com" />
+            <input type="email" id="settings-email" value="name@example.com" />
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Aspetto -->
+    <!-- Appearance -->
     <div class="section">
       <div class="section-header">
-        <h2>Aspetto</h2>
-        <div class="desc">Tema e personalizzazione visiva</div>
+        <h2>Appearance</h2>
+        <div class="desc">Theme and visual customization</div>
       </div>
       <div class="section-body">
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Tema scuro</div>
-            <div class="ri-desc">Passa tra tema scuro e chiaro</div>
+            <div class="ri-label">Dark theme</div>
+            <div class="ri-desc">Switch between dark and light theme</div>
           </div>
           <label class="toggle-switch">
             <input type="checkbox" id="theme-switch" checked onchange="toggleTheme()" />
@@ -371,8 +371,8 @@
         </div>
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Colore accento</div>
-            <div class="ri-desc">Scegli il colore primario dell'interfaccia</div>
+            <div class="ri-label">Accent color</div>
+            <div class="ri-desc">Choose the primary interface color</div>
           </div>
         </div>
         <div class="color-options">
@@ -385,29 +385,29 @@
         </div>
         <div class="row" style="margin-top:12px">
           <div class="row-info">
-            <div class="ri-label">Dimensione testo</div>
-            <div class="ri-desc">Regola la dimensione del contenuto</div>
+            <div class="ri-label">Text size</div>
+            <div class="ri-desc">Adjust content size</div>
           </div>
           <select id="font-size" onchange="markUnsaved()" style="width:auto;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--fg);font:13px var(--font-body);outline:none">
-            <option value="14">Piccolo</option>
-            <option value="15" selected>Normale</option>
-            <option value="17">Grande</option>
+            <option value="14">Small</option>
+            <option value="15" selected>Normal</option>
+            <option value="17">Large</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- Notifiche -->
+    <!-- Notifications -->
     <div class="section">
       <div class="section-header">
-        <h2>Notifiche</h2>
-        <div class="desc">Gestisci le preferenze di notifica</div>
+        <h2>Notifications</h2>
+        <div class="desc">Manage notification preferences</div>
       </div>
       <div class="section-body">
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Notifiche push</div>
-            <div class="ri-desc">Ricevi aggiornamenti sulle novità</div>
+            <div class="ri-label">Push notifications</div>
+            <div class="ri-desc">Get updates on new features</div>
           </div>
           <label class="toggle-switch">
             <input type="checkbox" checked onchange="markUnsaved()" />
@@ -416,8 +416,8 @@
         </div>
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Email settimanali</div>
-            <div class="ri-desc">Riepilogo dei prompt più usati</div>
+            <div class="ri-label">Weekly emails</div>
+            <div class="ri-desc">Summary of your most-used prompts</div>
           </div>
           <label class="toggle-switch">
             <input type="checkbox" onchange="markUnsaved()" />
@@ -426,8 +426,8 @@
         </div>
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Suoni</div>
-            <div class="ri-desc">Effetti sonori per azioni principali</div>
+            <div class="ri-label">Sounds</div>
+            <div class="ri-desc">Sound effects for key actions</div>
           </div>
           <label class="toggle-switch">
             <input type="checkbox" checked onchange="markUnsaved()" />
@@ -437,51 +437,51 @@
       </div>
     </div>
 
-    <!-- Integrazioni -->
+    <!-- Integrations -->
     <div class="section">
       <div class="section-header">
-        <h2>Integrazioni</h2>
-        <div class="desc">Connetti MyPrompt ai tuoi strumenti</div>
+        <h2>Integrations</h2>
+        <div class="desc">Connect MyPrompt to your tools</div>
       </div>
       <div class="section-body">
         <div class="row">
           <div class="row-info">
-            <div class="ri-label">Estensione browser</div>
-            <div class="ri-desc">Collegata — Chrome 125+</div>
+            <div class="ri-label">Browser extension</div>
+            <div class="ri-desc">Connected — Chrome 125+</div>
           </div>
-          <span style="font-size:12px;color:var(--success);font-weight:500">Attiva</span>
+          <span style="font-size:12px;color:var(--success);font-weight:500">Active</span>
         </div>
         <div class="row">
           <div class="row-info">
             <div class="ri-label">API Key</div>
-            <div class="ri-desc">Per integrazioni custom e automazioni</div>
+            <div class="ri-desc">For custom integrations and automations</div>
           </div>
-          <button class="btn btn-sm" onclick="showToast('API key generata: mp_sk_••••')">Gestisci</button>
+          <button class="btn btn-sm" onclick="showToast('API key generated: mp_sk_••••')">Manage</button>
         </div>
       </div>
     </div>
 
-    <!-- Zona pericolo -->
+    <!-- Danger zone -->
     <div class="danger-zone">
       <div class="section">
         <div class="section-header">
-          <h2 style="color:var(--danger)">Zona pericolo</h2>
-          <div class="desc">Azioni irreversibili — fai attenzione</div>
+          <h2 style="color:var(--danger)">Danger zone</h2>
+          <div class="desc">Irreversible actions — proceed with caution</div>
         </div>
         <div class="section-body">
           <div class="row">
             <div class="row-info">
-              <div class="ri-label">Esporta dati</div>
-              <div class="ri-desc">Scarica tutti i tuoi prompt e le impostazioni</div>
+              <div class="ri-label">Export data</div>
+              <div class="ri-desc">Download all your prompts and settings</div>
             </div>
-            <button class="btn btn-sm" onclick="showToast('Esportazione avviata — controlla i download')">Esporta</button>
+            <button class="btn btn-sm" onclick="showToast('Export started — check your downloads')">Export</button>
           </div>
           <div class="row">
             <div class="row-info">
-              <div class="ri-label">Elimina account</div>
-              <div class="ri-desc">Cancella definitivamente account e dati</div>
+              <div class="ri-label">Delete account</div>
+              <div class="ri-desc">Permanently delete your account and data</div>
             </div>
-            <button class="btn btn-sm btn-danger" onclick="showToast('Conferma: clicca di nuovo per procedere')">Elimina</button>
+            <button class="btn btn-sm btn-danger" onclick="showToast('Confirm: click again to proceed')">Delete</button>
           </div>
         </div>
       </div>
@@ -489,8 +489,8 @@
 
     <!-- Save bar -->
     <div class="save-bar" id="save-bar">
-      <span class="sb-text" id="save-text">Tutte le modifiche sono salvate</span>
-      <button class="btn btn-accent" id="save-btn" style="display:none" onclick="saveSettings()">Salva modifiche</button>
+      <span class="sb-text" id="save-text">All changes saved</span>
+      <button class="btn btn-accent" id="save-btn" style="display:none" onclick="saveSettings()">Save changes</button>
     </div>
   </div>
 
@@ -529,13 +529,13 @@
       document.documentElement.style.setProperty('--accent', hex);
       document.documentElement.style.setProperty('--accent-bg', hex + ' / 0.12');
       try { localStorage.setItem('mp-accent', hex); } catch (_) {}
-      showToast('Colore accento aggiornato');
+      showToast('Accent color updated');
     }
 
     var unsaved = false;
     function markUnsaved() {
       unsaved = true;
-      document.getElementById('save-text').textContent = 'Hai modifiche non salvate';
+      document.getElementById('save-text').textContent = 'You have unsaved changes';
       document.getElementById('save-btn').style.display = '';
     }
 
@@ -545,10 +545,10 @@
       var size = document.getElementById('font-size').value;
       try { localStorage.setItem('mp-font-size', size); } catch (_) {}
       unsaved = false;
-      document.getElementById('save-text').textContent = 'Modifiche salvate ✓';
+      document.getElementById('save-text').textContent = 'Changes saved ✓';
       document.getElementById('save-text').className = 'sb-text saved';
       document.getElementById('save-btn').style.display = 'none';
-      showToast('Impostazioni salvate');
+      showToast('Settings saved');
       setTimeout(function () {
         document.getElementById('save-text').className = 'sb-text';
       }, 2000);

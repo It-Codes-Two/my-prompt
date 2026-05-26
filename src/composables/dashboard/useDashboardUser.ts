@@ -11,7 +11,7 @@ export function useDashboardUser(user: Ref<FirebaseUser | null | undefined>): Da
   const firstName = computed(() => {
     const name = user.value?.displayName?.trim()
     if (name) return name.split(' ')[0]!
-    return user.value?.email?.split('@')[0] ?? 'utente'
+    return user.value?.email?.split('@')[0] ?? 'user'
   })
 
   return { user, userInitials, firstName }

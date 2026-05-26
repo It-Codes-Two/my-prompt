@@ -37,8 +37,8 @@ function setNotif(key: NotifKey, val: boolean) {
 }
 
 const items: { key: NotifKey; label: string; description: string }[] = [
-  { key: 'notifPush', label: 'Notifiche push', description: 'Aggiornamenti sulle novità' },
-  { key: 'notifEmail', label: 'Email settimanali', description: 'Riepilogo prompt più usati' },
-  { key: 'notifSounds', label: 'Suoni', description: 'Feedback sonoro sulle azioni' },
+  { key: 'notifPush', label: 'Push notifications', description: 'Updates on what\'s new' },
+  { key: 'notifEmail', label: 'Weekly emails', description: 'Summary of most used prompts' },
+  { key: 'notifSounds', label: 'Sounds', description: 'Sound feedback for actions' },
 ]
 </script>

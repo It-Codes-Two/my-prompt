@@ -4,27 +4,27 @@ import type { AuthPreviewPrompt } from '@/types'
 
 export const AUTH_PREVIEW_PROMPTS: AuthPreviewPrompt[] = [
   {
-    label: 'Analisi',
-    text: 'Analizza {{documento}} e riassumi i punti chiave in massimo {{num_parole}} parole.',
+    label: 'Analysis',
+    text: 'Analyze {{document}} and summarize the key points in at most {{num_words}} words.',
   },
   {
     label: 'Email',
-    text: 'Scrivi una email per {{destinatario}} riguardo a {{argomento}} con tono {{tono}}.',
+    text: 'Write an email to {{recipient}} about {{subject}} with a {{tone}} tone.',
   },
   {
-    label: 'Traduzione',
-    text: 'Traduci in {{lingua}} mantenendo il tono {{tono}} del testo originale.',
+    label: 'Translation',
+    text: 'Translate into {{language}} while keeping the {{tone}} of the original text.',
   },
   {
-    label: 'Contenuti',
-    text: 'Genera {{num}} idee per {{topic}} pensate per {{piattaforma}}.',
+    label: 'Content',
+    text: 'Generate {{num}} ideas for {{topic}} tailored for {{platform}}.',
   },
 ]
 
 export const AUTH_PREVIEW_TAGLINES = [
-  'Variabili dinamiche, tag e cartelle.',
-  'Trova il prompt giusto in pochi secondi.',
-  'Duplica, modifica, riusa — sempre.',
+  'Dynamic variables, tags, and folders.',
+  'Find the right prompt in seconds.',
+  'Duplicate, edit, reuse — always.',
 ]
 
 export function parsePromptSegments(text: string): { text: string; highlight: boolean }[] {
@@ -62,7 +62,7 @@ export function useAuthPreview() {
     pauseMs: 3200,
   })
 
-  const currentLabel = computed(() => AUTH_PREVIEW_PROMPTS[activeIndex.value]?.label ?? 'Anteprima')
+  const currentLabel = computed(() => AUTH_PREVIEW_PROMPTS[activeIndex.value]?.label ?? 'Preview')
   const segments = computed(() => parsePromptSegments(displayed.value))
 
   return { displayed, currentLabel, segments, tagline }

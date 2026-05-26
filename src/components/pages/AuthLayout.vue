@@ -15,7 +15,7 @@
         <button
           type="button"
           class="w-9 h-9 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-full border border-[var(--border)] transition-colors ml-auto"
-          aria-label="Cambia tema"
+          aria-label="Toggle theme"
           @click="toggleTheme"
         >
           <Sun v-if="isDark" :size="17" />

@@ -1,7 +1,7 @@
 <template>
   <BaseModal
     :open="open"
-    title="Pubblica in Community"
+    title="Publish to Community"
     :icon="Globe"
     icon-bg-class="bg-[var(--accent-bg)]"
     icon-class="text-[var(--accent)]"
@@ -10,18 +10,18 @@
   >
     <div class="flex flex-col gap-3 text-left -mt-1">
       <p class="text-[13px] text-[var(--muted)] leading-relaxed">
-        Il prompt sarà visibile a tutti su <span class="font-mono text-[12px] text-[var(--fg)]">/p/{{ slugPreview }}</span>. Puoi rimuoverlo in qualsiasi momento.
+        This prompt will be visible to everyone at <span class="font-mono text-[12px] text-[var(--fg)]">/p/{{ slugPreview }}</span>. You can remove it at any time.
       </p>
 
       <div class="flex flex-col gap-1.5">
         <label class="text-[12px] font-medium text-[var(--fg-secondary)]">
-          Descrizione breve
+          Short description
         </label>
         <textarea
           :value="modelValue"
           rows="3"
           maxlength="180"
-          placeholder="A cosa serve questo prompt? Una frase basta."
+          placeholder="What is this prompt for? One sentence is enough."
           class="w-full px-3 py-2.5 text-[13px] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] placeholder:text-[var(--muted)] outline-none resize-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/15 transition-all"
           @input="$emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
         />
@@ -40,7 +40,7 @@
         :disabled="publishing"
         @click="$emit('close')"
       >
-        Annulla
+        Cancel
       </button>
       <button
         type="button"
@@ -48,7 +48,7 @@
         :disabled="publishing"
         @click="$emit('confirm')"
       >
-        {{ publishing ? 'Pubblicazione...' : 'Pubblica' }}
+        {{ publishing ? 'Publishing...' : 'Publish' }}
       </button>
     </template>
   </BaseModal>

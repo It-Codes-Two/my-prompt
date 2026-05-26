@@ -1,8 +1,8 @@
 <template>
   <BaseModal
     :open="open"
-    title="Salva nei miei prompt"
-    message="Per aggiungere questo prompt a I miei prompt devi accedere. Registrati gratis o accedi se hai già un account."
+    title="Save to my prompts"
+    message="Sign in to add this prompt to My prompts. Sign up for free or sign in if you already have an account."
     :icon="Library"
     icon-bg-class="bg-[var(--accent-bg)]"
     icon-class="text-[var(--accent)]"
@@ -14,14 +14,14 @@
         class="flex-1 px-4 py-2.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] text-[13px] font-medium hover:bg-[var(--hover)] transition-colors text-center no-underline"
         @click="$emit('close')"
       >
-        Accedi
+        Sign in
       </RouterLink>
       <RouterLink
         :to="registerRoute"
         class="flex-1 px-4 py-2.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity text-center no-underline"
         @click="$emit('close')"
       >
-        Registrati
+        Sign up
       </RouterLink>
     </template>
   </BaseModal>

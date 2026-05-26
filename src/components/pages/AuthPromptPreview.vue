@@ -7,10 +7,10 @@
 
     <div class="flex flex-col items-center w-full max-w-xl xl:max-w-2xl">
       <h2 class="text-[32px] xl:text-[42px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5">
-        I tuoi prompt,<br />sempre a portata.
+        Your prompts,<br />always at hand.
       </h2>
       <p class="text-[15px] xl:text-[16px] text-[var(--muted)] leading-relaxed mb-10 max-w-md">
-        Organizza, cerca e riusa i prompt che usi ogni giorno con l'AI.
+        Organize, search, and reuse the prompts you use every day with AI.
       </p>
 
       <div class="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-5 xl:p-6 text-left min-h-[160px] flex flex-col">

@@ -11,7 +11,7 @@
       @click="$emit('select', null)"
     >
       <FolderOutput :size="16" class="shrink-0 text-[var(--muted)]" />
-      Senza cartella
+      No folder
     </button>
     <button
       v-for="folder in folders"
@@ -29,7 +29,7 @@
       <span class="truncate">{{ folder.name }}</span>
     </button>
     <p v-if="!folders.length" class="px-3 py-2 text-[12px] text-[var(--muted)]">
-      Nessuna cartella — creane una dalla sidebar
+      No folders — create one from the sidebar
     </p>
   </div>
 </template>

@@ -19,7 +19,7 @@
         'absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-[var(--radius-sm)] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-opacity cursor-pointer z-10',
         active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
       ]"
-      aria-label="Opzioni prompt"
+      aria-label="Prompt options"
       @click.stop="toggleMenu"
     >
       <MoreVertical :size="16" />
@@ -36,7 +36,7 @@
         @click="onDuplicate"
       >
         <Files :size="16" class="shrink-0 text-[var(--muted)]" />
-        Duplica
+        Duplicate
       </button>
       <button
         type="button"
@@ -45,7 +45,7 @@
         @click="onFavorite"
       >
         <Star :size="16" class="shrink-0" :fill="prompt.isFavorite ? 'currentColor' : 'none'" />
-        {{ prompt.isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti' }}
+        {{ prompt.isFavorite ? 'Remove from favorites' : 'Add to favorites' }}
       </button>
       <button
         type="button"
@@ -53,7 +53,7 @@
         @click="onDelete"
       >
         <Trash2 :size="16" class="shrink-0" />
-        Elimina
+        Delete
       </button>
       <button
         type="button"
@@ -61,7 +61,7 @@
         @click="showMovePicker = !showMovePicker"
       >
         <FolderInput :size="16" class="shrink-0 text-[var(--muted)]" />
-        Sposta
+        Move
         <ChevronDown :size="14" class="ml-auto shrink-0 text-[var(--muted)]" :class="showMovePicker ? 'rotate-180' : ''" />
       </button>
       <div v-if="showMovePicker" class="border-t border-[var(--border)] max-h-[200px] overflow-y-auto">
@@ -86,10 +86,10 @@
             fill="currentColor"
             class="text-[var(--accent)] shrink-0"
           />
-          <span class="truncate">{{ prompt.title || 'Senza titolo' }}</span>
+          <span class="truncate">{{ prompt.title || 'Untitled' }}</span>
         </div>
         <div class="text-[13px] text-[var(--muted)] line-clamp-2 leading-[1.5]">
-          {{ prompt.content || 'Nessun contenuto' }}
+          {{ prompt.content || 'No content' }}
         </div>
         <div class="flex items-center gap-1.5 mt-2 text-[11px] text-[var(--muted)]">
           <span

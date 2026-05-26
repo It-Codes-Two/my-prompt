@@ -4,7 +4,7 @@
       v-if="!isDesktop && isPromptDetail"
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Torna indietro"
+      aria-label="Go back"
       @click="goBack"
     >
       <ArrowLeft :size="18" />
@@ -13,7 +13,7 @@
       v-else-if="!isDesktop"
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Apri menu"
+      aria-label="Open menu"
       @click="layout.toggleSidebar()"
     >
       <Menu :size="18" />
@@ -31,20 +31,20 @@
       to="/dashboard"
       class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-sm)] text-[13px] font-medium text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline shrink-0"
     >
-      La mia libreria
+      My library
     </RouterLink>
     <RouterLink
       v-if="isLoggedIn"
       to="/dashboard"
       class="sm:hidden w-8 h-8 grid place-items-center rounded-full bg-[var(--accent)] text-white text-[11px] font-semibold no-underline shrink-0"
-      aria-label="La mia libreria"
+      aria-label="My library"
     >
       {{ initials }}
     </RouterLink>
     <button
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Cambia tema"
+      aria-label="Toggle theme"
       @click="toggleTheme"
     >
       <Sun v-if="isDark" :size="18" />

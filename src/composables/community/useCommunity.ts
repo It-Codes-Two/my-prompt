@@ -74,21 +74,21 @@ export function useCommunity(): CommunityContext {
 
   const sectionTitle = computed(() => {
     if (route.name === 'community-prompt' || route.name === 'dashboard-community-prompt') {
-      return 'Dettaglio prompt'
+      return 'Prompt detail'
     }
-    if (isSearchActive.value) return 'Risultati ricerca'
+    if (isSearchActive.value) return 'Search results'
     if (category.value) return category.value.label
     return sectionMeta.value.label
   })
 
   const sectionDescription = computed(() => {
     if (route.name === 'community-prompt' || route.name === 'dashboard-community-prompt') {
-      return 'Leggi, personalizza e salva questo prompt.'
+      return 'Read, customize, and save this prompt.'
     }
     if (isSearchActive.value) {
       return searchQuery.value.trim()
-        ? `Prompt che corrispondono a "${searchQuery.value.trim()}".`
-        : 'Cerca per titolo, descrizione o tag.'
+        ? `Prompts matching "${searchQuery.value.trim()}".`
+        : 'Search by title, description, or tag.'
     }
     if (category.value) return category.value.description
     return sectionMeta.value.description

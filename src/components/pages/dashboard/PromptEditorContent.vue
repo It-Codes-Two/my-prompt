@@ -1,7 +1,7 @@
 <template>
   <textarea
     v-model="editorContent"
-    placeholder="Scrivi le istruzioni per l'AI. Usa {{nome_variabile}} dove il testo deve cambiare ogni volta."
+    placeholder="Write instructions for the AI. Use {{variable_name}} where the text should change each time."
     class="w-full flex-1 min-h-0 p-4 text-[14px] leading-[1.7] border-0 bg-transparent text-[var(--fg)] resize-none outline-none placeholder:text-[var(--muted)]"
   />
 
@@ -10,7 +10,7 @@
       <input
         v-model="newVarName"
         type="text"
-        placeholder="nome_variabile"
+        placeholder="variable_name"
         class="flex-1 px-2.5 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] outline-none focus:border-[var(--accent)] font-mono"
         @keydown.enter.prevent="editor.submitInsertVar()"
       />
@@ -19,7 +19,7 @@
         class="px-2.5 py-1.5 text-[12px] rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-medium cursor-pointer"
         @click="editor.submitInsertVar()"
       >
-        Inserisci
+        Insert
       </button>
     </div>
     <button
@@ -28,7 +28,7 @@
       @click="showInsertVar = !showInsertVar"
     >
       <Plus :size="13" />
-      Aggiungi variabile
+      Add variable
     </button>
   </div>
 </template>

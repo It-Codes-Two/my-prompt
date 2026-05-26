@@ -31,7 +31,7 @@ export function usePublishPrompt() {
       const snapshot = await getDoc(publicPromptRef(candidate))
       if (!snapshot.exists()) return candidate
     }
-    throw new Error('Impossibile generare uno slug univoco')
+    throw new Error('Unable to generate a unique slug')
   }
 
   async function publishPrompt({ prompt, description }: PublishPromptInput): Promise<string> {
@@ -42,8 +42,8 @@ export function usePublishPrompt() {
     await setDoc(publicPromptRef(slug), {
       slug,
       authorId: user.value.uid,
-      authorName: user.value.displayName ?? 'Anonimo',
-      title: prompt.title || 'Senza titolo',
+      authorName: user.value.displayName ?? 'Anonymous',
+      title: prompt.title || 'Untitled',
       description: description.trim(),
       content: prompt.content,
       tags: [...(prompt.tags ?? [])],
@@ -69,7 +69,7 @@ export function usePublishPrompt() {
     if (!user.value) throw new Error('Not authenticated')
 
     const payload: Record<string, unknown> = {
-      title: prompt.title || 'Senza titolo',
+      title: prompt.title || 'Untitled',
       content: prompt.content,
       tags: [...(prompt.tags ?? [])],
       variableValues: { ...(prompt.variableValues ?? {}) },

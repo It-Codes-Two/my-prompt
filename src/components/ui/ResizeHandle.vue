@@ -2,7 +2,7 @@
   <div
     role="separator"
     aria-orientation="vertical"
-    aria-label="Ridimensiona pannello"
+    aria-label="Resize panel"
     class="absolute top-0 -right-1 z-10 w-2 h-full cursor-col-resize group/handle"
     @pointerdown="$emit('resize-start', $event)"
   >

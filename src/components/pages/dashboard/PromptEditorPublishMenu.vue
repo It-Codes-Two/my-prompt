@@ -13,7 +13,7 @@
     >
       <Check v-if="publishSuccess" :size="15" />
       <Globe v-else :size="15" />
-      {{ publishSuccess ? 'Pubblicato' : 'Pubblica' }}
+      {{ publishSuccess ? 'Published' : 'Publish' }}
     </button>
 
     <button
@@ -23,7 +23,7 @@
       @click="toggle"
     >
       <CheckCircle2 :size="15" />
-      In community
+      In Community
       <ChevronDown :size="13" :class="open ? 'rotate-180' : ''" />
     </button>
 
@@ -39,7 +39,7 @@
         @click="close"
       >
         <ExternalLink :size="15" class="shrink-0 text-[var(--muted)]" />
-        Apri pagina community
+        Open community page
       </RouterLink>
       <button
         type="button"
@@ -47,7 +47,7 @@
         @click="onUnpublish"
       >
         <Trash2 :size="15" class="shrink-0" />
-        Rimuovi da community
+        Remove from community
       </button>
     </div>
   </div>

@@ -1,66 +1,71 @@
-# Convenzioni MyPrompt
+# MyPrompt Conventions
 
-## Struttura cartelle
+## Folder structure
 
 ```
 src/
 ├── components/
-│   ├── ui/          # componenti riutilizzabili (Button, Input, Modal…)
-│   └── pages/       # componenti specifici di una pagina
-├── views/           # view collegate al router
-├── composables/     # tutta la logica business (useXxx.ts)
-├── types/           # tipi TypeScript
-└── firebase.ts      # riferimenti Firestore centralizzati
+│   ├── ui/          # reusable components (Button, Input, Modal…)
+│   └── pages/       # page-specific components
+├── views/           # router-connected views
+├── composables/     # all business logic (useXxx.ts)
+├── types/           # TypeScript types
+└── firebase.ts      # centralized Firestore references
 ```
 
-## Struttura file Vue
+## Vue file structure
 
-Ordine fisso dei blocchi nei `.vue`:
+Fixed block order in `.vue` files:
 1. `<template>`
 2. `<script setup lang="ts">`
 
-## Componenti
+## Components
 
 - Naming: PascalCase (`MyComponent.vue`)
-- `components/ui/` → base components riutilizzabili (`BaseButton.vue`, `BaseInput.vue`, ecc.) — vanno creati subito, non inline
-- **Riutilizzo obbligatorio**: prima di creare un nuovo componente, verificare sempre se ne esiste già uno adatto in `components/ui/` o `components/pages/`
-- `components/pages/` → componenti legati a una specifica pagina/feature
-- `views/` → solo le view del router, con suffisso `View` (es. `LoginView.vue`), niente logica diretta
+- `components/ui/` → reusable base components (`BaseButton.vue`, `BaseInput.vue`, etc.) — create these upfront, not inline
+- **Mandatory reuse**: before creating a new component, always check whether a suitable one already exists in `components/ui/` or `components/pages/`
+- `components/pages/` → components tied to a specific page/feature
+- `views/` → router views only, with `View` suffix (e.g. `LoginView.vue`), no direct logic
 
-## Stile
+## Styling
 
-- Solo Tailwind CSS utility classes
-- Niente `<style>` scoped, SCSS o CSS custom
+- Tailwind CSS utility classes only
+- No scoped `<style>`, SCSS, or custom CSS
 
-## Logica e stato
+## Logic and state
 
-- Tutta la logica va in composables (`src/composables/useXxx.ts`)
-- I componenti Vue non contengono funzioni proprie: le importano dai composables
-- Stato e dati: solo VueFire (`useCollection`, `useDocument`)
-- Niente Pinia o altri store
+- All logic goes in composables (`src/composables/useXxx.ts`)
+- Vue components must not contain their own functions: import them from composables
+- State and data: VueFire only (`useCollection`, `useDocument`)
+- No Pinia or other stores
 
-## Autenticazione Firebase
+## Firebase authentication
 
-- Provider supportati: **solo email + password** (`signInWithEmailAndPassword`)
-- Niente Google OAuth, magic link o altri provider
-- La logica auth va in `src/composables/useAuth.ts`
+- Supported providers: **email + password only** (`signInWithEmailAndPassword`)
+- No Google OAuth, magic link, or other providers
+- Auth logic goes in `src/composables/useAuth.ts`
 
 ## Firestore
 
-- Tutti i riferimenti alle collection Firestore centralizzati in `src/firebase.ts`
-- Nessun riferimento diretto a Firestore nei componenti o nelle view
+- All Firestore collection references centralized in `src/firebase.ts`
+- No direct Firestore references in components or views
 
-## Icone
+## Icons
 
-- Libreria: **Lucide Vue** (`@lucide/vue`)
-- Import per icona (tree-shaking): `import { Search, Star } from '@lucide/vue'`
-- Uso nel template: `<Search :size="18" class="shrink-0" />`
-- Props comuni: `size`, `stroke-width`, `color`, `class`
-- Per icone dinamiche (es. nav): salvare il **componente** nell'array, non una stringa emoji
-- Niente emoji o caratteri Unicode come icone UI (⌕, ★, ⚙, ←, ecc.)
-- Dimensioni standard: `18` sidebar/inline, `20` bottoni, `32–40` empty state
+- Library: **Lucide Vue** (`@lucide/vue`)
+- Per-icon imports (tree-shaking): `import { Search, Star } from '@lucide/vue'`
+- Template usage: `<Search :size="18" class="shrink-0" />`
+- Common props: `size`, `stroke-width`, `color`, `class`
+- For dynamic icons (e.g. nav): store the **component** in the array, not an emoji string
+- No emoji or Unicode characters as UI icons (⌕, ★, ⚙, ←, etc.)
+- Standard sizes: `18` sidebar/inline, `20` buttons, `32–40` empty state
 
 ## TypeScript
 
-- Tipi e interfacce in `src/types/`
-- Variabili env sempre con prefisso `VITE_`
+- Types and interfaces in `src/types/`
+- Env variables always prefixed with `VITE_`
+
+## UI language
+
+- All user-facing strings must be **English**: labels, placeholders, buttons, modals, toasts, empty states, `aria-label`, `title`, and error messages
+- Do not add Italian (or other non-English) copy in the UI; keep docs and code comments in English as well

@@ -19,7 +19,7 @@
       <button
         type="button"
         class="w-9 h-9 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors"
-        aria-label="Cambia tema"
+        aria-label="Toggle theme"
         @click="toggleTheme"
       >
         <Sun v-if="isDark" :size="17" />
@@ -31,12 +31,12 @@
           to="/dashboard"
           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity no-underline"
         >
-          La mia libreria
+          My library
         </RouterLink>
         <RouterLink
           to="/dashboard"
           class="w-9 h-9 grid place-items-center rounded-full bg-[var(--accent)] text-white text-[13px] font-semibold no-underline"
-          :aria-label="`Vai alla libreria di ${displayName}`"
+          :aria-label="`Go to ${displayName}'s library`"
         >
           {{ initials }}
         </RouterLink>
@@ -47,13 +47,13 @@
           to="/login"
           class="px-3 py-1.5 rounded-[var(--radius-sm)] text-[13px] font-medium text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
         >
-          Accedi
+          Sign in
         </RouterLink>
         <RouterLink
           to="/register"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity no-underline"
         >
-          Registrati
+          Sign up
         </RouterLink>
       </template>
     </div>
@@ -71,7 +71,7 @@ const user = useCurrentUser()
 
 const isLoggedIn = computed(() => Boolean(user.value))
 
-const displayName = computed(() => user.value?.displayName ?? user.value?.email ?? 'Utente')
+const displayName = computed(() => user.value?.displayName ?? user.value?.email ?? 'User')
 
 const initials = computed(() => {
   const source = user.value?.displayName ?? user.value?.email ?? '?'

@@ -19,7 +19,7 @@ export function useEditorForm(
   })
 
   function resetForNewPrompt(folderId: string | null) {
-    editorTitle.value = 'Nuovo prompt'
+    editorTitle.value = 'New prompt'
     editorContent.value = ''
     editorTags.value = []
     editorFolderId.value = folderId

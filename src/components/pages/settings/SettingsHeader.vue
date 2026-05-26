@@ -13,7 +13,7 @@
           class="inline-flex items-center gap-1.5 text-[12px] text-[var(--success)]"
         >
           <Check :size="14" />
-          Salvato
+          Saved
         </span>
         <button
           v-if="isDirty"
@@ -23,7 +23,7 @@
           @click="save()"
         >
           <LoaderCircle v-if="saving" :size="15" class="animate-spin" />
-          Salva
+          Save
         </button>
       </div>
     </div>

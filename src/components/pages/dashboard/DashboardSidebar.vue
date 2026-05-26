@@ -3,7 +3,7 @@
     :is-desktop="isDesktop"
     :open="sidebarOpen"
     :width="navWidth"
-    drawer-label="Navigazione dashboard"
+    drawer-label="Dashboard navigation"
     @close="closeSidebar"
     @resize-start="onNavResizeStart"
   >

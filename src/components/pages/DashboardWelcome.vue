@@ -1,10 +1,10 @@
 <template>
   <div class="flex flex-col items-center justify-center h-full px-8 text-center max-w-md mx-auto">
     <h2 class="text-[26px] font-semibold tracking-[-0.03em] leading-tight mb-2 text-[var(--fg)]">
-      Ciao, {{ firstName }}
+      Hi, {{ firstName }}
     </h2>
     <p class="text-[15px] text-[var(--muted)] mb-10">
-      Crea il tuo primo prompt e inizia a costruire la libreria.
+      Create your first prompt and start building your library.
     </p>
 
     <button
@@ -13,7 +13,7 @@
       @click="editor.handleCreatePrompt()"
     >
       <Plus :size="20" />
-      Crea il tuo primo prompt
+      Create your first prompt
     </button>
   </div>
 </template>

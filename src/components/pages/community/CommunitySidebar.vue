@@ -3,7 +3,7 @@
     :is-desktop="isDesktop"
     :open="sidebarOpen"
     :width="navWidth"
-    drawer-label="Navigazione community"
+    drawer-label="Community navigation"
     @close="closeSidebar"
     @resize-start="onNavResizeStart"
   >

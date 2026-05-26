@@ -25,7 +25,7 @@ export function useDashboardForkHandler({ selectedId }: UseDashboardForkHandlerO
       const newId = await forkPublicPrompt(slug)
       selectedId.value = newId
     } catch {
-      // fork fallito: ignoriamo silenziosamente, l'utente vede comunque la dashboard
+      // fork failed: silently ignore, user still sees the dashboard
     }
   }
 

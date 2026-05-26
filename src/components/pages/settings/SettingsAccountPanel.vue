@@ -1,22 +1,22 @@
 <template>
   <div class="w-full divide-y divide-[var(--border)]">
-    <SettingsRow label="Esporta dati" description="Scarica prompt e impostazioni in JSON">
+    <SettingsRow label="Export data" description="Download prompts and settings as JSON">
       <button
         type="button"
         disabled
         class="px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--muted)] cursor-not-allowed"
       >
-        Presto
+        Coming soon
       </button>
     </SettingsRow>
 
-    <SettingsRow label="Elimina account" description="Cancella definitivamente account e tutti i dati">
+    <SettingsRow label="Delete account" description="Permanently delete your account and all data">
       <button
         type="button"
         class="px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--danger)] text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors cursor-pointer"
         @click="$emit('delete-account')"
       >
-        Elimina
+        Delete
       </button>
     </SettingsRow>
   </div>

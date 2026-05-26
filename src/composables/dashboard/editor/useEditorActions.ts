@@ -63,7 +63,7 @@ export function useEditorActions({ deps, form, variables }: EditorActionsInput) 
   async function duplicatePrompt(prompt: Prompt & { id: string }) {
     const id = await deps.createPrompt(prompt.folderId)
     await deps.updatePrompt(id, {
-      title: `${prompt.title || 'Senza titolo'} (copia)`,
+      title: `${prompt.title || 'Untitled'} (copy)`,
       content: prompt.content,
       tags: [...prompt.tags],
       folderId: prompt.folderId,

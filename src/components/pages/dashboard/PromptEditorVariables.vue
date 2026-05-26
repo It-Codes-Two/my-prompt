@@ -9,13 +9,13 @@
           @click="editor.removeVariable(v)"
         >
           <X :size="11" />
-          Rimuovi
+          Remove
         </button>
       </div>
       <input
         :value="variableValues[v] ?? ''"
         type="text"
-        :placeholder="`Valore per ${v}`"
+        :placeholder="`Value for ${v}`"
         class="w-full px-2.5 py-1.5 text-[13px] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] outline-none focus:border-[var(--accent)]"
         @input="editor.setVariableValue(v, ($event.target as HTMLInputElement).value)"
       />

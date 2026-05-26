@@ -21,11 +21,11 @@ export function useLoginForm() {
     passwordError.value = ''
     let valid = true
     if (!email.value || !email.value.includes('@')) {
-      emailError.value = 'Inserisci un indirizzo email valido'
+      emailError.value = 'Enter a valid email address'
       valid = false
     }
     if (!password.value) {
-      passwordError.value = 'Inserisci la password'
+      passwordError.value = 'Enter your password'
       valid = false
     }
     return valid

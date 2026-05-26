@@ -1,14 +1,14 @@
 <template>
   <div class="flex flex-col flex-1 min-h-0">
     <div v-if="loadingState" class="flex flex-1 items-center justify-center">
-      <p class="text-[14px] text-[var(--muted)]">Caricamento...</p>
+      <p class="text-[14px] text-[var(--muted)]">Loading...</p>
     </div>
 
     <div v-else-if="notFound" class="flex flex-1 items-center justify-center">
       <CommunityEmptyState
         :icon="FileQuestion"
-        title="Prompt non trovato"
-        message="Il link potrebbe essere sbagliato o il prompt non è più pubblico."
+        title="Prompt not found"
+        message="The link may be wrong or the prompt is no longer public."
       />
     </div>
 

@@ -12,7 +12,7 @@ const router = useRouter()
 const { deleteAccount } = provideSettings()
 
 async function handleDeleteAccount() {
-  if (!confirm('Eliminare definitivamente il tuo account e tutti i dati? Questa azione è irreversibile.')) return
+  if (!confirm('Permanently delete your account and all data? This action cannot be undone.')) return
   await deleteAccount()
   router.push(POST_LOGOUT_ROUTE)
 }

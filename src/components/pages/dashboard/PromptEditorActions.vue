@@ -18,7 +18,7 @@
   >
     <Check v-if="saveSuccess" :size="15" class="shrink-0" />
     <Save v-else :size="15" class="shrink-0" />
-    {{ saveSuccess ? 'Salvato' : 'Salva' }}
+    {{ saveSuccess ? 'Saved' : 'Save' }}
   </button>
   <button
     type="button"
@@ -32,7 +32,7 @@
   >
     <Check v-if="copySuccess" :size="15" class="shrink-0" />
     <Copy v-else :size="15" class="shrink-0" />
-    {{ copySuccess ? 'Copiato' : 'Copia' }}
+    {{ copySuccess ? 'Copied' : 'Copy' }}
   </button>
 
   <PublishPromptModal

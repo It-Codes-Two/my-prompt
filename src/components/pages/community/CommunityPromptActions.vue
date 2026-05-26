@@ -12,7 +12,7 @@
     >
       <Check v-if="copySuccess" :size="15" />
       <Copy v-else :size="15" />
-      {{ copySuccess ? 'Copiato' : 'Copia prompt' }}
+      {{ copySuccess ? 'Copied' : 'Copy prompt' }}
     </button>
 
     <button
@@ -51,8 +51,8 @@ defineEmits<{
 }>()
 
 const saveLabel = computed(() => {
-  if (props.saveSuccess) return 'Salvato'
-  if (props.saving) return 'Salvataggio...'
-  return props.isLoggedIn ? 'Salva nella libreria' : 'Salva nella libreria'
+  if (props.saveSuccess) return 'Saved'
+  if (props.saving) return 'Saving...'
+  return 'Save to library'
 })
 </script>

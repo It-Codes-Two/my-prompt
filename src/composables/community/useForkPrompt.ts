@@ -45,7 +45,7 @@ export function useForkPrompt() {
 
     if (snapshot.exists()) {
       const source = snapshot.data() as PublicPrompt
-      if (source.status !== 'published') throw new Error('Prompt non disponibile')
+      if (source.status !== 'published') throw new Error('Prompt not available')
 
       const newId = await createPrivatePromptFromSource(user.value.uid, source)
 
@@ -57,7 +57,7 @@ export function useForkPrompt() {
     }
 
     const seedSource = seedToForkSource(slug)
-    if (!seedSource) throw new Error('Prompt non trovato')
+    if (!seedSource) throw new Error('Prompt not found')
 
     return createPrivatePromptFromSource(user.value.uid, seedSource)
   }

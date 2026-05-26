@@ -16,16 +16,36 @@ const router = createRouter({
       meta: { layout: 'public' },
     },
     {
-      path: '/community/piu-usati',
+      path: '/community/most-used',
       name: 'community-trending',
       component: () => import('@/views/CommunityView.vue'),
       meta: { layout: 'public' },
+    },
+    {
+      path: '/community/piu-usati',
+      redirect: '/community/most-used',
     },
     {
       path: '/community/tag/:tag',
       name: 'community-tag',
       component: () => import('@/views/CommunityView.vue'),
       meta: { layout: 'public' },
+    },
+    {
+      path: '/community/tag/scrittura',
+      redirect: '/community/tag/writing',
+    },
+    {
+      path: '/community/tag/codice',
+      redirect: '/community/tag/code',
+    },
+    {
+      path: '/community/tag/produttivita',
+      redirect: '/community/tag/productivity',
+    },
+    {
+      path: '/community/tag/studio',
+      redirect: '/community/tag/study',
     },
     {
       path: '/p/:slug',
@@ -64,10 +84,14 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
-      path: '/dashboard/community/piu-usati',
+      path: '/dashboard/community/most-used',
       name: 'dashboard-community-trending',
       component: () => import('@/views/DashboardView.vue'),
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/dashboard/community/piu-usati',
+      redirect: '/dashboard/community/most-used',
     },
     {
       path: '/dashboard/community/tag/:tag',

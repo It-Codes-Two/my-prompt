@@ -19,7 +19,7 @@
       class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-sm)] text-[12px] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
     >
       <UserPlus :size="16" class="shrink-0" />
-      Pubblica un prompt
+      Publish a prompt
     </RouterLink>
 
     <RouterLink
@@ -28,7 +28,7 @@
       class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-sm)] text-[12px] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
     >
       <Globe :size="16" class="shrink-0" />
-      Pubblica un prompt
+      Publish a prompt
     </RouterLink>
   </div>
 </template>

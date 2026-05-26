@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-      Libreria
+      Library
     </div>
     <button
       v-for="item in DASHBOARD_NAV_ITEMS"

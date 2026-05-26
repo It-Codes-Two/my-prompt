@@ -1,10 +1,10 @@
 <template>
   <div class="w-full divide-y divide-[var(--border)]">
-    <SettingsRow label="Tema scuro" description="Passa tra tema scuro e chiaro">
+    <SettingsRow label="Dark theme" description="Switch between dark and light theme">
       <BaseToggle :model-value="isDark" @update:model-value="toggleTheme" />
     </SettingsRow>
 
-    <SettingsRow label="Colore accento" description="Colore primario dell'interfaccia">
+    <SettingsRow label="Accent color" description="Primary interface color">
       <div class="flex gap-2">
         <button
           v-for="color in ACCENT_COLORS"
@@ -15,7 +15,7 @@
             'w-6 h-6 rounded-full border-2 transition-colors cursor-pointer',
             currentAccent() === color ? 'border-[var(--fg)]' : 'border-transparent hover:border-[var(--muted)]',
           ]"
-          :aria-label="'Colore accento'"
+          :aria-label="'Accent color'"
           @click="setAccent(color)"
         />
       </div>

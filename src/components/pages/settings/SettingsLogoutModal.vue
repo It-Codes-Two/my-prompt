@@ -1,8 +1,8 @@
 <template>
   <BaseModal
     :open="open"
-    title="Uscire dall'account?"
-    message="Verrai disconnesso da MyPrompt. Potrai accedere di nuovo in qualsiasi momento."
+    title="Log out of your account?"
+    message="You will be signed out of MyPrompt. You can sign in again at any time."
     :icon="LogOut"
     icon-bg-class="bg-[var(--accent-bg)]"
     icon-class="text-[var(--accent)]"
@@ -15,14 +15,14 @@
         class="flex-1 px-4 py-2.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] text-[13px] font-medium hover:bg-[var(--hover)] transition-colors cursor-pointer"
         @click="$emit('close')"
       >
-        Annulla
+        Cancel
       </button>
       <button
         type="button"
         class="flex-1 px-4 py-2.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity cursor-pointer"
         @click="$emit('confirm')"
       >
-        Esci
+        Log out
       </button>
     </template>
   </BaseModal>

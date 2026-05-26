@@ -6,29 +6,29 @@ export interface CommunityCategory {
 
 export const COMMUNITY_CATEGORIES: CommunityCategory[] = [
   {
-    slug: 'scrittura',
-    label: 'Scrittura',
-    description: 'Email, blog, copy e contenuti testuali',
+    slug: 'writing',
+    label: 'Writing',
+    description: 'Email, blog, copy, and written content',
   },
   {
-    slug: 'codice',
-    label: 'Codice',
-    description: 'Debug, review e spiegazioni tecniche',
+    slug: 'code',
+    label: 'Code',
+    description: 'Debug, review, and technical explanations',
   },
   {
     slug: 'marketing',
     label: 'Marketing',
-    description: 'Ads, social e landing page',
+    description: 'Ads, social, and landing pages',
   },
   {
-    slug: 'produttivita',
-    label: 'Produttività',
-    description: 'Planning, riunioni e organizzazione',
+    slug: 'productivity',
+    label: 'Productivity',
+    description: 'Planning, meetings, and organization',
   },
   {
-    slug: 'studio',
-    label: 'Studio',
-    description: 'Spiegazioni, quiz e ripasso',
+    slug: 'study',
+    label: 'Study',
+    description: 'Explanations, quizzes, and review',
   },
 ]
 

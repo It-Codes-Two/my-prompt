@@ -16,21 +16,21 @@ export const COMMUNITY_NAV_ITEMS: CommunityNavItem[] = [
     section: 'featured',
     routeName: 'community',
     icon: Sparkles,
-    label: 'In evidenza',
-    description: 'I prompt più recenti dalla community.',
+    label: 'Featured',
+    description: 'The latest prompts from the community.',
   },
   {
     section: 'trending',
     routeName: 'community-trending',
     icon: Flame,
-    label: 'Più usati',
-    description: 'Classifica per copie e salvataggi.',
+    label: 'Most used',
+    description: 'Ranked by copies and saves.',
   },
 ]
 
 export const COMMUNITY_MY_PROMPTS = {
   icon: Bookmark,
-  label: 'I miei prompt',
-  descriptionGuest: 'Accedi per gestire la tua libreria privata.',
-  descriptionAuth: 'Vai alla tua libreria personale.',
+  label: 'My prompts',
+  descriptionGuest: 'Sign in to manage your private library.',
+  descriptionAuth: 'Go to your personal library.',
 } as const

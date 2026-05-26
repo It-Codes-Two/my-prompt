@@ -7,7 +7,7 @@
         class="px-2 py-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] text-[13px] outline-none focus:border-[var(--accent)] cursor-pointer"
         @change="editorFolderId = ($event.target as HTMLSelectElement).value || null"
       >
-        <option value="">Senza cartella</option>
+        <option value="">No folder</option>
         <option v-for="f in foldersList" :key="f.id" :value="f.id">{{ f.name }}</option>
       </select>
     </label>
@@ -24,7 +24,7 @@
       </span>
       <input
         type="text"
-        placeholder="Aggiungi tag"
+        placeholder="Add tag"
         class="text-[12px] bg-transparent text-[var(--muted)] outline-none min-w-[80px] placeholder:text-[var(--muted)]"
         @keydown="editor.handleTagKeydown($event)"
       />

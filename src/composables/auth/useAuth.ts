@@ -68,13 +68,13 @@ export function useAuth() {
 
 function mapAuthError(code: string): string {
   switch (code) {
-    case 'auth/invalid-email':        return 'Email non valida'
-    case 'auth/user-not-found':       return 'Account non trovato'
-    case 'auth/wrong-password':       return 'Password errata'
-    case 'auth/invalid-credential':   return 'Credenziali non valide'
-    case 'auth/email-already-in-use': return 'Email già registrata'
-    case 'auth/weak-password':        return 'La password è troppo debole'
-    case 'auth/too-many-requests':    return 'Troppi tentativi. Riprova tra qualche minuto.'
-    default:                          return "Errore durante l'operazione"
+    case 'auth/invalid-email':        return 'Invalid email'
+    case 'auth/user-not-found':       return 'Account not found'
+    case 'auth/wrong-password':       return 'Incorrect password'
+    case 'auth/invalid-credential':   return 'Invalid credentials'
+    case 'auth/email-already-in-use': return 'Email already registered'
+    case 'auth/weak-password':        return 'Password is too weak'
+    case 'auth/too-many-requests':    return 'Too many attempts. Try again in a few minutes.'
+    default:                          return 'An error occurred'
   }
 }

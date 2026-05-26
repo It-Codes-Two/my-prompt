@@ -56,21 +56,21 @@ export function useDashboardFilters(
 
   const activeFolderName = computed(() => {
     if (!activeFolderId.value) return null
-    return (folders.value ?? []).find(f => f.id === activeFolderId.value)?.name ?? 'Cartella'
+    return (folders.value ?? []).find(f => f.id === activeFolderId.value)?.name ?? 'Folder'
   })
 
   const filterLabel = computed(() => {
-    if (activeFolderId.value) return activeFolderName.value ?? 'Cartella'
-    if (activeFilter.value === 'favorites') return 'Preferiti'
-    if (activeFilter.value === 'recent') return 'Recenti'
-    return 'Tutti i prompt'
+    if (activeFolderId.value) return activeFolderName.value ?? 'Folder'
+    if (activeFilter.value === 'favorites') return 'Favorites'
+    if (activeFilter.value === 'recent') return 'Recent'
+    return 'All prompts'
   })
 
   const filterDescription = computed(() => {
-    if (activeFolderId.value) return 'Prompt in questa cartella'
-    if (activeFilter.value === 'favorites') return 'I prompt che hai contrassegnato'
-    if (activeFilter.value === 'recent') return 'Aperti di recente'
-    return 'I prompt che hai salvato'
+    if (activeFolderId.value) return 'Prompts in this folder'
+    if (activeFilter.value === 'favorites') return 'Prompts you have starred'
+    if (activeFilter.value === 'recent') return 'Recently opened'
+    return 'Prompts you have saved'
   })
 
   const isLibraryEmpty = computed(() => (prompts.value ?? []).length === 0)

@@ -5,7 +5,7 @@
         v-if="mobilePanelOpen"
         type="button"
         class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-        aria-label="Torna alle impostazioni"
+        aria-label="Back to settings"
         @click="backToNav()"
       >
         <ArrowLeft :size="18" />
@@ -14,12 +14,12 @@
         v-else
         to="/dashboard"
         class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors no-underline shrink-0"
-        aria-label="Torna alla dashboard"
+        aria-label="Back to dashboard"
       >
         <ArrowLeft :size="18" />
       </RouterLink>
       <span class="text-[15px] font-semibold tracking-tight flex-1 truncate">
-        {{ mobilePanelOpen ? sectionTitle : 'Impostazioni' }}
+        {{ mobilePanelOpen ? sectionTitle : 'Settings' }}
       </span>
     </header>
 
@@ -31,11 +31,11 @@
               <RouterLink
                 to="/dashboard"
                 class="w-7 h-7 rounded-[var(--radius-sm)] grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline shrink-0"
-                aria-label="Torna alla dashboard"
+                aria-label="Back to dashboard"
               >
                 <ArrowLeft :size="16" />
               </RouterLink>
-              <span class="text-[15px] font-semibold tracking-tight">Impostazioni</span>
+              <span class="text-[15px] font-semibold tracking-tight">Settings</span>
             </div>
 
             <SettingsSidebar />

@@ -4,7 +4,7 @@
       v-if="!isDesktop && hasSelection"
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Torna alla lista"
+      aria-label="Back to list"
       @click="selection.clearSelection()"
     >
       <ArrowLeft :size="18" />
@@ -13,7 +13,7 @@
       v-else-if="!isDesktop"
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Apri menu"
+      aria-label="Open menu"
       @click="layout.toggleSidebar()"
     >
       <Menu :size="18" />
@@ -36,13 +36,13 @@
       @click="editor.handleCreatePrompt()"
     >
       <Plus :size="16" />
-      <span class="hidden sm:inline">Nuovo Prompt</span>
-      <span class="sm:hidden">Nuovo</span>
+      <span class="hidden sm:inline">New Prompt</span>
+      <span class="sm:hidden">New</span>
     </button>
     <button
       type="button"
       class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
-      aria-label="Cambia tema"
+      aria-label="Toggle theme"
       @click="$emit('toggle-theme')"
     >
       <Sun v-if="isDark" :size="18" />
@@ -69,5 +69,5 @@ const { user, filters, editor, selection, layout } = useDashboardContext()
 const filterLabel = filters.filterLabel
 const hasSelection = selection.hasSelection
 const isDesktop = layout.isDesktop
-const greeting = computed(() => `Ciao, ${user.firstName.value}`)
+const greeting = computed(() => `Hi, ${user.firstName.value}`)
 </script>

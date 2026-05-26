@@ -18,7 +18,7 @@ export function useEditorDeleteModal(deps: PromptEditorDeps) {
 
   function requestDelete() {
     if (!deps.selectedId.value) return
-    openDeleteModal(deps.selectedId.value, deps.selectedPrompt.value?.title || 'Senza titolo')
+    openDeleteModal(deps.selectedId.value, deps.selectedPrompt.value?.title || 'Untitled')
   }
 
   function requestDeletePrompt(id: string, title: string) {

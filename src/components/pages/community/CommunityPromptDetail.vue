@@ -9,17 +9,17 @@
         <span class="text-[var(--border)]">·</span>
         <span class="inline-flex items-center gap-1.5">
           <Copy :size="13" />
-          {{ prompt.copyCount ?? 0 }} copie
+          {{ prompt.copyCount ?? 0 }} copies
         </span>
         <span class="text-[var(--border)]">·</span>
         <span class="inline-flex items-center gap-1.5">
           <Bookmark :size="13" />
-          {{ prompt.forkCount ?? 0 }} salvataggi
+          {{ prompt.forkCount ?? 0 }} saves
         </span>
       </div>
 
       <h1 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-tight text-[var(--fg)]">
-        {{ prompt.title || 'Senza titolo' }}
+        {{ prompt.title || 'Untitled' }}
       </h1>
 
       <p v-if="prompt.description" class="text-[15px] text-[var(--muted)] leading-relaxed">
@@ -38,7 +38,7 @@
     </header>
 
     <section class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-5">
-      <div class="text-[11px] font-medium text-[var(--muted)] uppercase tracking-wider mb-2">Contenuto</div>
+      <div class="text-[11px] font-medium text-[var(--muted)] uppercase tracking-wider mb-2">Content</div>
       <p class="text-[15px] leading-[1.75] text-[var(--fg)] whitespace-pre-wrap">{{ prompt.content }}</p>
     </section>
   </article>

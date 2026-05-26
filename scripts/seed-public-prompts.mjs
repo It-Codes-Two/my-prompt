@@ -1,7 +1,7 @@
 /**
- * Seed script per publicPrompts in Firestore.
+ * Seed script for publicPrompts in Firestore.
  *
- * Uso:
+ * Usage:
  *   SEED_EMAIL=... SEED_PASSWORD=... npm run seed:community
  */
 import { readFileSync, existsSync } from 'node:fs'
@@ -47,12 +47,12 @@ const email = process.env.SEED_EMAIL
 const password = process.env.SEED_PASSWORD
 
 if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
-  console.error('Mancano VITE_API_KEY / VITE_PROJECT_ID in .env')
+  console.error('Missing VITE_API_KEY / VITE_PROJECT_ID in .env')
   process.exit(1)
 }
 
 if (!email || !password) {
-  console.error('Imposta SEED_EMAIL e SEED_PASSWORD per autenticarti su Firebase.')
+  console.error('Set SEED_EMAIL and SEED_PASSWORD to authenticate with Firebase.')
   process.exit(1)
 }
 
@@ -61,7 +61,7 @@ const auth = getAuth(app)
 const db = getFirestore(app)
 
 const { user } = await signInWithEmailAndPassword(auth, email, password)
-console.log(`Autenticato come ${user.email}`)
+console.log(`Authenticated as ${user.email}`)
 
 let created = 0
 let skipped = 0
@@ -70,7 +70,7 @@ for (const seed of SEED_PROMPTS) {
   const ref = doc(db, 'publicPrompts', seed.slug)
   const existing = await getDoc(ref)
   if (existing.exists()) {
-    console.log(`  skip  ${seed.slug} (già presente)`)
+    console.log(`  skip  ${seed.slug} (already exists)`)
     skipped += 1
     continue
   }
@@ -96,4 +96,4 @@ for (const seed of SEED_PROMPTS) {
   created += 1
 }
 
-console.log(`\nFatto: ${created} creati, ${skipped} saltati.`)
+console.log(`\nDone: ${created} created, ${skipped} skipped.`)
