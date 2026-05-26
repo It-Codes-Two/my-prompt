@@ -7,7 +7,7 @@
     @close="closeSidebar"
     @resize-start="onNavResizeStart"
   >
-    <aside class="flex flex-col h-full w-full bg-[var(--sidebar-bg)] border-r border-[var(--border)] lg:border-r">
+    <aside id="tour-sidebar" class="flex flex-col h-full w-full bg-[var(--sidebar-bg)] border-r border-[var(--border)] lg:border-r">
       <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--border)] shrink-0">
         <div class="w-7 h-7 rounded-lg bg-[var(--accent)] grid place-items-center text-white text-sm font-bold shrink-0">P</div>
         <span class="text-[15px] font-semibold tracking-tight flex-1">MyPrompt</span>

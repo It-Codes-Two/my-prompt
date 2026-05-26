@@ -5,7 +5,7 @@
     <div class="flex flex-1 overflow-hidden min-h-0">
       <DashboardPromptList v-if="showList" />
 
-      <div v-if="showEditor" class="flex-1 flex flex-col overflow-hidden min-h-0">
+      <div v-if="showEditor" id="tour-editor" class="flex-1 flex flex-col overflow-hidden min-h-0">
         <DashboardWelcome v-if="isLibraryEmpty" :first-name="firstName" />
 
         <DashboardEmptyEditor v-else-if="!hasSelection" />

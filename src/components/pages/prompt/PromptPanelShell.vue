@@ -7,7 +7,7 @@
           <slot name="meta" />
         </div>
       </div>
-      <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2 shrink-0">
+      <div v-if="$slots.actions" id="tour-actions" class="flex flex-wrap items-center gap-2 shrink-0">
         <slot name="actions" />
       </div>
     </header>
@@ -24,6 +24,7 @@
     >
       <aside
         v-if="hasVariables && $slots.variables"
+        id="tour-variables"
         class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden max-h-[280px] lg:max-h-none"
       >
         <div class="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
@@ -39,7 +40,7 @@
         </div>
       </aside>
 
-      <section class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section id="tour-content" class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div class="shrink-0 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)] text-[13px] font-medium">
           Prompt content
         </div>

@@ -10,6 +10,16 @@
       </button>
     </SettingsRow>
 
+    <SettingsRow label="Guided tour" description="Replay the intro tour of the app">
+      <button
+        type="button"
+        class="px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
+        @click="restartTour"
+      >
+        Replay tour
+      </button>
+    </SettingsRow>
+
     <SettingsRow label="Delete account" description="Permanently delete your account and all data">
       <button
         type="button"
@@ -23,7 +33,16 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
+import { scheduleTourRestart } from '@/composables/ui/useTour'
 
 defineEmits<{ 'delete-account': [] }>()
+
+const router = useRouter()
+
+function restartTour() {
+  scheduleTourRestart()
+  router.push({ name: 'dashboard' })
+}
 </script>

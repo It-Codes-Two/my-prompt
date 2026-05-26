@@ -18,6 +18,7 @@ import { provideDashboard } from '@/composables/dashboard/useDashboardContext'
 import { provideCommunity } from '@/composables/community/useCommunityContext'
 import { useDashboardForkHandler } from '@/composables/dashboard/useDashboardForkHandler'
 import { useTheme } from '@/composables/ui/useTheme'
+import { useTour } from '@/composables/ui/useTour'
 import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
 const route = useRoute()
@@ -28,6 +29,14 @@ provideCommunity()
 useDashboardForkHandler({ selectedId: dashboard.selection.selectedId })
 
 const { isDark, toggleTheme } = useTheme()
+
+useTour({
+  hasSelection: dashboard.selection.hasSelection,
+  selectedPrompt: dashboard.selection.selectedPrompt,
+  handleCreatePrompt: dashboard.editor.handleCreatePrompt,
+  editorContent: dashboard.editor.editorContent,
+  editorVariables: dashboard.editor.editorVariables,
+})
 
 const isCommunityMode = computed(() => isDashboardCommunityPath(route.path))
 </script>
