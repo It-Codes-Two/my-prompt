@@ -49,16 +49,18 @@ export function useTour(deps: TourDeps) {
     })
   }
 
-  // Creates a prompt and sets demo content with variables.
-  // Uses a retry loop because useEditorForm's watch on selectedPrompt
-  // fires asynchronously after Firestore delivers the doc and resets editorContent.
-  // We keep setting content until editorVariables stays populated after a nextTick flush.
+  // Ensures a prompt with variables is open before the variables tour step.
+  // If no prompt is selected, creates one. Then sets demo content with {{variables}}.
+  // Uses a retry loop because useEditorForm's watch (triggered by Firestore delivery)
+  // can fire asynchronously and reset editorContent — we keep setting until it sticks.
   async function ensureVariablesVisible(): Promise<void> {
     if (deps.hasSelection.value && deps.editorVariables.value.length > 0) return
 
-    await deps.handleCreatePrompt()
-    await waitForSelectedPrompt()
-    await nextTick() // flush useEditorForm's watch that resets editorContent
+    if (!deps.hasSelection.value) {
+      await deps.handleCreatePrompt()
+      await waitForSelectedPrompt()
+      await nextTick() // flush the useEditorForm watch that resets editorContent from Firestore
+    }
 
     for (let i = 0; i < 10; i++) {
       deps.editorContent.value = TOUR_DEMO_CONTENT
