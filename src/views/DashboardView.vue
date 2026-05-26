@@ -30,7 +30,13 @@ useDashboardForkHandler({ selectedId: dashboard.selection.selectedId })
 
 const { isDark, toggleTheme } = useTheme()
 
-useTour()
+useTour({
+  hasSelection: dashboard.selection.hasSelection,
+  selectedPrompt: dashboard.selection.selectedPrompt,
+  handleCreatePrompt: dashboard.editor.handleCreatePrompt,
+  editorContent: dashboard.editor.editorContent,
+  editorVariables: dashboard.editor.editorVariables,
+})
 
 const isCommunityMode = computed(() => isDashboardCommunityPath(route.path))
 </script>
