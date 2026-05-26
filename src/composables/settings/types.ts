@@ -4,6 +4,9 @@ import type { SettingsSection } from '@/constants/settingsNav'
 export interface SettingsContext {
   activeSection: Ref<SettingsSection>
   setSection: (section: SettingsSection) => void
+  isDesktop: Ref<boolean>
+  mobilePanelOpen: Ref<boolean>
+  backToNav: () => void
   name: Ref<string>
   email: Ref<string>
   notifPush: Ref<boolean>

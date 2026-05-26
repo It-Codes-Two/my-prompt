@@ -1,25 +1,50 @@
 <template>
-  <div class="min-h-screen bg-[var(--bg)] overflow-y-auto">
-    <div class="max-w-3xl mx-auto px-6 py-10 pb-16">
-      <div class="flex flex-col sm:flex-row gap-10 sm:gap-14 items-start justify-center">
-        <div class="w-full sm:w-[200px] shrink-0">
-          <div class="flex items-center gap-2.5 mb-6 px-2 sm:px-0">
-            <RouterLink
-              to="/dashboard"
-              class="w-7 h-7 rounded-[var(--radius-sm)] grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline shrink-0"
-              aria-label="Torna alla dashboard"
-            >
-              <ArrowLeft :size="16" />
-            </RouterLink>
-            <span class="text-[15px] font-semibold tracking-tight">Impostazioni</span>
+  <div class="min-h-screen bg-[var(--bg)]">
+    <header class="lg:hidden sticky top-0 z-20 h-[52px] flex items-center px-4 gap-3 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur shrink-0">
+      <button
+        v-if="mobilePanelOpen"
+        type="button"
+        class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
+        aria-label="Torna alle impostazioni"
+        @click="backToNav()"
+      >
+        <ArrowLeft :size="18" />
+      </button>
+      <RouterLink
+        v-else
+        to="/dashboard"
+        class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors no-underline shrink-0"
+        aria-label="Torna alla dashboard"
+      >
+        <ArrowLeft :size="18" />
+      </RouterLink>
+      <span class="text-[15px] font-semibold tracking-tight flex-1 truncate">
+        {{ mobilePanelOpen ? sectionTitle : 'Impostazioni' }}
+      </span>
+    </header>
+
+    <div class="overflow-y-auto lg:min-h-screen">
+      <div class="max-w-3xl mx-auto px-4 py-6 sm:px-6 lg:px-6 lg:py-10 pb-16">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-start justify-center">
+          <div v-if="showNav" class="w-full lg:w-[200px] shrink-0">
+            <div class="hidden lg:flex items-center gap-2.5 mb-6">
+              <RouterLink
+                to="/dashboard"
+                class="w-7 h-7 rounded-[var(--radius-sm)] grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline shrink-0"
+                aria-label="Torna alla dashboard"
+              >
+                <ArrowLeft :size="16" />
+              </RouterLink>
+              <span class="text-[15px] font-semibold tracking-tight">Impostazioni</span>
+            </div>
+
+            <SettingsSidebar />
           </div>
 
-          <SettingsSidebar />
-        </div>
-
-        <div class="flex-1 w-full max-w-md min-w-0">
-          <SettingsHeader />
-          <SettingsPanel @delete-account="$emit('delete-account')" />
+          <div v-if="showPanel" class="flex-1 w-full max-w-md min-w-0">
+            <SettingsHeader />
+            <SettingsPanel @delete-account="$emit('delete-account')" />
+          </div>
         </div>
       </div>
     </div>
@@ -27,10 +52,20 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
+import { SETTINGS_SECTION_LABELS } from '@/constants/settingsNav'
 import SettingsSidebar from '@/components/pages/settings/SettingsSidebar.vue'
 import SettingsHeader from '@/components/pages/settings/SettingsHeader.vue'
 import SettingsPanel from '@/components/pages/settings/SettingsPanel.vue'
+import { useSettingsContext } from '@/composables/settings/useSettingsContext'
 
 defineEmits<{ 'delete-account': [] }>()
+
+const { activeSection, isDesktop, mobilePanelOpen, backToNav } = useSettingsContext()
+
+const showNav = computed(() => isDesktop.value || !mobilePanelOpen.value)
+const showPanel = computed(() => isDesktop.value || mobilePanelOpen.value)
+
+const sectionTitle = computed(() => SETTINGS_SECTION_LABELS[activeSection.value].title)
 </script>

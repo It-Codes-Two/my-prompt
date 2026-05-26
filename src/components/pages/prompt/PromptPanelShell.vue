@@ -1,13 +1,13 @@
 <template>
-  <div class="flex flex-col flex-1 min-h-0 px-6 lg:px-8 py-5">
-    <header class="shrink-0 flex items-start justify-between gap-4 mb-3">
+  <div class="flex flex-col flex-1 min-h-0 px-4 sm:px-6 lg:px-8 py-4 lg:py-5">
+    <header class="shrink-0 flex flex-col gap-3 mb-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
       <div class="min-w-0 flex-1">
         <slot name="title" />
         <div v-if="$slots.meta" class="mt-2">
           <slot name="meta" />
         </div>
       </div>
-      <div v-if="$slots.actions" class="flex items-center gap-2 shrink-0 pt-0.5">
+      <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2 shrink-0">
         <slot name="actions" />
       </div>
     </header>
@@ -24,7 +24,7 @@
     >
       <aside
         v-if="hasVariables && $slots.variables"
-        class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+        class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden max-h-[280px] lg:max-h-none"
       >
         <div class="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
           <Braces :size="15" class="text-[var(--accent)] shrink-0" />

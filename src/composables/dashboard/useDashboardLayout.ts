@@ -1,7 +1,10 @@
 import { useResizablePanel } from '@/composables/ui/useResizablePanel'
+import { useSidebarDrawer } from '@/composables/ui/useSidebarDrawer'
 import type { DashboardLayoutContext } from './types'
 
 export function useDashboardLayout(): DashboardLayoutContext {
+  const drawer = useSidebarDrawer()
+
   const nav = useResizablePanel({
     storageKey: 'dashboard-nav-width',
     defaultWidth: 280,
@@ -21,5 +24,10 @@ export function useDashboardLayout(): DashboardLayoutContext {
     onNavResizeStart: nav.onResizeStart,
     listWidth: list.width,
     onListResizeStart: list.onResizeStart,
+    isDesktop: drawer.isDesktop,
+    sidebarOpen: drawer.sidebarOpen,
+    openSidebar: drawer.openSidebar,
+    closeSidebar: drawer.closeSidebar,
+    toggleSidebar: drawer.toggleSidebar,
   }
 }

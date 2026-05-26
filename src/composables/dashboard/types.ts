@@ -38,6 +38,11 @@ export interface DashboardLayoutContext {
   onNavResizeStart: (event: PointerEvent) => void
   listWidth: Ref<number>
   onListResizeStart: (event: PointerEvent) => void
+  isDesktop: Ref<boolean>
+  sidebarOpen: Ref<boolean>
+  openSidebar: () => void
+  closeSidebar: () => void
+  toggleSidebar: () => void
 }
 
 export interface DashboardFeedback {

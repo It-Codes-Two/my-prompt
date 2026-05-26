@@ -2,10 +2,10 @@
   <div class="flex flex-col flex-1 min-w-0">
     <DashboardTopbar :is-dark="isDark" @toggle-theme="toggleTheme" />
 
-    <div class="flex flex-1 overflow-hidden">
-      <DashboardPromptList v-if="!isLibraryEmpty" />
+    <div class="flex flex-1 overflow-hidden min-h-0">
+      <DashboardPromptList v-if="showList" />
 
-      <div class="flex-1 flex flex-col overflow-hidden min-h-0">
+      <div v-if="showEditor" class="flex-1 flex flex-col overflow-hidden min-h-0">
         <DashboardWelcome v-if="isLibraryEmpty" :first-name="firstName" />
 
         <DashboardEmptyEditor v-else-if="!hasSelection" />
@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import DashboardTopbar from '@/components/pages/DashboardTopbar.vue'
 import DashboardPromptList from '@/components/pages/DashboardPromptList.vue'
 import DashboardWelcome from '@/components/pages/DashboardWelcome.vue'
@@ -32,11 +33,15 @@ const emit = defineEmits<{
   'toggle-theme': []
 }>()
 
-const { user, filters, selection } = useDashboardContext()
+const { user, filters, selection, layout } = useDashboardContext()
 
 const firstName = user.firstName
 const isLibraryEmpty = filters.isLibraryEmpty
 const hasSelection = selection.hasSelection
+const isDesktop = layout.isDesktop
+
+const showList = computed(() => !isLibraryEmpty.value && (isDesktop.value || !hasSelection.value))
+const showEditor = computed(() => isDesktop.value || isLibraryEmpty.value || hasSelection.value)
 
 function toggleTheme() {
   emit('toggle-theme')

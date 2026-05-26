@@ -1,7 +1,7 @@
 <template>
   <div
-    class="relative flex shrink-0 h-full"
-    :style="{ width: `${listWidth}px`, minWidth: `${listWidth}px` }"
+    class="relative flex shrink-0 h-full w-full lg:w-auto"
+    :style="widthStyle"
   >
     <div class="flex flex-col w-full border-r border-[var(--border)] bg-[var(--surface)] overflow-hidden">
       <div class="px-4 py-3.5 border-b border-[var(--border)] shrink-0">
@@ -51,7 +51,7 @@
       </div>
     </div>
 
-    <ResizeHandle @resize-start="onListResizeStart" />
+    <ResizeHandle v-if="isDesktop" @resize-start="onListResizeStart" />
   </div>
 </template>
 
@@ -71,9 +71,16 @@ const filterDescription = filters.filterDescription
 const isLibraryEmpty = filters.isLibraryEmpty
 const selectedId = selection.selectedId
 const draggingPromptId = folders.draggingPromptId
+const isDesktop = layout.isDesktop
 const listWidth = layout.listWidth
 const onListResizeStart = layout.onListResizeStart
 
 const count = computed(() => prompts.value.length)
 const foldersList = computed(() => folders.folders.value ?? [])
+
+const widthStyle = computed(() =>
+  isDesktop.value
+    ? { width: `${listWidth.value}px`, minWidth: `${listWidth.value}px` }
+    : undefined,
+)
 </script>

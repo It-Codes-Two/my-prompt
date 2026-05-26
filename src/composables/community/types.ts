@@ -6,6 +6,11 @@ import type { PublicPromptWithId } from './usePublicPrompts'
 export interface CommunityLayoutContext {
   navWidth: Ref<number>
   onNavResizeStart: (event: PointerEvent) => void
+  isDesktop: Ref<boolean>
+  sidebarOpen: Ref<boolean>
+  openSidebar: () => void
+  closeSidebar: () => void
+  toggleSidebar: () => void
 }
 
 export interface CommunityNavigationContext {

@@ -1,6 +1,6 @@
 <template>
   <div class="flex-1 overflow-y-auto">
-    <div class="max-w-5xl mx-auto px-6 py-8 lg:px-8 lg:py-10">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       <header class="mb-8">
         <h1 class="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] leading-tight text-[var(--fg)] mb-2">
           {{ title }}
