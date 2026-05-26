@@ -1,6 +1,7 @@
 import type { Ref, ComputedRef } from 'vue'
 import type { User as FirebaseUser } from 'firebase/auth'
 import type { Folder, Prompt } from '@/types'
+import type { EditorPublish } from './editor/useEditorPublish'
 
 export type DashboardFilter = 'all' | 'favorites' | 'recent'
 
@@ -77,6 +78,7 @@ export interface DashboardEditorContext {
   confirmDelete: () => Promise<void>
   duplicatePrompt: (prompt: Prompt & { id: string }) => Promise<void>
   toggleFavoritePrompt: (prompt: Prompt & { id: string }) => Promise<void>
+  publish: EditorPublish
 }
 
 export interface DashboardFoldersContext {

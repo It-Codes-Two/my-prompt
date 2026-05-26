@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "email-professionale",
+    "title": "Email professionale",
+    "description": "Scrivi email chiare e professionali per clienti o colleghi.",
+    "tags": ["Scrittura"],
+    "content": "Scrivi un'email professionale in italiano.\n\nDestinatario: {{destinatario}}\nOggetto: {{oggetto}}\nTono: {{tono}}\n\nContesto:\n{{contesto}}\n\nRequisiti:\n- Saluto appropriato\n- Corpo conciso (max 150 parole)\n- Chiusura con call to action chiara",
+    "variableValues": {
+      "destinatario": "il team",
+      "oggetto": "Aggiornamento progetto",
+      "tono": "formale ma cordiale",
+      "contesto": "Devo comunicare un ritardo di una settimana sulla consegna."
+    }
+  },
+  {
+    "slug": "post-linkedin",
+    "title": "Post LinkedIn",
+    "description": "Trasforma un'idea in un post coinvolgente per LinkedIn.",
+    "tags": ["Scrittura"],
+    "content": "Scrivi un post LinkedIn in italiano basato su questo tema:\n\n{{tema}}\n\nTarget: {{target}}\nTono: {{tono}}\n\nStruttura:\n1. Hook nelle prime 2 righe\n2. 3 insight concreti\n3. Domanda finale per stimolare commenti\nMax 1200 caratteri.",
+    "variableValues": {
+      "tema": "Come ho imparato a scrivere prompt efficaci",
+      "target": "professionisti tech",
+      "tono": "personale e autentico"
+    }
+  },
+  {
+    "slug": "riassunto-testo",
+    "title": "Riassunto testo",
+    "description": "Condensa un testo lungo in punti chiave actionabili.",
+    "tags": ["Scrittura"],
+    "content": "Riassumi il seguente testo in italiano.\n\nLunghezza output: {{lunghezza}}\nPubblico: {{pubblico}}\n\nTesto:\n{{testo}}\n\nFormato:\n- TL;DR (1 frase)\n- 5 bullet point\n- 1 takeaway pratico",
+    "variableValues": {
+      "lunghezza": "breve",
+      "pubblico": "team non tecnico",
+      "testo": "Incolla qui il testo da riassumere."
+    }
+  },
+  {
+    "slug": "debug-errore",
+    "title": "Debug errore",
+    "description": "Analizza un errore e suggerisci fix con spiegazione.",
+    "tags": ["Codice"],
+    "content": "Sei un senior developer. Analizza questo errore e proponi una soluzione.\n\nLinguaggio/stack: {{stack}}\nErrore:\n```\n{{errore}}\n```\n\nCodice rilevante:\n```\n{{codice}}\n```\n\nRispondi con:\n1. Causa probabile\n2. Fix passo-passo\n3. Come prevenire in futuro",
+    "variableValues": {
+      "stack": "Vue 3 + TypeScript",
+      "errore": "TypeError: Cannot read properties of undefined",
+      "codice": "// incolla qui"
+    }
+  },
+  {
+    "slug": "code-review",
+    "title": "Code review",
+    "description": "Review strutturata di una pull request o diff.",
+    "tags": ["Codice"],
+    "content": "Fai una code review costruttiva del seguente codice.\n\nContesto: {{contesto}}\nFocus: {{focus}}\n\nCodice:\n```\n{{codice}}\n```\n\nFormato risposta:\n- Punti di forza (2-3)\n- Problemi critici (se presenti)\n- Suggerimenti migliorativi\n- Verdetto: approva / richiedi modifiche",
+    "variableValues": {
+      "contesto": "Nuova feature API REST",
+      "focus": "leggibilità e gestione errori",
+      "codice": "// incolla qui"
+    }
+  },
+  {
+    "slug": "brief-campagna-ads",
+    "title": "Brief campagna ads",
+    "description": "Genera un brief per campagne Google o Meta Ads.",
+    "tags": ["Marketing"],
+    "content": "Crea un brief per una campagna pubblicitaria.\n\nProdotto/servizio: {{prodotto}}\nPiattaforma: {{piattaforma}}\nObiettivo: {{obiettivo}}\nBudget indicativo: {{budget}}\n\nIncludi:\n- Target audience (demografico + pain points)\n- 3 angoli creativi\n- Copy headline + description (2 varianti)\n- KPI da monitorare",
+    "variableValues": {
+      "prodotto": "App per gestire prompt AI",
+      "piattaforma": "Meta Ads",
+      "obiettivo": "registrazioni trial",
+      "budget": "500€/mese"
+    }
+  },
+  {
+    "slug": "caption-social",
+    "title": "Caption social",
+    "description": "Crea caption pronte per Instagram o TikTok.",
+    "tags": ["Marketing"],
+    "content": "Scrivi 3 varianti di caption per un post social.\n\nPiattaforma: {{piattaforma}}\nTema: {{tema}}\nTono: {{tono}}\n\nPer ogni caption:\n- Hook iniziale\n- Corpo (max 2 frasi)\n- 5 hashtag rilevanti",
+    "variableValues": {
+      "piattaforma": "Instagram",
+      "tema": "Lancio nuova feature app",
+      "tono": "energico e diretto"
+    }
+  },
+  {
+    "slug": "agenda-riunione",
+    "title": "Agenda riunione",
+    "description": "Prepara un'agenda efficace per riunioni di team.",
+    "tags": ["Produttività"],
+    "content": "Prepara l'agenda per una riunione di team.\n\nTipo riunione: {{tipo}}\nDurata: {{durata}}\nPartecipanti: {{partecipanti}}\nObiettivo: {{obiettivo}}\n\nFormato:\n- Orario per ogni punto\n- Responsabile per ogni topic\n- Output atteso\n- Note per il follow-up",
+    "variableValues": {
+      "tipo": "Sprint planning",
+      "durata": "60 minuti",
+      "partecipanti": "dev team (5 persone)",
+      "obiettivo": "pianificare le task del prossimo sprint"
+    }
+  },
+  {
+    "slug": "weekly-plan",
+    "title": "Piano settimanale",
+    "description": "Organizza priorità e task per la settimana.",
+    "tags": ["Produttività"],
+    "content": "Crea un piano settimanale realistico.\n\nRuolo: {{ruolo}}\nObiettivi settimana: {{obiettivi}}\nVincoli: {{vincoli}}\n\nOutput:\n- Top 3 priorità\n- Piano giorno per giorno (lun-ven)\n- Buffer per imprevisti\n- Checklist venerdì",
+    "variableValues": {
+      "ruolo": "Product designer",
+      "obiettivi": "Finire mockup dashboard e test utenti",
+      "vincoli": "2 riunioni fisse al giorno"
+    }
+  },
+  {
+    "slug": "spiega-concept",
+    "title": "Spiega un concetto",
+    "description": "Spiega un argomento complesso in modo semplice.",
+    "tags": ["Studio"],
+    "content": "Spiega questo concetto come se stessi insegnando a {{livello}}.\n\nConcetto: {{concetto}}\n\nUsa:\n- Analogia concreta\n- Esempio pratico\n- 3 punti chiave da ricordare\n- Un quiz di 2 domande alla fine",
+    "variableValues": {
+      "concetto": "come funziona il machine learning",
+      "livello": "uno studente delle superiori"
+    }
+  },
+  {
+    "slug": "quiz-ripasso",
+    "title": "Quiz di ripasso",
+    "description": "Genera domande per verificare la comprensione di un argomento.",
+    "tags": ["Studio"],
+    "content": "Crea un quiz di ripasso sull'argomento: {{argomento}}\n\nLivello: {{livello}}\nNumero domande: {{numero}}\n\nFormato per ogni domanda:\n- Domanda\n- 4 opzioni (1 corretta)\n- Spiegazione breve della risposta giusta",
+    "variableValues": {
+      "argomento": "React hooks",
+      "livello": "intermedio",
+      "numero": "5"
+    }
+  }
+]

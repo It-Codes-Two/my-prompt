@@ -1,0 +1,60 @@
+<template>
+  <div class="flex flex-col flex-1 min-h-0 px-6 lg:px-8 py-5">
+    <header class="shrink-0 flex items-start justify-between gap-4 mb-3">
+      <div class="min-w-0 flex-1">
+        <slot name="title" />
+        <div v-if="$slots.meta" class="mt-2">
+          <slot name="meta" />
+        </div>
+      </div>
+      <div v-if="$slots.actions" class="flex items-center gap-2 shrink-0 pt-0.5">
+        <slot name="actions" />
+      </div>
+    </header>
+
+    <div v-if="$slots.hint" class="shrink-0 mb-3">
+      <slot name="hint" />
+    </div>
+
+    <div
+      :class="[
+        'flex-1 min-h-0 grid gap-4',
+        hasVariables ? 'lg:grid-cols-[minmax(240px,300px)_1fr]' : 'grid-cols-1',
+      ]"
+    >
+      <aside
+        v-if="hasVariables && $slots.variables"
+        class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+      >
+        <div class="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
+          <Braces :size="15" class="text-[var(--accent)] shrink-0" />
+          <span class="text-[13px] font-medium">Variabili</span>
+        </div>
+        <div class="flex-1 min-h-0 overflow-y-auto p-3">
+          <slot name="variables" />
+        </div>
+        <div v-if="$slots.preview" class="shrink-0 border-t border-[var(--border)] p-3 max-h-[140px] overflow-y-auto bg-[var(--bg)]">
+          <div class="text-[10px] font-medium text-[var(--muted)] uppercase tracking-wider mb-1.5">Anteprima</div>
+          <slot name="preview" />
+        </div>
+      </aside>
+
+      <section class="min-h-0 flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+        <div class="shrink-0 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)] text-[13px] font-medium">
+          Contenuto del prompt
+        </div>
+        <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
+          <slot name="content" />
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { Braces } from '@lucide/vue'
+
+defineProps<{
+  hasVariables: boolean
+}>()
+</script>

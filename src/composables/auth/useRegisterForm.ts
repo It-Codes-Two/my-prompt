@@ -1,9 +1,11 @@
 import { ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/composables/auth/useAuth'
+import { resolvePostAuthRoute } from '@/composables/auth/useAuthRedirect'
 
 export function useRegisterForm() {
   const router = useRouter()
+  const route = useRoute()
   const { register, loading, error } = useAuth()
 
   const name = ref('')
@@ -44,7 +46,7 @@ export function useRegisterForm() {
   async function submit() {
     if (!validate()) return
     await register(name.value.trim(), email.value, password.value)
-    if (!error.value) router.push('/dashboard')
+    if (!error.value) router.push(resolvePostAuthRoute(route.query))
   }
 
   return {

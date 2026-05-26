@@ -6,6 +6,7 @@
 import { useRouter } from 'vue-router'
 import SettingsLayout from '@/components/pages/settings/SettingsLayout.vue'
 import { provideSettings } from '@/composables/settings/useSettingsContext'
+import { POST_LOGOUT_ROUTE } from '@/composables/auth/useAuthRedirect'
 
 const router = useRouter()
 const { deleteAccount } = provideSettings()
@@ -13,6 +14,6 @@ const { deleteAccount } = provideSettings()
 async function handleDeleteAccount() {
   if (!confirm('Eliminare definitivamente il tuo account e tutti i dati? Questa azione è irreversibile.')) return
   await deleteAccount()
-  router.push('/login')
+  router.push(POST_LOGOUT_ROUTE)
 }
 </script>

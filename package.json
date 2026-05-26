@@ -8,7 +8,8 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build"
+    "type-check": "vue-tsc --build",
+    "seed:community": "node scripts/seed-public-prompts.mjs"
   },
   "dependencies": {
     "@lucide/vue": "^1.16.0",

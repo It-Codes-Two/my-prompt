@@ -1,19 +1,33 @@
 <template>
   <div class="flex h-screen overflow-hidden bg-[var(--bg)]">
     <DashboardSidebar />
-    <DashboardMainColumn :is-dark="isDark" @toggle-theme="toggleTheme" />
+    <DashboardCommunityColumn v-if="isCommunityMode" />
+    <DashboardMainColumn v-else :is-dark="isDark" @toggle-theme="toggleTheme" />
     <DashboardFeedbackModal />
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import DashboardSidebar from '@/components/pages/dashboard/DashboardSidebar.vue'
 import DashboardMainColumn from '@/components/pages/dashboard/DashboardMainColumn.vue'
+import DashboardCommunityColumn from '@/components/pages/dashboard/DashboardCommunityColumn.vue'
 import DashboardFeedbackModal from '@/components/pages/dashboard/DashboardFeedbackModal.vue'
 import { provideDashboard } from '@/composables/dashboard/useDashboardContext'
+import { provideCommunity } from '@/composables/community/useCommunityContext'
+import { useDashboardForkHandler } from '@/composables/dashboard/useDashboardForkHandler'
 import { useTheme } from '@/composables/ui/useTheme'
+import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
-provideDashboard()
+const route = useRoute()
+
+const dashboard = provideDashboard()
+provideCommunity()
+
+useDashboardForkHandler({ selectedId: dashboard.selection.selectedId })
 
 const { isDark, toggleTheme } = useTheme()
+
+const isCommunityMode = computed(() => isDashboardCommunityPath(route.path))
 </script>

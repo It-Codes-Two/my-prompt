@@ -64,7 +64,7 @@
 
     <template #footer>
       Hai già un account?
-      <RouterLink to="/login" class="text-[var(--accent)] hover:underline ml-1">
+      <RouterLink :to="{ path: '/login', query: $route.query }" class="text-[var(--accent)] hover:underline ml-1">
         Accedi
       </RouterLink>
     </template>

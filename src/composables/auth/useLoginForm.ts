@@ -1,9 +1,11 @@
 import { ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@/composables/auth/useAuth'
+import { resolvePostAuthRoute } from '@/composables/auth/useAuthRedirect'
 
 export function useLoginForm() {
   const router = useRouter()
+  const route = useRoute()
   const { login, loading, error } = useAuth()
 
   const email = ref('')
@@ -32,7 +34,7 @@ export function useLoginForm() {
   async function submit() {
     if (!validate()) return
     await login(email.value, password.value)
-    if (!error.value) router.push('/dashboard')
+    if (!error.value) router.push(resolvePostAuthRoute(route.query))
   }
 
   return {

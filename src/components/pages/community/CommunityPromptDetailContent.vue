@@ -1,0 +1,67 @@
+<template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <div v-if="loadingState" class="flex flex-1 items-center justify-center">
+      <p class="text-[14px] text-[var(--muted)]">Caricamento...</p>
+    </div>
+
+    <div v-else-if="notFound" class="flex flex-1 items-center justify-center">
+      <CommunityEmptyState
+        :icon="FileQuestion"
+        title="Prompt non trovato"
+        message="Il link potrebbe essere sbagliato o il prompt non è più pubblico."
+      />
+    </div>
+
+    <CommunityPromptPanel
+      v-else-if="prompt"
+      :prompt="prompt"
+      :variables="variables"
+      :variable-values="variableValues"
+      :preview="filledPreview"
+      :copy-success="copySuccess"
+      :save-success="saveSuccess"
+      :saving="saving"
+      :is-logged-in="isLoggedIn"
+      @copy="onCopy"
+      @save="onSave"
+      @update:variable-values="variableValues = $event"
+    />
+
+    <CommunitySaveAuthModal
+      v-if="prompt"
+      :open="showSaveAuthModal"
+      :fork-slug="prompt.slug"
+      @close="showSaveAuthModal = false"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { FileQuestion } from '@lucide/vue'
+import CommunityPromptPanel from '@/components/pages/community/CommunityPromptPanel.vue'
+import CommunityEmptyState from '@/components/pages/community/CommunityEmptyState.vue'
+import CommunitySaveAuthModal from '@/components/pages/community/CommunitySaveAuthModal.vue'
+import { useCommunityPromptDetail } from '@/composables/community/useCommunityPromptDetail'
+
+const route = useRoute()
+
+const slug = computed(() => String(route.params.slug ?? ''))
+
+const {
+  prompt,
+  variables,
+  variableValues,
+  filledPreview,
+  copySuccess,
+  saveSuccess,
+  saving,
+  showSaveAuthModal,
+  isLoggedIn,
+  loadingState,
+  notFound,
+  onCopy,
+  onSave,
+} = useCommunityPromptDetail(slug)
+</script>

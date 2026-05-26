@@ -1,0 +1,127 @@
+import { computed, ref, type ComputedRef, type Ref } from 'vue'
+import { usePublishPrompt } from '@/composables/community/usePublishPrompt'
+import { slugify } from '@/utils/slugify'
+import type { Prompt } from '@/types'
+import type { EditorForm } from './types'
+import type { EditorVariables } from './useEditorVariables'
+
+const FEEDBACK_FLASH_MS = 2000
+
+interface UseEditorPublishOptions {
+  selectedPrompt: ComputedRef<(Prompt & { id: string }) | null>
+  form: EditorForm
+  variables: Pick<EditorVariables, 'editorVariableValues'>
+}
+
+export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorPublishOptions) {
+  const { publishPrompt, updatePublishedPrompt, unpublishPrompt } = usePublishPrompt()
+
+  const showPublishModal = ref(false)
+  const publishDescription = ref('')
+  const publishing = ref(false)
+  const publishError = ref<string | null>(null)
+  const publishSuccess = ref(false)
+
+  let successTimer: ReturnType<typeof setTimeout> | undefined
+
+  const isPublished = computed(() => Boolean(selectedPrompt.value?.publishedSlug))
+  const publishedSlug = computed<string | null>(() => selectedPrompt.value?.publishedSlug ?? null)
+  const slugPreview = computed(() => slugify(form.editorTitle.value || 'prompt'))
+
+  function flashSuccess() {
+    publishSuccess.value = true
+    if (successTimer) clearTimeout(successTimer)
+    successTimer = setTimeout(() => { publishSuccess.value = false }, FEEDBACK_FLASH_MS)
+  }
+
+  function openPublishModal() {
+    if (!selectedPrompt.value) return
+    publishDescription.value = ''
+    publishError.value = null
+    showPublishModal.value = true
+  }
+
+  function closePublishModal() {
+    showPublishModal.value = false
+  }
+
+  async function confirmPublish() {
+    if (!selectedPrompt.value) return
+
+    const description = publishDescription.value.trim()
+    if (!description) {
+      publishError.value = 'Aggiungi una descrizione breve per la community.'
+      return
+    }
+
+    publishing.value = true
+    publishError.value = null
+    try {
+      const promptWithLatest: Prompt & { id: string } = {
+        ...selectedPrompt.value,
+        title: form.editorTitle.value,
+        content: form.editorContent.value,
+        tags: [...form.editorTags.value],
+        variableValues: { ...variables.editorVariableValues.value },
+      }
+      await publishPrompt({ prompt: promptWithLatest, description })
+      showPublishModal.value = false
+      flashSuccess()
+    } catch (err) {
+      publishError.value = err instanceof Error ? err.message : 'Pubblicazione fallita'
+    } finally {
+      publishing.value = false
+    }
+  }
+
+  async function syncPublishedIfNeeded() {
+    if (!selectedPrompt.value) return
+    const slug = selectedPrompt.value.publishedSlug
+    if (!slug) return
+
+    const promptWithLatest: Prompt & { id: string } = {
+      ...selectedPrompt.value,
+      title: form.editorTitle.value,
+      content: form.editorContent.value,
+      tags: [...form.editorTags.value],
+      variableValues: { ...variables.editorVariableValues.value },
+    }
+    await updatePublishedPrompt({ slug, prompt: promptWithLatest }).catch(() => {
+      // best effort: l'utente vedrà l'errore solo se rilancia esplicitamente
+    })
+  }
+
+  async function unpublishCurrent() {
+    if (!selectedPrompt.value) return
+    const slug = selectedPrompt.value.publishedSlug
+    if (!slug) return
+
+    publishing.value = true
+    try {
+      await unpublishPrompt(slug, selectedPrompt.value.id)
+      flashSuccess()
+    } catch (err) {
+      publishError.value = err instanceof Error ? err.message : 'Operazione fallita'
+    } finally {
+      publishing.value = false
+    }
+  }
+
+  return {
+    showPublishModal,
+    publishDescription,
+    publishing,
+    publishError,
+    publishSuccess,
+    isPublished,
+    publishedSlug,
+    slugPreview,
+    openPublishModal,
+    closePublishModal,
+    confirmPublish,
+    syncPublishedIfNeeded,
+    unpublishCurrent,
+  }
+}
+
+export type EditorPublish = ReturnType<typeof useEditorPublish>

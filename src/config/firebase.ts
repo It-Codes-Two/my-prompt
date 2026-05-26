@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app"
-import { getFirestore } from "firebase/firestore"
+import { collection, doc, getFirestore } from "firebase/firestore"
 import { getAuth } from "firebase/auth"
 
 const firebaseConfig = {
@@ -14,3 +14,15 @@ const firebaseConfig = {
 export const firebaseApp = initializeApp(firebaseConfig)
 export const db = getFirestore(firebaseApp)
 export const auth = getAuth(firebaseApp)
+
+export const usersRef = () => collection(db, 'users')
+export const userRef = (uid: string) => doc(db, 'users', uid)
+
+export const promptsRef = () => collection(db, 'prompts')
+export const promptRef = (id: string) => doc(db, 'prompts', id)
+
+export const foldersRef = () => collection(db, 'folders')
+export const folderRef = (id: string) => doc(db, 'folders', id)
+
+export const publicPromptsRef = () => collection(db, 'publicPrompts')
+export const publicPromptRef = (slug: string) => doc(db, 'publicPrompts', slug)

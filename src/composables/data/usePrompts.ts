@@ -45,6 +45,7 @@ export function usePrompts() {
       updatedAt: serverTimestamp(),
       lastOpenedAt: null,
       usageCount: 0,
+      publishedSlug: null,
     })
     return ref.id
   }

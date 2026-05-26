@@ -1,0 +1,32 @@
+import type { Ref, ComputedRef } from 'vue'
+import type { CommunityCategory } from '@/constants/communityCategories'
+import type { CommunitySection } from '@/constants/communityNav'
+import type { PublicPromptWithId } from './usePublicPrompts'
+
+export interface CommunityLayoutContext {
+  navWidth: Ref<number>
+  onNavResizeStart: (event: PointerEvent) => void
+}
+
+export interface CommunityNavigationContext {
+  section: ComputedRef<CommunitySection>
+  categorySlug: ComputedRef<string | undefined>
+  category: ComputedRef<CommunityCategory | undefined>
+  isSearchActive: ComputedRef<boolean>
+  sectionTitle: ComputedRef<string>
+  sectionDescription: ComputedRef<string>
+}
+
+export interface CommunityDataContext {
+  publicPrompts: ComputedRef<PublicPromptWithId[]>
+  pending: Ref<boolean>
+  searchQuery: Ref<string>
+  displayPrompts: ComputedRef<PublicPromptWithId[]>
+  categoriesWithCounts: ComputedRef<Array<CommunityCategory & { count: number }>>
+}
+
+export interface CommunityContext {
+  layout: CommunityLayoutContext
+  navigation: CommunityNavigationContext
+  data: CommunityDataContext
+}

@@ -47,6 +47,7 @@ import { LogOut } from '@lucide/vue'
 import { SETTINGS_NAV_GROUPS } from '@/constants/settingsNav'
 import SettingsLogoutModal from '@/components/pages/settings/SettingsLogoutModal.vue'
 import { useSettingsContext } from '@/composables/settings/useSettingsContext'
+import { POST_LOGOUT_ROUTE } from '@/composables/auth/useAuthRedirect'
 
 const router = useRouter()
 const { activeSection, setSection, logout } = useSettingsContext()
@@ -56,6 +57,6 @@ const showLogoutModal = ref(false)
 async function confirmLogout() {
   showLogoutModal.value = false
   await logout()
-  router.push('/login')
+  router.push(POST_LOGOUT_ROUTE)
 }
 </script>

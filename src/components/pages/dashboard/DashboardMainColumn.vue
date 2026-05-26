@@ -5,7 +5,7 @@
     <div class="flex flex-1 overflow-hidden">
       <DashboardPromptList v-if="!isLibraryEmpty" />
 
-      <div class="flex-1 flex flex-col overflow-hidden p-6 lg:p-8 overflow-y-auto">
+      <div class="flex-1 flex flex-col overflow-hidden min-h-0">
         <DashboardWelcome v-if="isLibraryEmpty" :first-name="firstName" />
 
         <DashboardEmptyEditor v-else-if="!hasSelection" />
