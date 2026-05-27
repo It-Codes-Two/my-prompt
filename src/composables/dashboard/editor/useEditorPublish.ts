@@ -1,4 +1,4 @@
-import { computed, ref, type ComputedRef, type Ref } from 'vue'
+import { computed, ref, onUnmounted, type ComputedRef, type Ref } from 'vue'
 import { usePublishPrompt } from '@/composables/community/usePublishPrompt'
 import { slugify } from '@/utils/slugify'
 import type { Prompt } from '@/types'
@@ -24,6 +24,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
   const publishSuccess = ref(false)
 
   let successTimer: ReturnType<typeof setTimeout> | undefined
+  onUnmounted(() => { if (successTimer) clearTimeout(successTimer) })
 
   const isPublished = computed(() => Boolean(selectedPrompt.value?.publishedSlug))
   const publishedSlug = computed<string | null>(() => selectedPrompt.value?.publishedSlug ?? null)

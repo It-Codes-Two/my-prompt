@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { findCategoryBySlug } from '@/constants/communityCategories'
 import { COMMUNITY_NAV_ITEMS, type CommunitySection } from '@/constants/communityNav'
@@ -39,6 +39,7 @@ export function useCommunity(): CommunityContext {
   )
 
   let searchTimer: ReturnType<typeof setTimeout> | undefined
+  onUnmounted(() => { if (searchTimer) clearTimeout(searchTimer) })
   watch(searchQuery, value => {
     if (searchTimer) clearTimeout(searchTimer)
     searchTimer = setTimeout(() => {
@@ -50,11 +51,7 @@ export function useCommunity(): CommunityContext {
     }, 250)
   })
 
-  const section = computed<CommunitySection>(() =>
-    route.name === 'community-trending' || route.name === 'dashboard-community-trending'
-      ? 'trending'
-      : 'featured',
-  )
+  const section = computed<CommunitySection>(() => 'featured')
 
   const categorySlug = computed(() => {
     if (route.name !== 'community-tag' && route.name !== 'dashboard-community-tag') return undefined

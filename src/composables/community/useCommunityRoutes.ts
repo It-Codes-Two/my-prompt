@@ -9,8 +9,6 @@ export function isDashboardCommunityPath(path: string): boolean {
 export function useCommunityRoutes() {
   const featuredRoute: RouteLocationRaw = { name: 'dashboard-community' }
 
-  const trendingRoute: RouteLocationRaw = { name: 'dashboard-community' }
-
   function tagRoute(slug: string): RouteLocationRaw {
     return { name: 'dashboard-community-tag', params: { tag: slug } }
   }
@@ -25,7 +23,6 @@ export function useCommunityRoutes() {
 
   return {
     featuredRoute,
-    trendingRoute,
     tagRoute,
     promptRoute,
     libraryRoute,

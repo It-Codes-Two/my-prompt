@@ -1,7 +1,7 @@
 import { Bookmark, Sparkles } from '@lucide/vue'
 import type { LucideIcon } from '@lucide/vue'
 
-export type CommunitySection = 'featured' | 'trending'
+export type CommunitySection = 'featured'
 
 export interface CommunityNavItem {
   section: CommunitySection
