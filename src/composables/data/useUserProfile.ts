@@ -2,7 +2,8 @@ import { computed } from 'vue'
 import { useDocument, useCurrentUser } from 'vuefire'
 import { doc, updateDoc } from 'firebase/firestore'
 import { updateProfile, deleteUser } from 'firebase/auth'
-import { db, auth } from '@/config/firebase'
+import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { db, auth, storage } from '@/config/firebase'
 import type { User } from '@/types'
 
 export function useUserProfile() {
@@ -25,10 +26,20 @@ export function useUserProfile() {
     await updateDoc(doc(db, 'users', user.value.uid), { preferences: prefs })
   }
 
+  async function uploadProfilePhoto(file: File): Promise<string> {
+    if (!user.value) throw new Error('Not authenticated')
+    const ref = storageRef(storage, `avatars/${user.value.uid}`)
+    await uploadBytes(ref, file)
+    const url = await getDownloadURL(ref)
+    await updateProfile(user.value, { photoURL: url })
+    await updateDoc(doc(db, 'users', user.value.uid), { photoURL: url })
+    return url
+  }
+
   async function deleteAccount() {
     if (!auth.currentUser) return
     await deleteUser(auth.currentUser)
   }
 
-  return { profile, saveProfile, savePreferences, deleteAccount }
+  return { profile, saveProfile, savePreferences, uploadProfilePhoto, deleteAccount }
 }

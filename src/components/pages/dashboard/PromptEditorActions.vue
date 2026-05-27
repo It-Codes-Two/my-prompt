@@ -37,11 +37,11 @@
 
   <PublishPromptModal
     :open="publish.showPublishModal.value"
-    :model-value="publish.publishDescription.value"
+    v-model="publish.publishDescription.value"
+    v-model:category="publish.publishCategory.value"
     :slug-preview="publish.slugPreview.value"
     :publishing="publish.publishing.value"
     :error="publish.publishError.value"
-    @update:model-value="publish.publishDescription.value = $event"
     @close="publish.closePublishModal()"
     @confirm="publish.confirmPublish()"
   />

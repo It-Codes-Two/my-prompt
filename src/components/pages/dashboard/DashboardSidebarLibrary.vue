@@ -13,7 +13,7 @@
           ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
           : 'text-[var(--fg)] hover:bg-[var(--hover)]',
       ]"
-      @click="filters.setFilter(item.filter)"
+      @click="selectFilter(item.filter)"
     >
       <component :is="item.icon" :size="18" class="shrink-0" />
       {{ item.label }}
@@ -22,11 +22,19 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter, useRoute } from 'vue-router'
 import { DASHBOARD_NAV_ITEMS } from '@/constants/dashboardNav'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { filters } = useDashboardContext()
+const router = useRouter()
+const route = useRoute()
 
 const activeFolderId = filters.activeFolderId
 const activeFilter = filters.activeFilter
+
+function selectFilter(filter: typeof DASHBOARD_NAV_ITEMS[number]['filter']) {
+  filters.setFilter(filter)
+  if (route.name !== 'dashboard') router.push({ name: 'dashboard' })
+}
 </script>

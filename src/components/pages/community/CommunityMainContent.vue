@@ -113,7 +113,7 @@ const categoryTopPrompts = computed(() => displayPrompts.value.slice(1, CATEGORY
 const categoryRestPrompts = computed(() => displayPrompts.value.slice(CATEGORY_TOP))
 
 // "All" tab navigates to the base Explore route (no category)
-const allTabRoute = computed(() => featuredRoute.value)
+const allTabRoute = featuredRoute
 
 const description = computed(() => {
   if (navigation.isSearchActive.value) {

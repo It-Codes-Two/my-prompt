@@ -69,7 +69,7 @@
           ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-bg)]'
           : '',
       ]"
-      @click="filters.setFolderFilter(folder.id)"
+      @click="selectFolder(folder.id)"
       @dragover.prevent="folders.onFolderDragOver(folder.id)"
       @dragleave="folders.onFolderDragLeave()"
       @drop.prevent="folders.onPromptDrop(folder.id, $event)"
@@ -87,10 +87,18 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { Folder, FolderPlus } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { filters, folders } = useDashboardContext()
+const router = useRouter()
+const route = useRoute()
+
+function selectFolder(id: string) {
+  filters.setFolderFilter(id)
+  if (route.name !== 'dashboard') router.push({ name: 'dashboard' })
+}
 
 const isCreatingFolder = folders.isCreatingFolder
 const newFolderName = folders.newFolderName

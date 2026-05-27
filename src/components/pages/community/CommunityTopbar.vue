@@ -83,7 +83,7 @@ async function handleSignOut() {
 
 function goBack() {
   if (route.name === 'dashboard-community-prompt') {
-    router.push(featuredRoute.value)
+    router.push(featuredRoute)
     return
   }
   router.back()

@@ -46,7 +46,7 @@ const isLoggedIn = computed(() => Boolean(user.value))
 
 const myPromptsRoute = computed(() =>
   isLoggedIn.value
-    ? libraryRoute.value
+    ? libraryRoute
     : { path: '/login', query: { redirect: '/dashboard' } },
 )
 </script>
