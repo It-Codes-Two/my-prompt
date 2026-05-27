@@ -21,7 +21,16 @@
 
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-7 h-7 rounded-full bg-indigo-500/30 text-indigo-300 text-[11px] font-semibold grid place-items-center shrink-0">
+          <img
+            v-if="props.prompt.authorPhotoURL"
+            :src="props.prompt.authorPhotoURL"
+            :alt="props.prompt.authorName"
+            class="w-7 h-7 rounded-full shrink-0 object-cover"
+          />
+          <div
+            v-else
+            class="w-7 h-7 rounded-full bg-indigo-500/30 text-indigo-300 text-[11px] font-semibold grid place-items-center shrink-0"
+          >
             {{ authorInitials }}
           </div>
           <span class="text-[13px] text-slate-400 truncate">{{ prompt.authorName }}</span>

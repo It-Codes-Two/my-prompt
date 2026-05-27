@@ -43,6 +43,7 @@ export function usePublishPrompt() {
       slug,
       authorId: user.value.uid,
       authorName: user.value.displayName ?? 'Anonymous',
+      authorPhotoURL: user.value.photoURL ?? null,
       title: prompt.title || 'Untitled',
       description: description.trim(),
       content: prompt.content,
