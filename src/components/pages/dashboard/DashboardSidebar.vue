@@ -18,7 +18,6 @@
       <nav class="flex-1 overflow-y-auto px-2 py-1">
         <DashboardSidebarLibrary />
         <DashboardSidebarFolders />
-        <DashboardSidebarTags />
 
         <div class="px-3 pt-4 pb-1 flex items-center gap-2">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] flex-1">
@@ -44,7 +43,6 @@ import AppSidebarShell from '@/components/ui/AppSidebarShell.vue'
 import DashboardSidebarSearch from './DashboardSidebarSearch.vue'
 import DashboardSidebarFolders from './DashboardSidebarFolders.vue'
 import DashboardSidebarLibrary from './DashboardSidebarLibrary.vue'
-import DashboardSidebarTags from './DashboardSidebarTags.vue'
 import DashboardSidebarFooter from './DashboardSidebarFooter.vue'
 import DashboardSidebarAuthBanner from './DashboardSidebarAuthBanner.vue'
 import CommunitySidebarExplore from '@/components/pages/community/CommunitySidebarExplore.vue'
