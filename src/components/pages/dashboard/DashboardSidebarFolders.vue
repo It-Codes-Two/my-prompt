@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="isLoggedIn">
     <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
       Folders
     </div>
@@ -88,6 +88,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useCurrentUser } from 'vuefire'
 import { Folder, FolderPlus } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
@@ -95,7 +96,9 @@ import { isDashboardCommunityPath } from '@/composables/community/useCommunityRo
 const { filters, folders } = useDashboardContext()
 const router = useRouter()
 const route = useRoute()
+const currentUser = useCurrentUser()
 
+const isLoggedIn = computed(() => Boolean(currentUser.value))
 const isCommunityRoute = computed(() => isDashboardCommunityPath(route.path))
 
 function selectFolder(id: string) {
