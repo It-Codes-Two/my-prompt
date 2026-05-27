@@ -11,47 +11,39 @@ const router = createRouter({
     },
     {
       path: '/community',
-      name: 'community',
-      component: () => import('@/views/CommunityView.vue'),
-      meta: { layout: 'public' },
+      redirect: '/dashboard/community',
     },
     {
       path: '/community/most-used',
-      name: 'community-trending',
-      component: () => import('@/views/CommunityView.vue'),
-      meta: { layout: 'public' },
+      redirect: '/dashboard/community/most-used',
     },
     {
       path: '/community/piu-usati',
-      redirect: '/community/most-used',
+      redirect: '/dashboard/community/most-used',
     },
     {
       path: '/community/tag/:tag',
-      name: 'community-tag',
-      component: () => import('@/views/CommunityView.vue'),
-      meta: { layout: 'public' },
+      redirect: (to) => `/dashboard/community/tag/${to.params.tag}`,
     },
     {
       path: '/community/tag/scrittura',
-      redirect: '/community/tag/writing',
+      redirect: '/dashboard/community/tag/writing',
     },
     {
       path: '/community/tag/codice',
-      redirect: '/community/tag/code',
+      redirect: '/dashboard/community/tag/code',
     },
     {
       path: '/community/tag/produttivita',
-      redirect: '/community/tag/productivity',
+      redirect: '/dashboard/community/tag/productivity',
     },
     {
       path: '/community/tag/studio',
-      redirect: '/community/tag/study',
+      redirect: '/dashboard/community/tag/study',
     },
     {
       path: '/p/:slug',
-      name: 'community-prompt',
-      component: () => import('@/views/CommunityPromptView.vue'),
-      meta: { layout: 'public' },
+      redirect: (to) => `/dashboard/community/p/${to.params.slug}`,
     },
     {
       path: '/login',
@@ -81,29 +73,24 @@ const router = createRouter({
       path: '/dashboard/community',
       name: 'dashboard-community',
       component: () => import('@/views/DashboardView.vue'),
-      meta: { requiresAuth: true },
     },
     {
       path: '/dashboard/community/most-used',
-      name: 'dashboard-community-trending',
-      component: () => import('@/views/DashboardView.vue'),
-      meta: { requiresAuth: true },
+      redirect: '/dashboard/community',
     },
     {
       path: '/dashboard/community/piu-usati',
-      redirect: '/dashboard/community/most-used',
+      redirect: '/dashboard/community',
     },
     {
       path: '/dashboard/community/tag/:tag',
       name: 'dashboard-community-tag',
       component: () => import('@/views/DashboardView.vue'),
-      meta: { requiresAuth: true },
     },
     {
       path: '/dashboard/community/p/:slug',
       name: 'dashboard-community-prompt',
       component: () => import('@/views/DashboardView.vue'),
-      meta: { requiresAuth: true },
     },
     {
       path: '/settings',

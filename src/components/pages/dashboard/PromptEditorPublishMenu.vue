@@ -31,16 +31,17 @@
       v-if="open && isPublished"
       class="absolute top-full right-0 mt-1.5 z-30 min-w-[200px] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] shadow-lg overflow-hidden"
     >
-      <RouterLink
+      <a
         v-if="publishedSlug"
-        :to="{ name: 'community-prompt', params: { slug: publishedSlug } }"
+        :href="`/dashboard/community/p/${publishedSlug}`"
         target="_blank"
+        rel="noopener"
         class="w-full flex items-center gap-2 px-3 py-2.5 text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer text-left no-underline"
         @click="close"
       >
         <ExternalLink :size="15" class="shrink-0 text-[var(--muted)]" />
         Open community page
-      </RouterLink>
+      </a>
       <button
         type="button"
         class="w-full flex items-center gap-2 px-3 py-2.5 text-[13px] text-[var(--danger)] hover:bg-[var(--hover)] cursor-pointer text-left border-t border-[var(--border)]"

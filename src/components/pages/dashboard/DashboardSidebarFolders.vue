@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="isLoggedIn">
     <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
       Folders
     </div>
@@ -62,14 +62,14 @@
       type="button"
       :class="[
         'w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] cursor-pointer transition-colors text-left',
-        activeFolderId === folder.id && !draggingPromptId
+        !isCommunityRoute && activeFolderId === folder.id && !draggingPromptId
           ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
           : 'text-[var(--fg)] hover:bg-[var(--hover)]',
         draggingPromptId && dropTargetFolderId === folder.id
           ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-bg)]'
           : '',
       ]"
-      @click="filters.setFolderFilter(folder.id)"
+      @click="selectFolder(folder.id)"
       @dragover.prevent="folders.onFolderDragOver(folder.id)"
       @dragleave="folders.onFolderDragLeave()"
       @drop.prevent="folders.onPromptDrop(folder.id, $event)"
@@ -87,10 +87,24 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { useCurrentUser } from 'vuefire'
 import { Folder, FolderPlus } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
+import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
 const { filters, folders } = useDashboardContext()
+const router = useRouter()
+const route = useRoute()
+const currentUser = useCurrentUser()
+
+const isLoggedIn = computed(() => Boolean(currentUser.value))
+const isCommunityRoute = computed(() => isDashboardCommunityPath(route.path))
+
+function selectFolder(id: string) {
+  filters.setFolderFilter(id)
+  if (route.name !== 'dashboard') router.push({ name: 'dashboard' })
+}
 
 const isCreatingFolder = folders.isCreatingFolder
 const newFolderName = folders.newFolderName

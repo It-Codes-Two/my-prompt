@@ -9,7 +9,24 @@
           <h2 class="text-sm font-semibold">{{ filterLabel }}</h2>
           <span class="text-[11px] text-[var(--muted)]">{{ count }} prompt</span>
         </div>
-        <p v-if="count > 0" class="text-[11px] text-[var(--muted)]">{{ filterDescription }}</p>
+        <p v-if="count > 0 && !allTags.length" class="text-[11px] text-[var(--muted)]">{{ filterDescription }}</p>
+
+        <div v-if="allTags.length" class="flex flex-wrap gap-1 mt-2">
+          <button
+            v-for="tag in allTags"
+            :key="tag"
+            type="button"
+            :class="[
+              'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors cursor-pointer',
+              activeTag === tag
+                ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                : 'bg-transparent text-[var(--muted)] border-[var(--border)] hover:text-[var(--fg)] hover:border-[var(--fg)]',
+            ]"
+            @click="activeTag === tag ? filters.setFilter('all') : filters.setTagFilter(tag)"
+          >
+            #{{ tag }}
+          </button>
+        </div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-2">
@@ -69,6 +86,8 @@ const prompts = filters.filteredPrompts
 const filterLabel = filters.filterLabel
 const filterDescription = filters.filterDescription
 const isLibraryEmpty = filters.isLibraryEmpty
+const allTags = filters.allTags
+const activeTag = filters.activeTag
 const selectedId = selection.selectedId
 const draggingPromptId = folders.draggingPromptId
 const isDesktop = layout.isDesktop

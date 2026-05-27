@@ -10,11 +10,9 @@
         v-if="open"
         class="fixed inset-0 z-50 flex items-center justify-center p-4"
         @keydown.escape="dismissible && $emit('close')"
+        @click.self="dismissible && $emit('close')"
       >
-        <div
-          class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
-          @click="dismissible && $emit('close')"
-        />
+        <div class="absolute inset-0 bg-black/45 backdrop-blur-[2px] pointer-events-none" />
         <div
           role="dialog"
           aria-modal="true"
@@ -35,6 +33,7 @@
           <p v-if="message" class="text-[14px] text-[var(--muted)] leading-relaxed">
             {{ message }}
           </p>
+          <slot />
           <div class="flex gap-2 mt-6">
             <slot name="actions" />
           </div>

@@ -10,6 +10,7 @@ export function useDashboardFilters(
   const searchQuery = ref('')
   const activeFilter = ref<DashboardFilter>('all')
   const activeFolderId = ref<string | null>(null)
+  const activeTag = ref<string | null>(null)
 
   const filteredPrompts = computed(() => {
     let list = [...(prompts.value ?? [])] as (Prompt & { id: string })[]
@@ -18,7 +19,10 @@ export function useDashboardFilters(
       list = list.filter(p => p.folderId === activeFolderId.value)
     }
 
-    if (activeFilter.value === 'favorites') {
+    if (activeTag.value) {
+      const t = activeTag.value.toLowerCase()
+      list = list.filter(p => p.tags.some(tag => tag.toLowerCase() === t))
+    } else if (activeFilter.value === 'favorites') {
       list = list.filter(p => p.isFavorite)
     } else if (activeFilter.value === 'recent') {
       list = list
@@ -77,12 +81,21 @@ export function useDashboardFilters(
 
   function setFilter(f: DashboardFilter | string) {
     activeFolderId.value = null
+    activeTag.value = null
     activeFilter.value = f as DashboardFilter
     clearSelection()
   }
 
   function setFolderFilter(folderId: string) {
+    activeTag.value = null
     activeFolderId.value = folderId
+    clearSelection()
+  }
+
+  function setTagFilter(tag: string) {
+    activeFolderId.value = null
+    activeFilter.value = 'all'
+    activeTag.value = tag
     clearSelection()
   }
 
@@ -90,6 +103,7 @@ export function useDashboardFilters(
     searchQuery,
     activeFilter,
     activeFolderId,
+    activeTag,
     filteredPrompts,
     folderPromptCounts,
     allTags,
@@ -98,5 +112,6 @@ export function useDashboardFilters(
     isLibraryEmpty,
     setFilter,
     setFolderFilter,
+    setTagFilter,
   }
 }

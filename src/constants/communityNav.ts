@@ -1,7 +1,7 @@
-import { Bookmark, Flame, Sparkles } from '@lucide/vue'
+import { Bookmark, Sparkles } from '@lucide/vue'
 import type { LucideIcon } from '@lucide/vue'
 
-export type CommunitySection = 'featured' | 'trending'
+export type CommunitySection = 'featured'
 
 export interface CommunityNavItem {
   section: CommunitySection
@@ -16,15 +16,8 @@ export const COMMUNITY_NAV_ITEMS: CommunityNavItem[] = [
     section: 'featured',
     routeName: 'community',
     icon: Sparkles,
-    label: 'Featured',
-    description: 'The latest prompts from the community.',
-  },
-  {
-    section: 'trending',
-    routeName: 'community-trending',
-    icon: Flame,
-    label: 'Most used',
-    description: 'Ranked by copies and saves.',
+    label: 'Explore',
+    description: 'One featured pick on top, the ten hottest prompts below.',
   },
 ]
 

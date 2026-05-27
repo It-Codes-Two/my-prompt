@@ -1,4 +1,4 @@
-import { computed, ref, type ComputedRef, type Ref } from 'vue'
+import { computed, ref, onUnmounted, type ComputedRef, type Ref } from 'vue'
 import { usePublishPrompt } from '@/composables/community/usePublishPrompt'
 import { slugify } from '@/utils/slugify'
 import type { Prompt } from '@/types'
@@ -18,11 +18,13 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
 
   const showPublishModal = ref(false)
   const publishDescription = ref('')
+  const publishCategory = ref('')
   const publishing = ref(false)
   const publishError = ref<string | null>(null)
   const publishSuccess = ref(false)
 
   let successTimer: ReturnType<typeof setTimeout> | undefined
+  onUnmounted(() => { if (successTimer) clearTimeout(successTimer) })
 
   const isPublished = computed(() => Boolean(selectedPrompt.value?.publishedSlug))
   const publishedSlug = computed<string | null>(() => selectedPrompt.value?.publishedSlug ?? null)
@@ -37,6 +39,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
   function openPublishModal() {
     if (!selectedPrompt.value) return
     publishDescription.value = ''
+    publishCategory.value = ''
     publishError.value = null
     showPublishModal.value = true
   }
@@ -54,17 +57,24 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
       return
     }
 
+    const category = publishCategory.value
+    if (!category) {
+      publishError.value = 'Select a category.'
+      return
+    }
+
     publishing.value = true
     publishError.value = null
     try {
       const promptWithLatest: Prompt & { id: string } = {
         ...selectedPrompt.value,
+        id: selectedPrompt.value.id,
         title: form.editorTitle.value,
         content: form.editorContent.value,
         tags: [...form.editorTags.value],
         variableValues: { ...variables.editorVariableValues.value },
       }
-      await publishPrompt({ prompt: promptWithLatest, description })
+      await publishPrompt({ prompt: promptWithLatest, description, category })
       showPublishModal.value = false
       flashSuccess()
     } catch (err) {
@@ -81,6 +91,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
 
     const promptWithLatest: Prompt & { id: string } = {
       ...selectedPrompt.value,
+      id: selectedPrompt.value.id,
       title: form.editorTitle.value,
       content: form.editorContent.value,
       tags: [...form.editorTags.value],
@@ -110,6 +121,7 @@ export function useEditorPublish({ selectedPrompt, form, variables }: UseEditorP
   return {
     showPublishModal,
     publishDescription,
+    publishCategory,
     publishing,
     publishError,
     publishSuccess,

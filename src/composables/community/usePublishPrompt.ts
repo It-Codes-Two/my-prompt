@@ -7,6 +7,7 @@ import {
 import { useCurrentUser } from 'vuefire'
 import { promptRef, publicPromptRef } from '@/config/firebase'
 import { buildCandidateSlug } from '@/utils/slugify'
+import { findCategoryBySlug } from '@/constants/communityCategories'
 import type { Prompt } from '@/types'
 
 const MAX_SLUG_ATTEMPTS = 25
@@ -14,6 +15,7 @@ const MAX_SLUG_ATTEMPTS = 25
 export interface PublishPromptInput {
   prompt: Prompt & { id: string }
   description: string
+  category: string
 }
 
 export interface UpdatePublishedInput {
@@ -34,19 +36,25 @@ export function usePublishPrompt() {
     throw new Error('Unable to generate a unique slug')
   }
 
-  async function publishPrompt({ prompt, description }: PublishPromptInput): Promise<string> {
+  async function publishPrompt({ prompt, description, category }: PublishPromptInput): Promise<string> {
     if (!user.value) throw new Error('Not authenticated')
 
     const slug = await findFreeSlug(prompt.title || 'prompt')
 
+    const categoryMeta = findCategoryBySlug(category)
+    const categoryLabel = categoryMeta?.label.toLowerCase() ?? category.toLowerCase()
+    const baseTags = (prompt.tags ?? []).filter(t => t.toLowerCase() !== categoryLabel)
+    const tags = [categoryLabel, ...baseTags]
+
     await setDoc(publicPromptRef(slug), {
       slug,
       authorId: user.value.uid,
-      authorName: user.value.displayName ?? 'Anonymous',
+      authorName: user.value.displayName?.trim() || user.value.email?.split('@')[0] || 'Anonymous',
+      authorPhotoURL: user.value.photoURL ?? null,
       title: prompt.title || 'Untitled',
       description: description.trim(),
       content: prompt.content,
-      tags: [...(prompt.tags ?? [])],
+      tags,
       variableValues: { ...(prompt.variableValues ?? {}) },
       sourcePromptId: prompt.id,
       status: 'published',

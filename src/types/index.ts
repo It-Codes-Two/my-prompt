@@ -41,6 +41,7 @@ export interface PublicPrompt {
   slug: string
   authorId: string
   authorName: string
+  authorPhotoURL?: string | null
   title: string
   description: string
   content: string

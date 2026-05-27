@@ -15,6 +15,7 @@ export interface DashboardFiltersContext {
   searchQuery: Ref<string>
   activeFilter: Ref<DashboardFilter>
   activeFolderId: Ref<string | null>
+  activeTag: Ref<string | null>
   filteredPrompts: ComputedRef<(Prompt & { id: string })[]>
   folderPromptCounts: ComputedRef<Record<string, number>>
   allTags: ComputedRef<string[]>
@@ -23,6 +24,7 @@ export interface DashboardFiltersContext {
   isLibraryEmpty: ComputedRef<boolean>
   setFilter: (f: DashboardFilter | string) => void
   setFolderFilter: (folderId: string) => void
+  setTagFilter: (tag: string) => void
 }
 
 export interface DashboardSelectionContext {
