@@ -1,8 +1,7 @@
 <template>
   <div class="flex flex-col items-center justify-center h-full px-10 xl:px-16 py-12 text-center">
-    <div class="flex items-center gap-2.5 mb-12 lg:mb-16">
-      <div class="w-7 h-7 rounded-lg bg-[var(--accent)] grid place-items-center text-white text-sm font-bold shrink-0">P</div>
-      <span class="text-[15px] font-semibold tracking-tight">MyPrompt</span>
+    <div class="flex items-center justify-center mb-12 lg:mb-16">
+      <AppLogo :img-class="logoImgClass" />
     </div>
 
     <div class="flex flex-col items-center w-full max-w-xl xl:max-w-2xl">
@@ -33,7 +32,15 @@
 </template>
 
 <script setup lang="ts">
+import AppLogo from '@/components/ui/AppLogo.vue'
 import { useAuthPreview } from '@/composables/auth/useAuthPreview'
+
+withDefaults(
+  defineProps<{
+    logoImgClass?: string
+  }>(),
+  { logoImgClass: 'h-14 w-auto lg:h-20' },
+)
 
 const { currentLabel, segments, tagline } = useAuthPreview()
 </script>

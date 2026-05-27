@@ -2,15 +2,14 @@
   <div class="min-h-screen lg:grid lg:grid-cols-2 bg-[var(--bg)]">
     <!-- Product panel (desktop) -->
     <div class="hidden lg:flex bg-[var(--surface)] border-r border-[var(--border)]">
-      <AuthPromptPreview class="w-full" />
+      <AuthPromptPreview class="w-full" :logo-img-class="previewLogoClass" />
     </div>
 
     <!-- Form panel -->
     <div class="flex flex-col min-h-screen">
       <div class="flex items-center justify-between px-6 pt-6">
-        <div class="flex items-center gap-2.5 lg:hidden">
-          <div class="w-7 h-7 rounded-lg bg-[var(--accent)] grid place-items-center text-white text-sm font-bold shrink-0">P</div>
-          <span class="text-[15px] font-semibold tracking-tight">MyPrompt</span>
+        <div class="flex items-center lg:hidden">
+          <AppLogo :img-class="mobileLogoClass" />
         </div>
         <button
           type="button"
@@ -46,14 +45,23 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Moon, Sun } from '@lucide/vue'
+import AppLogo from '@/components/ui/AppLogo.vue'
 import AuthPromptPreview from '@/components/pages/AuthPromptPreview.vue'
 import { useTheme } from '@/composables/ui/useTheme'
 
-defineProps<{
-  title: string
-  subtitle: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    title: string
+    subtitle: string
+    logoImgClass?: string
+  }>(),
+  { logoImgClass: 'h-14 w-auto lg:h-20' },
+)
+
+const mobileLogoClass = computed(() => props.logoImgClass)
+const previewLogoClass = computed(() => props.logoImgClass)
 
 const { isDark, toggleTheme } = useTheme()
 </script>

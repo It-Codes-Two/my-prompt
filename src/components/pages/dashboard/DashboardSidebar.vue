@@ -8,9 +8,8 @@
     @resize-start="onNavResizeStart"
   >
     <aside id="tour-sidebar" class="flex flex-col h-full w-full bg-[var(--sidebar-bg)] border-r border-[var(--border)] lg:border-r">
-      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--border)] shrink-0">
-        <div class="w-7 h-7 rounded-lg bg-[var(--accent)] grid place-items-center text-white text-sm font-bold shrink-0">P</div>
-        <span class="text-[15px] font-semibold tracking-tight flex-1">MyPrompt</span>
+      <div class="flex items-center justify-center px-4 py-4 border-b border-[var(--border)] shrink-0">
+        <AppLogo img-class="h-10 w-auto" />
       </div>
 
       <CommunitySidebarSearch v-if="isCommunityMode" />
@@ -37,6 +36,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import AppLogo from '@/components/ui/AppLogo.vue'
 import AppSidebarShell from '@/components/ui/AppSidebarShell.vue'
 import DashboardSidebarSearch from './DashboardSidebarSearch.vue'
 import DashboardSidebarFolders from './DashboardSidebarFolders.vue'

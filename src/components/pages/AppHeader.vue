@@ -1,8 +1,7 @@
 <template>
   <header class="sticky top-0 z-30 h-[56px] flex items-center px-4 sm:px-6 gap-3 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
-    <RouterLink to="/community" class="flex items-center gap-2.5 shrink-0 no-underline">
-      <div class="w-7 h-7 rounded-lg bg-[var(--accent)] grid place-items-center text-white text-sm font-bold shrink-0">P</div>
-      <span class="text-[15px] font-semibold tracking-tight text-[var(--fg)]">MyPrompt</span>
+    <RouterLink to="/community" class="flex items-center shrink-0 no-underline">
+      <AppLogo />
     </RouterLink>
 
     <nav class="flex items-center gap-1 ml-2">
@@ -64,6 +63,7 @@
 import { computed } from 'vue'
 import { Moon, Sun } from '@lucide/vue'
 import { useCurrentUser } from 'vuefire'
+import AppLogo from '@/components/ui/AppLogo.vue'
 import { useTheme } from '@/composables/ui/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
