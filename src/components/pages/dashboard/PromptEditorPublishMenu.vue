@@ -33,7 +33,7 @@
     >
       <RouterLink
         v-if="publishedSlug"
-        :to="{ name: 'community-prompt', params: { slug: publishedSlug } }"
+        :to="{ name: 'dashboard-community-prompt', params: { slug: publishedSlug } }"
         target="_blank"
         class="w-full flex items-center gap-2 px-3 py-2.5 text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer text-left no-underline"
         @click="close"

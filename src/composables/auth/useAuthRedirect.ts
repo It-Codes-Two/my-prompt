@@ -2,7 +2,7 @@ import type { LocationQuery, LocationQueryValue, RouteLocationRaw } from 'vue-ro
 
 const DEFAULT_AUTH_ROUTE = '/dashboard'
 const LOGIN_ROUTE = '/login'
-export const LANDING_ROUTE = '/community'
+export const LANDING_ROUTE = '/dashboard/community'
 export const POST_LOGOUT_ROUTE = LANDING_ROUTE
 
 function pickStringQuery(

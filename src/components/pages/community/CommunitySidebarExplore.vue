@@ -1,9 +1,5 @@
 <template>
   <div>
-    <div class="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-      Community
-    </div>
-
     <RouterLink
       v-for="item in navItems"
       :key="item.section"
