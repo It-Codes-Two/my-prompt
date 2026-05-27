@@ -19,6 +19,7 @@ export function useUserProfile() {
     if (!user.value) return
     await updateDoc(doc(db, 'users', user.value.uid), data)
     await updateProfile(user.value, { displayName: data.displayName })
+    await user.value.reload()
   }
 
   async function savePreferences(prefs: Record<string, unknown>) {
@@ -33,6 +34,7 @@ export function useUserProfile() {
     const url = await getDownloadURL(ref)
     await updateProfile(user.value, { photoURL: url })
     await updateDoc(doc(db, 'users', user.value.uid), { photoURL: url })
+    await user.value.reload()
     return url
   }
 

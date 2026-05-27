@@ -32,6 +32,7 @@ export function useAuth() {
     try {
       const { user } = await createUserWithEmailAndPassword(auth, email, password)
       await updateProfile(user, { displayName: name })
+      await user.reload()
       await setDoc(doc(db, 'users', user.uid), {
         displayName: name,
         email,

@@ -9,7 +9,7 @@
       type="button"
       :class="[
         'w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] cursor-pointer transition-colors text-left',
-        !activeFolderId && activeFilter === item.filter
+        !isCommunityRoute && !activeFolderId && activeFilter === item.filter
           ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
           : 'text-[var(--fg)] hover:bg-[var(--hover)]',
       ]"
@@ -22,9 +22,11 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { DASHBOARD_NAV_ITEMS } from '@/constants/dashboardNav'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
+import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
 const { filters } = useDashboardContext()
 const router = useRouter()
@@ -32,6 +34,7 @@ const route = useRoute()
 
 const activeFolderId = filters.activeFolderId
 const activeFilter = filters.activeFilter
+const isCommunityRoute = computed(() => isDashboardCommunityPath(route.path))
 
 function selectFilter(filter: typeof DASHBOARD_NAV_ITEMS[number]['filter']) {
   filters.setFilter(filter)

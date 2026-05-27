@@ -49,7 +49,7 @@ export function usePublishPrompt() {
     await setDoc(publicPromptRef(slug), {
       slug,
       authorId: user.value.uid,
-      authorName: user.value.displayName ?? 'Anonymous',
+      authorName: user.value.displayName?.trim() || user.value.email?.split('@')[0] || 'Anonymous',
       authorPhotoURL: user.value.photoURL ?? null,
       title: prompt.title || 'Untitled',
       description: description.trim(),
