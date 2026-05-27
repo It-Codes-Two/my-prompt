@@ -34,7 +34,7 @@
 
       <template v-else-if="heroPrompt">
         <!-- Hero card -->
-        <CommunityHeroCard :prompt="heroPrompt" :section="section" class="mb-8" />
+        <CommunityHeroCard :prompt="heroPrompt" class="mb-8" />
 
         <!-- All tab: top 9 below hero = top 10 total -->
         <template v-if="!categorySlug && belowHeroPrompts.length">
@@ -91,18 +91,20 @@ const ALL_LIMIT = 10
 const CATEGORY_TOP = 5
 
 const { navigation, data } = useCommunityContext()
-const { featuredRoute, trendingRoute, tagRoute } = useCommunityRoutes()
+const { featuredRoute, tagRoute } = useCommunityRoutes()
 
-const section = navigation.section
 const categorySlug = navigation.categorySlug
 const displayPrompts = data.displayPrompts
 const pending = data.pending
 const categoriesWithCounts = data.categoriesWithCounts
 
+// displayPrompts is always sorted by usage score (trending)
 const heroPrompt = computed(() => displayPrompts.value[0])
 
-// All tab: hero + up to 9 more = top 10 total
-const belowHeroPrompts = computed(() => displayPrompts.value.slice(1, ALL_LIMIT))
+// All tab: next 9 after hero = top 10 total
+const belowHeroPrompts = computed(() =>
+  categorySlug.value ? [] : displayPrompts.value.slice(1, ALL_LIMIT),
+)
 
 // Category tab: positions 1–4 (= top 5 with hero)
 const categoryTopPrompts = computed(() => displayPrompts.value.slice(1, CATEGORY_TOP))
@@ -110,10 +112,8 @@ const categoryTopPrompts = computed(() => displayPrompts.value.slice(1, CATEGORY
 // Category tab: everything after top 5
 const categoryRestPrompts = computed(() => displayPrompts.value.slice(CATEGORY_TOP))
 
-// "All" tab navigates to the base section route (no category)
-const allTabRoute = computed(() =>
-  navigation.section.value === 'trending' ? trendingRoute.value : featuredRoute.value,
-)
+// "All" tab navigates to the base Explore route (no category)
+const allTabRoute = computed(() => featuredRoute.value)
 
 const description = computed(() => {
   if (navigation.isSearchActive.value) {

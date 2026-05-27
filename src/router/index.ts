@@ -76,12 +76,11 @@ const router = createRouter({
     },
     {
       path: '/dashboard/community/most-used',
-      name: 'dashboard-community-trending',
-      component: () => import('@/views/DashboardView.vue'),
+      redirect: '/dashboard/community',
     },
     {
       path: '/dashboard/community/piu-usati',
-      redirect: '/dashboard/community/most-used',
+      redirect: '/dashboard/community',
     },
     {
       path: '/dashboard/community/tag/:tag',

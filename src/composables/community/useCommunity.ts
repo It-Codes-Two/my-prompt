@@ -98,14 +98,12 @@ export function useCommunity(): CommunityContext {
     let list = publicPrompts.value ?? []
 
     if (categorySlug.value && category.value) {
-      list = list
-        .filter(p =>
-          (p.tags ?? []).some(tag => tag.toLowerCase() === category.value!.label.toLowerCase()),
-        )
-        .sort((a, b) => usageScore(b) - usageScore(a))
-    } else if (section.value === 'trending') {
-      list = [...list].sort((a, b) => usageScore(b) - usageScore(a))
+      list = list.filter(p =>
+        (p.tags ?? []).some(tag => tag.toLowerCase() === category.value!.label.toLowerCase()),
+      )
     }
+
+    list = [...list].sort((a, b) => usageScore(b) - usageScore(a))
 
     return filterBySearch(list, searchQuery.value)
   })

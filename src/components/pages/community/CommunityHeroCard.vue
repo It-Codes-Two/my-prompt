@@ -3,10 +3,10 @@
     <div class="rounded-[var(--radius)] overflow-hidden bg-gradient-to-br from-[#1e1b4b] via-[#162032] to-[#0f172a] p-6 sm:p-8">
       <div class="flex gap-2 mb-5">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-indigo-300 bg-indigo-500/20 px-2.5 py-1 rounded-full">
-          {{ section === 'trending' ? 'Trending' : 'Featured' }}
+          Featured
         </span>
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 bg-white/10 px-2.5 py-1 rounded-full">
-          {{ section === 'trending' ? 'Most used' : 'This week' }}
+          This week
         </span>
       </div>
 
@@ -46,13 +46,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowRight, Bookmark, Copy } from '@lucide/vue'
-import type { CommunitySection } from '@/constants/communityNav'
 import type { PublicPromptWithId } from '@/composables/community/usePublicPrompts'
 import { useCommunityRoutes } from '@/composables/community/useCommunityRoutes'
 
 const props = defineProps<{
   prompt: PublicPromptWithId
-  section: CommunitySection
 }>()
 
 const { promptRoute } = useCommunityRoutes()
