@@ -60,6 +60,7 @@ export function useRegisterForm() {
     confirmError,
     loading,
     error,
+    validate,
     submit,
   }
 }
