@@ -1,5 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// Carica le credenziali di test da .env.test.local (ignorato da git)
+try {
+  process.loadEnvFile('.env.test.local')
+} catch {
+  // file non presente, le variabili vanno passate manualmente
+}
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,

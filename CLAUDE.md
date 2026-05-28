@@ -16,5 +16,5 @@
 - Read `graphify-out/GRAPH_REPORT.md` before answering questions about structure and dependencies
 
 ## Testing
-- After any code creation or modification, always run `npm run test:run` at the end of the task
+- After any code creation or modification, always run `npm run test:all` at the end of the task
 - If tests fail, fix the failures before considering the task complete
