@@ -1,23 +1,17 @@
 import { test, expect } from '@playwright/test'
-
-const TEST_EMAIL = process.env.TEST_EMAIL ?? 'test@myprompt.dev'
-const TEST_PASSWORD = process.env.TEST_PASSWORD ?? 'TestPassword123!'
+import { loginAndSkipTour } from './helpers'
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/login')
-  await page.fill('[name="email"]', TEST_EMAIL)
-  await page.fill('[name="password"]', TEST_PASSWORD)
-  await page.click('button[type="submit"]')
-  await expect(page).toHaveURL(/\/dashboard/)
+  await loginAndSkipTour(page)
 })
 
 test.describe('Gestione prompt', () => {
-  test('crea un nuovo prompt e appare nell\'editor', async ({ page }) => {
+  test('crea un nuovo prompt e apre l\'editor', async ({ page }) => {
     await page.click('#tour-new-prompt')
     await expect(page.locator('[placeholder="Prompt title"]')).toBeVisible()
   })
 
-  test('il titolo scritto nell\'editor si aggiorna in tempo reale', async ({ page }) => {
+  test('il titolo scritto nell\'editor si aggiorna', async ({ page }) => {
     await page.click('#tour-new-prompt')
     const titleInput = page.locator('[placeholder="Prompt title"]')
     await titleInput.fill('Il mio prompt di test')
@@ -26,10 +20,10 @@ test.describe('Gestione prompt', () => {
 
   test('aggiungere una variabile mostra il pannello variabili', async ({ page }) => {
     await page.click('#tour-new-prompt')
-    const content = page.locator('textarea').first()
+    const content = page.locator('[placeholder*="Write instructions"]')
     await content.fill('Ciao {{nome}}, benvenuto in {{luogo}}')
-    await expect(page.getByText('nome')).toBeVisible()
-    await expect(page.getByText('luogo')).toBeVisible()
+    await expect(page.getByText('{{nome}}', { exact: true })).toBeVisible()
+    await expect(page.getByText('{{luogo}}', { exact: true })).toBeVisible()
   })
 
   test('la ricerca filtra i prompt per titolo', async ({ page }) => {

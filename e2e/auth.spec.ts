@@ -1,17 +1,7 @@
 import { test, expect } from '@playwright/test'
-
-const TEST_EMAIL = process.env.TEST_EMAIL ?? 'test@myprompt.dev'
-const TEST_PASSWORD = process.env.TEST_PASSWORD ?? 'TestPassword123!'
+import { TEST_EMAIL, TEST_PASSWORD, loginAndSkipTour } from './helpers'
 
 test.describe('Autenticazione', () => {
-  test('login con credenziali errate mostra errore', async ({ page }) => {
-    await page.goto('/login')
-    await page.fill('[name="email"]', 'wrong@example.com')
-    await page.fill('[name="password"]', 'wrongpassword')
-    await page.click('button[type="submit"]')
-    await expect(page.locator('p.text-\\[var\\(--danger\\)\\]')).toBeVisible()
-  })
-
   test('login con email invalida mostra errore campo', async ({ page }) => {
     await page.goto('/login')
     await page.fill('[name="email"]', 'notanemail')
@@ -27,20 +17,21 @@ test.describe('Autenticazione', () => {
     await expect(page.getByText('Enter your password')).toBeVisible()
   })
 
-  test('utente autenticato viene reindirizzato alla dashboard', async ({ page }) => {
+  test('login con credenziali errate mostra errore', async ({ page }) => {
     await page.goto('/login')
-    await page.fill('[name="email"]', TEST_EMAIL)
-    await page.fill('[name="password"]', TEST_PASSWORD)
+    await page.fill('[name="email"]', 'wrong@example.com')
+    await page.fill('[name="password"]', 'wrongpassword')
     await page.click('button[type="submit"]')
+    await expect(page.locator('p.text-\\[var\\(--danger\\)\\]')).toBeVisible()
+  })
+
+  test('utente autenticato viene reindirizzato alla dashboard', async ({ page }) => {
+    await loginAndSkipTour(page)
     await expect(page).toHaveURL(/\/dashboard/)
   })
 
   test('utente autenticato non può accedere a /login', async ({ page }) => {
-    await page.goto('/login')
-    await page.fill('[name="email"]', TEST_EMAIL)
-    await page.fill('[name="password"]', TEST_PASSWORD)
-    await page.click('button[type="submit"]')
-    await expect(page).toHaveURL(/\/dashboard/)
+    await loginAndSkipTour(page)
     await page.goto('/login')
     await expect(page).toHaveURL(/\/dashboard/)
   })
@@ -51,12 +42,18 @@ test.describe('Autenticazione', () => {
   })
 
   test('logout reindirizza al login', async ({ page }) => {
-    await page.goto('/login')
-    await page.fill('[name="email"]', TEST_EMAIL)
-    await page.fill('[name="password"]', TEST_PASSWORD)
-    await page.click('button[type="submit"]')
-    await expect(page).toHaveURL(/\/dashboard/)
-    await page.getByRole('button', { name: /logout|sign out/i }).click()
+    await loginAndSkipTour(page)
+    await page.goto('/settings')
+    // Apre il modale
+    await page.getByRole('button', { name: 'Log out' }).click()
+    // Aspetta il modale poi clicca il confirm dentro il dialog (inequivocabile)
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.getByRole('dialog').getByRole('button', { name: 'Log out' }).click()
+    // Aspetta che il modale si chiuda (signOut è stato avviato)
+    await expect(page.getByRole('dialog')).toBeHidden()
+    // Attende che Firebase completi signOut prima di ricaricare la pagina
+    await page.waitForTimeout(2000)
+    await page.goto('/dashboard')
     await expect(page).toHaveURL(/\/login/)
   })
 })
