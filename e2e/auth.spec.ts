@@ -58,6 +58,15 @@ test.describe('Autenticazione', () => {
   })
 })
 
+test.describe('Password dimenticata', () => {
+  test('invia il link di recupero e mostra conferma', async ({ page }) => {
+    await page.goto('/forgot-password')
+    await page.fill('[name="email"]', 'recovery@example.com')
+    await page.getByRole('button', { name: 'Send recovery link' }).click()
+    await expect(page.getByRole('heading', { name: 'Email sent' })).toBeVisible()
+  })
+})
+
 test.describe('Registrazione', () => {
   test('errore se le password non coincidono', async ({ page }) => {
     await page.goto('/register')
