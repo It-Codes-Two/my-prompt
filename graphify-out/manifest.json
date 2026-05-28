@@ -25,9 +25,9 @@
     "semantic_hash": "0352474ba2918efe13895edbc3780d94"
   },
   "/home/tommaso/Projects/my-prompt/package.json": {
-    "mtime": 1779829710.415748,
-    "ast_hash": "cef32b6c5b21c06168722f54e2facfff",
-    "semantic_hash": "cef32b6c5b21c06168722f54e2facfff"
+    "mtime": 1779974553.3310573,
+    "ast_hash": "ca0c58b968ec36cf70a46abd1c2457df",
+    "semantic_hash": "ca0c58b968ec36cf70a46abd1c2457df"
   },
   "/home/tommaso/Projects/my-prompt/firestore.indexes.json": {
     "mtime": 1779823139.664518,
@@ -55,9 +55,9 @@
     "semantic_hash": "5002589535f2d29d52c3b5716cd00f98"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/settings/types.ts": {
-    "mtime": 1779915355.885161,
+    "mtime": 1779919133.2641578,
     "ast_hash": "42b61197a9d2d9bcfded850c0d75f132",
-    "semantic_hash": ""
+    "semantic_hash": "42b61197a9d2d9bcfded850c0d75f132"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/settings/useSettingsContext.ts": {
     "mtime": 1779776306.7623188,
@@ -70,14 +70,14 @@
     "semantic_hash": "ee5eb3220e8993185013ec3f9aaa0743"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/settings/useSettings.ts": {
-    "mtime": 1779914993.290555,
+    "mtime": 1779919133.2641578,
     "ast_hash": "89007bd6c6cf326dbe8ea1c724d4fdbc",
-    "semantic_hash": ""
+    "semantic_hash": "89007bd6c6cf326dbe8ea1c724d4fdbc"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/community/useCommunityRoutes.ts": {
-    "mtime": 1779918784.439956,
+    "mtime": 1779919133.2631576,
     "ast_hash": "2c129d3c4d2706c4048967a41a3b13bb",
-    "semantic_hash": ""
+    "semantic_hash": "2c129d3c4d2706c4048967a41a3b13bb"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/community/usePublicPrompts.ts": {
     "mtime": 1779823139.6782315,
@@ -115,14 +115,14 @@
     "semantic_hash": "88c6148368e15f76bacfb867f0750ce6"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/community/usePublishPrompt.ts": {
-    "mtime": 1779917416.7713554,
+    "mtime": 1779919133.2631576,
     "ast_hash": "5a00624c4d83413bfecf070a8c1ad1b1",
-    "semantic_hash": ""
+    "semantic_hash": "5a00624c4d83413bfecf070a8c1ad1b1"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/community/useCommunity.ts": {
-    "mtime": 1779918772.3196433,
+    "mtime": 1779919133.2631576,
     "ast_hash": "258e3d6c3757c3af28e8522567f8fdc6",
-    "semantic_hash": ""
+    "semantic_hash": "258e3d6c3757c3af28e8522567f8fdc6"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/community/useCommunityPromptActions.ts": {
     "mtime": 1779823139.6777015,
@@ -130,9 +130,9 @@
     "semantic_hash": "32216f7aecb1548fe2be6e9197a274c1"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/types.ts": {
-    "mtime": 1779916209.614603,
+    "mtime": 1779919133.2631576,
     "ast_hash": "26ae78ffaac94a7890db2d54639c7a09",
-    "semantic_hash": ""
+    "semantic_hash": "26ae78ffaac94a7890db2d54639c7a09"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/useDashboard.ts": {
     "mtime": 1779776306.7605681,
@@ -140,9 +140,9 @@
     "semantic_hash": "92dc319b2e02fda6643ceb0ba592e27b"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/useDashboardFilters.ts": {
-    "mtime": 1779916229.3446028,
+    "mtime": 1779919133.2631576,
     "ast_hash": "d8031af9f650b88312f569c6d01641e2",
-    "semantic_hash": ""
+    "semantic_hash": "d8031af9f650b88312f569c6d01641e2"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/useDashboardLayout.ts": {
     "mtime": 1779823139.678995,
@@ -195,9 +195,9 @@
     "semantic_hash": "75e76c6865c7b7ae8e7dc28ef331b60c"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/editor/useEditorPublish.ts": {
-    "mtime": 1779918756.3265247,
+    "mtime": 1779919133.2631576,
     "ast_hash": "534fb0407d5f8cfdade5b5bdf58e7964",
-    "semantic_hash": ""
+    "semantic_hash": "534fb0407d5f8cfdade5b5bdf58e7964"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/dashboard/editor/useEditorForm.ts": {
     "mtime": 1779823139.6784725,
@@ -255,9 +255,9 @@
     "semantic_hash": "812072165c3e7191b7160faf391df56e"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/data/useUserProfile.ts": {
-    "mtime": 1779917427.094513,
+    "mtime": 1779919133.2641578,
     "ast_hash": "47e740d17633efb7c13298ceb2e9d889",
-    "semantic_hash": ""
+    "semantic_hash": "47e740d17633efb7c13298ceb2e9d889"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/data/usePromptVariables.ts": {
     "mtime": 1779776306.76177,
@@ -275,9 +275,9 @@
     "semantic_hash": "f57faaf47bfd4fb1dcede3226982f709"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useAuth.ts": {
-    "mtime": 1779917430.902571,
+    "mtime": 1779919133.2621577,
     "ast_hash": "58ddd63072587d00ba869c17ae7f3f58",
-    "semantic_hash": ""
+    "semantic_hash": "58ddd63072587d00ba869c17ae7f3f58"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useTypewriter.ts": {
     "mtime": 1779776306.7594676,
@@ -290,9 +290,9 @@
     "semantic_hash": "d99672a23b99f3d06dd82c4dda6078d9"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useAuthRedirect.ts": {
-    "mtime": 1779910532.001807,
+    "mtime": 1779919133.2621577,
     "ast_hash": "da69d5db28a4e1faa083bcc51695237b",
-    "semantic_hash": ""
+    "semantic_hash": "da69d5db28a4e1faa083bcc51695237b"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useForgotPasswordForm.ts": {
     "mtime": 1779823139.6771638,
@@ -305,19 +305,19 @@
     "semantic_hash": "8a34a1bcf8e7def2d73b3295bc7ffa53"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useRegisterForm.ts": {
-    "mtime": 1779823139.6771638,
-    "ast_hash": "5991b2ab5bd23b0e6fdd3aac86dd3162",
-    "semantic_hash": "5991b2ab5bd23b0e6fdd3aac86dd3162"
+    "mtime": 1779970996.2225754,
+    "ast_hash": "fa3c4b771a24d67a36676c328a3d426f",
+    "semantic_hash": "fa3c4b771a24d67a36676c328a3d426f"
   },
   "/home/tommaso/Projects/my-prompt/src/composables/auth/useLoginForm.ts": {
-    "mtime": 1779823139.6771638,
-    "ast_hash": "fc25d97a9bf5256c4f93f03e76b6e264",
-    "semantic_hash": "fc25d97a9bf5256c4f93f03e76b6e264"
+    "mtime": 1779970991.7405677,
+    "ast_hash": "ecabb2916d67734f792bfa99d2c04c5b",
+    "semantic_hash": "ecabb2916d67734f792bfa99d2c04c5b"
   },
   "/home/tommaso/Projects/my-prompt/src/constants/communityNav.ts": {
-    "mtime": 1779918788.3890164,
+    "mtime": 1779919133.2641578,
     "ast_hash": "3b7b3635e565843cdf364d049346e5ef",
-    "semantic_hash": ""
+    "semantic_hash": "3b7b3635e565843cdf364d049346e5ef"
   },
   "/home/tommaso/Projects/my-prompt/src/constants/communityCategories.ts": {
     "mtime": 1779823139.6793618,
@@ -335,14 +335,14 @@
     "semantic_hash": "dd36a7c70d759b6606b4a60b135b050a"
   },
   "/home/tommaso/Projects/my-prompt/src/router/index.ts": {
-    "mtime": 1779912470.4772778,
+    "mtime": 1779919133.2641578,
     "ast_hash": "a2eb5b7a9e743731f809f4e2db3a2914",
-    "semantic_hash": ""
+    "semantic_hash": "a2eb5b7a9e743731f809f4e2db3a2914"
   },
   "/home/tommaso/Projects/my-prompt/src/types/index.ts": {
-    "mtime": 1779914706.0144072,
+    "mtime": 1779919133.2656431,
     "ast_hash": "b362cdc05dc6083c8db045649f7633e0",
-    "semantic_hash": ""
+    "semantic_hash": "b362cdc05dc6083c8db045649f7633e0"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/DashboardEmptyEditor.vue": {
     "mtime": 1779823139.669539,
@@ -355,14 +355,14 @@
     "semantic_hash": "157bf8113e0ee204f2cfce6908339d7f"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/AuthPromptPreview.vue": {
-    "mtime": 1779823139.6693885,
-    "ast_hash": "0b963cbe9764b028577c888a0f111e57",
-    "semantic_hash": "0b963cbe9764b028577c888a0f111e57"
+    "mtime": 1779919121.3457286,
+    "ast_hash": "25ee74aaa73b1dbcd97d3309fc348ff6",
+    "semantic_hash": "25ee74aaa73b1dbcd97d3309fc348ff6"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/AuthLayout.vue": {
-    "mtime": 1779823139.6692278,
-    "ast_hash": "540211d82967af6c94815696f9f61df3",
-    "semantic_hash": "540211d82967af6c94815696f9f61df3"
+    "mtime": 1779919121.3457286,
+    "ast_hash": "4838698b3a80cfd382111ddfe50535b5",
+    "semantic_hash": "4838698b3a80cfd382111ddfe50535b5"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/PromptCard.vue": {
     "mtime": 1779823139.6702876,
@@ -370,9 +370,9 @@
     "semantic_hash": "ed4ae20507547c46d0623a883bf3616f"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/DashboardPromptList.vue": {
-    "mtime": 1779917235.1384785,
+    "mtime": 1779919133.2601576,
     "ast_hash": "601d9e67132073d41de47789c2bf113b",
-    "semantic_hash": ""
+    "semantic_hash": "601d9e67132073d41de47789c2bf113b"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/PublicLayout.vue": {
     "mtime": 1779823139.6702876,
@@ -385,9 +385,9 @@
     "semantic_hash": "2e2e199625d1a261e1da19e3420d03d8"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/AppHeader.vue": {
-    "mtime": 1779823139.6690593,
-    "ast_hash": "bb7af2c44fd1a9c6dfdeccea29d8f97e",
-    "semantic_hash": "bb7af2c44fd1a9c6dfdeccea29d8f97e"
+    "mtime": 1779919121.3457286,
+    "ast_hash": "a5f0f5c3da18847723302ddc570ebb66",
+    "semantic_hash": "a5f0f5c3da18847723302ddc570ebb66"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/settings/SettingsSidebar.vue": {
     "mtime": 1779823139.6763055,
@@ -430,9 +430,9 @@
     "semantic_hash": "6fa6ede5dd0c2c989d6c7be6a4064f3e"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/settings/SettingsProfilePanel.vue": {
-    "mtime": 1779915010.4489996,
+    "mtime": 1779919133.2621577,
     "ast_hash": "b847cb2336816fdfbac8f0c8d6a3894a",
-    "semantic_hash": ""
+    "semantic_hash": "b847cb2336816fdfbac8f0c8d6a3894a"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/settings/SettingsHeader.vue": {
     "mtime": 1779823139.6754386,
@@ -445,9 +445,9 @@
     "semantic_hash": "685595c8f942f783bbc21ddf1a3c59b7"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityTopbar.vue": {
-    "mtime": 1779915513.302075,
+    "mtime": 1779919133.2611578,
     "ast_hash": "7841ac65d217a25869e11421b7a4b61f",
-    "semantic_hash": ""
+    "semantic_hash": "7841ac65d217a25869e11421b7a4b61f"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunitySaveAuthModal.vue": {
     "mtime": 1779823139.6715965,
@@ -465,9 +465,9 @@
     "semantic_hash": "f98687c802cd9bcd0d748682769158b1"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunitySidebarExplore.vue": {
-    "mtime": 1779917213.2801743,
-    "ast_hash": "a527755c47bcd5b54eb0df26119dd1bb",
-    "semantic_hash": ""
+    "mtime": 1779973439.7441118,
+    "ast_hash": "44575f315115cd5397703d842220f297",
+    "semantic_hash": "44575f315115cd5397703d842220f297"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunitySidebarSearch.vue": {
     "mtime": 1779823139.6720927,
@@ -480,9 +480,9 @@
     "semantic_hash": "291b4930489cabcf1c72313e2d2e832c"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunitySidebarFooter.vue": {
-    "mtime": 1779915520.8971674,
+    "mtime": 1779919133.2611578,
     "ast_hash": "d5e10cc13b28ad8704913bf5808c1d72",
-    "semantic_hash": ""
+    "semantic_hash": "d5e10cc13b28ad8704913bf5808c1d72"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityPromptDetailContent.vue": {
     "mtime": 1779823139.6712806,
@@ -495,14 +495,14 @@
     "semantic_hash": "173821082eea2b6406c94c2b51f514ef"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityMainContent.vue": {
-    "mtime": 1779915517.4331253,
+    "mtime": 1779919133.2601576,
     "ast_hash": "595709cc1ea84bc4746d8997a59194a5",
-    "semantic_hash": ""
+    "semantic_hash": "595709cc1ea84bc4746d8997a59194a5"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityPromptCard.vue": {
-    "mtime": 1779914717.2345378,
+    "mtime": 1779919133.2601576,
     "ast_hash": "c4530bf0a8eb99c045b0daa818038665",
-    "semantic_hash": ""
+    "semantic_hash": "c4530bf0a8eb99c045b0daa818038665"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityLayout.vue": {
     "mtime": 1779823139.67064,
@@ -510,9 +510,9 @@
     "semantic_hash": "d6a5dc057f762b2684cd0fedbbbd6976"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunitySidebar.vue": {
-    "mtime": 1779823139.671715,
-    "ast_hash": "5250bac6700687cb9f10957b67e268ff",
-    "semantic_hash": "5250bac6700687cb9f10957b67e268ff"
+    "mtime": 1779919121.3457286,
+    "ast_hash": "f87de184596cfc0eb5d43115f72f0914",
+    "semantic_hash": "f87de184596cfc0eb5d43115f72f0914"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/prompt/PromptPanelShell.vue": {
     "mtime": 1779829710.417017,
@@ -530,14 +530,14 @@
     "semantic_hash": "9d2448a272fe669590797a273e54fe00"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebar.vue": {
-    "mtime": 1779917221.0272985,
-    "ast_hash": "1ff7816712a78bf9499c6325a235f831",
-    "semantic_hash": ""
+    "mtime": 1779919152.3356082,
+    "ast_hash": "a686ca6d84d094e57a5cea7ffe167d36",
+    "semantic_hash": "a686ca6d84d094e57a5cea7ffe167d36"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditorActions.vue": {
-    "mtime": 1779917045.0986574,
+    "mtime": 1779919133.2621577,
     "ast_hash": "0a661524e0ff202449e601a0139c0328",
-    "semantic_hash": ""
+    "semantic_hash": "0a661524e0ff202449e601a0139c0328"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditor.vue": {
     "mtime": 1779823139.6736965,
@@ -545,14 +545,14 @@
     "semantic_hash": "4c047b1250504b9441a956de795fcf19"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebarLibrary.vue": {
-    "mtime": 1779917981.4831681,
+    "mtime": 1779919133.2611578,
     "ast_hash": "4d5479b1ea08afd9ca088424f695cd54",
-    "semantic_hash": ""
+    "semantic_hash": "4d5479b1ea08afd9ca088424f695cd54"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebarFolders.vue": {
-    "mtime": 1779918455.8182693,
+    "mtime": 1779919133.2611578,
     "ast_hash": "01127041d829e0d313c935bc4ead91ae",
-    "semantic_hash": ""
+    "semantic_hash": "01127041d829e0d313c935bc4ead91ae"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditorPreview.vue": {
     "mtime": 1779823139.6741266,
@@ -570,9 +570,9 @@
     "semantic_hash": "b17265c3cdd553d38ed6838f84b9ecd6"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditorPublishMenu.vue": {
-    "mtime": 1779915364.2152622,
+    "mtime": 1779919133.2621577,
     "ast_hash": "33b5e43022189f7507ab3304bf934e65",
-    "semantic_hash": ""
+    "semantic_hash": "33b5e43022189f7507ab3304bf934e65"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditorMeta.vue": {
     "mtime": 1779823139.6741266,
@@ -580,9 +580,9 @@
     "semantic_hash": "9d058060bfd8290505085c6c85aa16dc"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebarTags.vue": {
-    "mtime": 1779916242.2000036,
+    "mtime": 1779919133.2611578,
     "ast_hash": "56c39e83ac73d1063a14414129474775",
-    "semantic_hash": ""
+    "semantic_hash": "56c39e83ac73d1063a14414129474775"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PromptEditorTitle.vue": {
     "mtime": 1779823139.6744163,
@@ -595,9 +595,9 @@
     "semantic_hash": "a5fccee0fb52cddef32d1d51866655dd"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/PublishPromptModal.vue": {
-    "mtime": 1779917038.8782957,
+    "mtime": 1779919133.2621577,
     "ast_hash": "2db36833a145418adfa2262aead7297e",
-    "semantic_hash": ""
+    "semantic_hash": "2db36833a145418adfa2262aead7297e"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebarSearch.vue": {
     "mtime": 1779823139.6734138,
@@ -615,9 +615,9 @@
     "semantic_hash": "9d7de1a64a0fc132c5ff3b195c4096eb"
   },
   "/home/tommaso/Projects/my-prompt/src/components/ui/BaseModal.vue": {
-    "mtime": 1779916893.3877435,
+    "mtime": 1779919133.2621577,
     "ast_hash": "8bc3f854427f30c49c09d37ff4246013",
-    "semantic_hash": ""
+    "semantic_hash": "8bc3f854427f30c49c09d37ff4246013"
   },
   "/home/tommaso/Projects/my-prompt/src/components/ui/ResizeHandle.vue": {
     "mtime": 1779823139.67663,
@@ -710,9 +710,9 @@
     "semantic_hash": "db4e08fce2dfb0673bed16ff4d72fb24"
   },
   "/home/tommaso/Projects/my-prompt/src/config/firebase.ts": {
-    "mtime": 1779914964.32945,
+    "mtime": 1779919133.2641578,
     "ast_hash": "8fc4b5a6734680c1d7b67ae5710c7339",
-    "semantic_hash": ""
+    "semantic_hash": "8fc4b5a6734680c1d7b67ae5710c7339"
   },
   "/home/tommaso/Projects/my-prompt/src/data/community-seed-prompts.json": {
     "mtime": 1779823139.680305,
@@ -730,14 +730,14 @@
     "semantic_hash": "d4f04dccbe9461be51b1b8d6daca7b86"
   },
   "/home/tommaso/Projects/my-prompt/CLAUDE.md": {
-    "mtime": 1779823139.664518,
-    "ast_hash": "6c46ef391dca14bdf68c5a81295d6ff7",
-    "semantic_hash": "6c46ef391dca14bdf68c5a81295d6ff7"
+    "mtime": 1779974728.4451654,
+    "ast_hash": "fa1980cc4151fb49e23df34429242163",
+    "semantic_hash": "fa1980cc4151fb49e23df34429242163"
   },
   "/home/tommaso/Projects/my-prompt/index.html": {
-    "mtime": 1779823139.6656613,
-    "ast_hash": "88b8ba93cd35e82c7dd870812b67ef77",
-    "semantic_hash": "88b8ba93cd35e82c7dd870812b67ef77"
+    "mtime": 1779919121.3439837,
+    "ast_hash": "9a98c9c8b0dbcfa513d01063471a84cb",
+    "semantic_hash": "9a98c9c8b0dbcfa513d01063471a84cb"
   },
   "/home/tommaso/Projects/my-prompt/.claude/skills/conventions.md": {
     "mtime": 1779823139.6641512,
@@ -750,13 +750,153 @@
     "semantic_hash": "a7ff95ac9e59c187f00a99bfca5853fd"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/community/CommunityHeroCard.vue": {
-    "mtime": 1779914722.906633,
+    "mtime": 1779919133.2601576,
     "ast_hash": "ebca3daca7d7059984703f4bc9d52f17",
-    "semantic_hash": ""
+    "semantic_hash": "ebca3daca7d7059984703f4bc9d52f17"
   },
   "/home/tommaso/Projects/my-prompt/src/components/pages/dashboard/DashboardSidebarAuthBanner.vue": {
-    "mtime": 1779910556.2353907,
+    "mtime": 1779919133.2611578,
     "ast_hash": "382f5f55f255eab76d7257a9d219e067",
-    "semantic_hash": ""
+    "semantic_hash": "382f5f55f255eab76d7257a9d219e067"
+  },
+  "/home/tommaso/Projects/my-prompt/playwright.config.ts": {
+    "mtime": 1779975486.9795716,
+    "ast_hash": "9850a81cd2d238dbdd8afea38984ee67",
+    "semantic_hash": "9850a81cd2d238dbdd8afea38984ee67"
+  },
+  "/home/tommaso/Projects/my-prompt/vitest.config.ts": {
+    "mtime": 1779971234.6870103,
+    "ast_hash": "b7e23908b34154608b90e82017b73ae6",
+    "semantic_hash": "b7e23908b34154608b90e82017b73ae6"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/community/__tests__/useCommunityExplore.spec.ts": {
+    "mtime": 1779972398.3142223,
+    "ast_hash": "f54bbfeebed367e94bb7ad3af8f1dc2d",
+    "semantic_hash": "f54bbfeebed367e94bb7ad3af8f1dc2d"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/dashboard/__tests__/useDashboardFilters.spec.ts": {
+    "mtime": 1779971046.8458092,
+    "ast_hash": "1dfddfd9ca73d3aaeb420de872135842",
+    "semantic_hash": "1dfddfd9ca73d3aaeb420de872135842"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/data/__tests__/usePromptVariables.spec.ts": {
+    "mtime": 1779970944.2176542,
+    "ast_hash": "2c30360dda388e4248da73cfc0faeb0e",
+    "semantic_hash": "2c30360dda388e4248da73cfc0faeb0e"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/auth/__tests__/usePasswordStrength.spec.ts": {
+    "mtime": 1779970955.5146024,
+    "ast_hash": "3577a2a971233069877f843c4b5e9fbf",
+    "semantic_hash": "3577a2a971233069877f843c4b5e9fbf"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/auth/__tests__/useRegisterForm.spec.ts": {
+    "mtime": 1779971018.182646,
+    "ast_hash": "7668a43b9e4391d0ad1b2e7f978091ce",
+    "semantic_hash": "7668a43b9e4391d0ad1b2e7f978091ce"
+  },
+  "/home/tommaso/Projects/my-prompt/src/composables/auth/__tests__/useLoginForm.spec.ts": {
+    "mtime": 1779971006.5636022,
+    "ast_hash": "541cbd72b8e5cbe00e1553408b380cf2",
+    "semantic_hash": "541cbd72b8e5cbe00e1553408b380cf2"
+  },
+  "/home/tommaso/Projects/my-prompt/src/constants/branding.ts": {
+    "mtime": 1779919121.3459835,
+    "ast_hash": "b9399738e670583cd817421b6cb62314",
+    "semantic_hash": "b9399738e670583cd817421b6cb62314"
+  },
+  "/home/tommaso/Projects/my-prompt/src/constants/__tests__/communityCategories.spec.ts": {
+    "mtime": 1779972376.1763697,
+    "ast_hash": "dcd4ce92aa1eb958e69152ed70fef94c",
+    "semantic_hash": "dcd4ce92aa1eb958e69152ed70fef94c"
+  },
+  "/home/tommaso/Projects/my-prompt/src/test-utils/withSetup.ts": {
+    "mtime": 1779970911.078944,
+    "ast_hash": "b16dd7c80b3aa4556a856231fef656e7",
+    "semantic_hash": "b16dd7c80b3aa4556a856231fef656e7"
+  },
+  "/home/tommaso/Projects/my-prompt/src/components/ui/AppLogo.vue": {
+    "mtime": 1779919121.3459835,
+    "ast_hash": "b18e8edd7f18f90483300f089f1a2528",
+    "semantic_hash": "b18e8edd7f18f90483300f089f1a2528"
+  },
+  "/home/tommaso/Projects/my-prompt/src/utils/__tests__/timeAgo.spec.ts": {
+    "mtime": 1779970928.97676,
+    "ast_hash": "17c50080feb6855a548a3b223d7995a0",
+    "semantic_hash": "17c50080feb6855a548a3b223d7995a0"
+  },
+  "/home/tommaso/Projects/my-prompt/src/utils/__tests__/communitySeedAdapter.spec.ts": {
+    "mtime": 1779972409.8441522,
+    "ast_hash": "d287848b6d9ef2546a67ee0016b11e81",
+    "semantic_hash": "d287848b6d9ef2546a67ee0016b11e81"
+  },
+  "/home/tommaso/Projects/my-prompt/src/utils/__tests__/slugify.spec.ts": {
+    "mtime": 1779970921.4068296,
+    "ast_hash": "b6cff2741890c49a4e62abbec2363e9a",
+    "semantic_hash": "b6cff2741890c49a4e62abbec2363e9a"
+  },
+  "/home/tommaso/Projects/my-prompt/test-results/.last-run.json": {
+    "mtime": 1779975875.5914886,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": "f196824657d8858bc7fa44eecbba38b1"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/community.spec.ts": {
+    "mtime": 1779975494.9939167,
+    "ast_hash": "ccab267a0f201d9a34b374b49d619597",
+    "semantic_hash": "ccab267a0f201d9a34b374b49d619597"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/auth.spec.ts": {
+    "mtime": 1779975297.4643369,
+    "ast_hash": "b4b52aca3abfe8df708c24a491d2c11b",
+    "semantic_hash": "b4b52aca3abfe8df708c24a491d2c11b"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/helpers.ts": {
+    "mtime": 1779973752.1890752,
+    "ast_hash": "c8ae6d8b2d63b5035aa8ef36f086313e",
+    "semantic_hash": "c8ae6d8b2d63b5035aa8ef36f086313e"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/editor.spec.ts": {
+    "mtime": 1779975735.1279314,
+    "ast_hash": "c66c65541562ec2bc704238b4348ea1d",
+    "semantic_hash": "c66c65541562ec2bc704238b4348ea1d"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/publish.spec.ts": {
+    "mtime": 1779975290.1923237,
+    "ast_hash": "2074d4a686a74f79b9a991e0e7062e3d",
+    "semantic_hash": "2074d4a686a74f79b9a991e0e7062e3d"
+  },
+  "/home/tommaso/Projects/my-prompt/e2e/prompt.spec.ts": {
+    "mtime": 1779973774.2202952,
+    "ast_hash": "ab021c3d1733f2b2db0eb0c2226531c8",
+    "semantic_hash": "ab021c3d1733f2b2db0eb0c2226531c8"
+  },
+  "/home/tommaso/Projects/my-prompt/playwright-report/index.html": {
+    "mtime": 1779975875.5896733,
+    "ast_hash": "5f3d2b9d89ba9f33cac77ecedb6a0077",
+    "semantic_hash": "5f3d2b9d89ba9f33cac77ecedb6a0077"
+  },
+  "/home/tommaso/Projects/my-prompt/public/logo.png": {
+    "mtime": 1779919121.3457286,
+    "ast_hash": "3ea0d4d2e0dff3d077815b24ffc76429",
+    "semantic_hash": "3ea0d4d2e0dff3d077815b24ffc76429"
+  },
+  "/home/tommaso/Projects/my-prompt/public/favicon.png": {
+    "mtime": 1779919121.3439837,
+    "ast_hash": "ed2ce4531c00284dbb4c1429b3633d44",
+    "semantic_hash": "ed2ce4531c00284dbb4c1429b3633d44"
+  },
+  "/home/tommaso/Projects/my-prompt/public/logo_small_dark.png": {
+    "mtime": 1779919121.3457286,
+    "ast_hash": "d104fb59fbbd32407a7a6b7b7e40bd70",
+    "semantic_hash": "d104fb59fbbd32407a7a6b7b7e40bd70"
+  },
+  "/home/tommaso/Projects/my-prompt/public/logo_dark.png": {
+    "mtime": 1779919121.3457286,
+    "ast_hash": "7000078eb89f7d50c963098a57512b0c",
+    "semantic_hash": "7000078eb89f7d50c963098a57512b0c"
+  },
+  "/home/tommaso/Projects/my-prompt/public/logo_small.png": {
+    "mtime": 1779919121.3457286,
+    "ast_hash": "99c212450993588285933d17c8d59cb8",
+    "semantic_hash": "99c212450993588285933d17c8d59cb8"
   }
 }
