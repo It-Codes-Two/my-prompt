@@ -1,6 +1,7 @@
 <template>
   <div>
     <RouterLink
+      id="tour-community"
       :to="featuredRoute"
       :class="navLinkClass(isExploreActive)"
     >

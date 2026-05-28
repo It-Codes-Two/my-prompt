@@ -44,6 +44,7 @@ export function useLoginForm() {
     passwordError,
     loading,
     error,
+    validate,
     submit,
   }
 }

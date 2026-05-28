@@ -1,237 +1,271 @@
-# Graph Report - my-prompt  (2026-05-27)
+# Graph Report - .  (2026-05-28)
 
 ## Corpus Check
-- 151 files · ~23,363 words
+- 69 files · ~38,441 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 597 nodes · 735 edges · 108 communities (82 shown, 26 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 92 edges (avg confidence: 0.83)
+- 674 nodes · 756 edges · 117 communities (80 shown, 37 thin omitted)
+- Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 128 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `c5e57af7`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Publish & Feedback|Publish & Feedback]]
-- [[_COMMUNITY_Design System Components|Design System Components]]
-- [[_COMMUNITY_Sidebar Navigation & Prompts|Sidebar Navigation & Prompts]]
-- [[_COMMUNITY_Auth & User Profile|Auth & User Profile]]
+- [[_COMMUNITY_UI Components & Design System|UI Components & Design System]]
 - [[_COMMUNITY_Project Dependencies|Project Dependencies]]
-- [[_COMMUNITY_Auth Animations & Preview|Auth Animations & Preview]]
-- [[_COMMUNITY_Auth UI & Flows|Auth UI & Flows]]
-- [[_COMMUNITY_Project Config & Docs|Project Config & Docs]]
-- [[_COMMUNITY_Community Context & Types|Community Context & Types]]
+- [[_COMMUNITY_Dashboard Sidebar & Auth UI|Dashboard Sidebar & Auth UI]]
+- [[_COMMUNITY_Publish & Editor Actions|Publish & Editor Actions]]
+- [[_COMMUNITY_Auth & Marketing UI|Auth & Marketing UI]]
+- [[_COMMUNITY_Data Layer & Firebase|Data Layer & Firebase]]
+- [[_COMMUNITY_Project Documentation|Project Documentation]]
+- [[_COMMUNITY_Auth Flows & Forms|Auth Flows & Forms]]
+- [[_COMMUNITY_Dashboard Filters & Tests|Dashboard Filters & Tests]]
+- [[_COMMUNITY_Community Exploration|Community Exploration]]
+- [[_COMMUNITY_Auth Composables & Tests|Auth Composables & Tests]]
 - [[_COMMUNITY_Community Topbar|Community Topbar]]
-- [[_COMMUNITY_Community Sidebar & Explore|Community Sidebar & Explore]]
-- [[_COMMUNITY_Community Seed Data|Community Seed Data]]
-- [[_COMMUNITY_TypeScript Config|TypeScript Config]]
-- [[_COMMUNITY_Settings Panels|Settings Panels]]
-- [[_COMMUNITY_Prompt Card Actions|Prompt Card Actions]]
-- [[_COMMUNITY_Module Group 15|Module Group 15]]
-- [[_COMMUNITY_Module Group 16|Module Group 16]]
-- [[_COMMUNITY_Module Group 17|Module Group 17]]
-- [[_COMMUNITY_Module Group 18|Module Group 18]]
-- [[_COMMUNITY_Module Group 19|Module Group 19]]
-- [[_COMMUNITY_Module Group 20|Module Group 20]]
-- [[_COMMUNITY_Module Group 21|Module Group 21]]
-- [[_COMMUNITY_Module Group 22|Module Group 22]]
-- [[_COMMUNITY_Module Group 23|Module Group 23]]
-- [[_COMMUNITY_Module Group 24|Module Group 24]]
-- [[_COMMUNITY_Module Group 25|Module Group 25]]
-- [[_COMMUNITY_Module Group 27|Module Group 27]]
-- [[_COMMUNITY_Module Group 28|Module Group 28]]
-- [[_COMMUNITY_Module Group 29|Module Group 29]]
-- [[_COMMUNITY_Module Group 30|Module Group 30]]
-- [[_COMMUNITY_Module Group 31|Module Group 31]]
-- [[_COMMUNITY_Module Group 32|Module Group 32]]
-- [[_COMMUNITY_Module Group 33|Module Group 33]]
-- [[_COMMUNITY_Module Group 34|Module Group 34]]
-- [[_COMMUNITY_Module Group 36|Module Group 36]]
-- [[_COMMUNITY_Module Group 39|Module Group 39]]
-- [[_COMMUNITY_Module Group 40|Module Group 40]]
-- [[_COMMUNITY_Module Group 42|Module Group 42]]
-- [[_COMMUNITY_Module Group 43|Module Group 43]]
-- [[_COMMUNITY_Module Group 44|Module Group 44]]
-- [[_COMMUNITY_Module Group 45|Module Group 45]]
-- [[_COMMUNITY_Module Group 67|Module Group 67]]
-- [[_COMMUNITY_Module Group 74|Module Group 74]]
-- [[_COMMUNITY_Module Group 79|Module Group 79]]
-- [[_COMMUNITY_Module Group 95|Module Group 95]]
-- [[_COMMUNITY_Module Group 96|Module Group 96]]
-- [[_COMMUNITY_Module Group 97|Module Group 97]]
+- [[_COMMUNITY_Community 12|Community 12]]
+- [[_COMMUNITY_Community 13|Community 13]]
+- [[_COMMUNITY_Community 14|Community 14]]
+- [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
+- [[_COMMUNITY_Community 19|Community 19]]
+- [[_COMMUNITY_Community 20|Community 20]]
+- [[_COMMUNITY_Community 21|Community 21]]
+- [[_COMMUNITY_Community 22|Community 22]]
+- [[_COMMUNITY_Community 23|Community 23]]
+- [[_COMMUNITY_Community 24|Community 24]]
+- [[_COMMUNITY_Community 25|Community 25]]
+- [[_COMMUNITY_Community 26|Community 26]]
+- [[_COMMUNITY_Community 27|Community 27]]
+- [[_COMMUNITY_Community 28|Community 28]]
+- [[_COMMUNITY_Community 29|Community 29]]
+- [[_COMMUNITY_Community 30|Community 30]]
+- [[_COMMUNITY_Community 31|Community 31]]
+- [[_COMMUNITY_Community 32|Community 32]]
+- [[_COMMUNITY_Community 33|Community 33]]
+- [[_COMMUNITY_Community 34|Community 34]]
+- [[_COMMUNITY_Community 35|Community 35]]
+- [[_COMMUNITY_Community 36|Community 36]]
+- [[_COMMUNITY_Community 37|Community 37]]
+- [[_COMMUNITY_Community 38|Community 38]]
+- [[_COMMUNITY_Community 39|Community 39]]
+- [[_COMMUNITY_Community 40|Community 40]]
+- [[_COMMUNITY_Community 41|Community 41]]
+- [[_COMMUNITY_Community 43|Community 43]]
+- [[_COMMUNITY_Community 44|Community 44]]
+- [[_COMMUNITY_Community 45|Community 45]]
+- [[_COMMUNITY_Community 47|Community 47]]
+- [[_COMMUNITY_Community 48|Community 48]]
+- [[_COMMUNITY_Community 49|Community 49]]
+- [[_COMMUNITY_Community 50|Community 50]]
+- [[_COMMUNITY_Community 51|Community 51]]
+- [[_COMMUNITY_Community 52|Community 52]]
+- [[_COMMUNITY_Community 53|Community 53]]
+- [[_COMMUNITY_Community 55|Community 55]]
+- [[_COMMUNITY_Community 57|Community 57]]
 - [[_COMMUNITY_Community 98|Community 98]]
 - [[_COMMUNITY_Community 99|Community 99]]
 - [[_COMMUNITY_Community 100|Community 100]]
 - [[_COMMUNITY_Community 101|Community 101]]
 - [[_COMMUNITY_Community 102|Community 102]]
-- [[_COMMUNITY_Community 103|Community 103]]
 - [[_COMMUNITY_Community 104|Community 104]]
+- [[_COMMUNITY_Community 109|Community 109]]
+- [[_COMMUNITY_Community 110|Community 110]]
+- [[_COMMUNITY_Community 111|Community 111]]
+- [[_COMMUNITY_Community 112|Community 112]]
+- [[_COMMUNITY_Community 113|Community 113]]
+- [[_COMMUNITY_Community 114|Community 114]]
+- [[_COMMUNITY_Community 115|Community 115]]
+- [[_COMMUNITY_Community 116|Community 116]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `ref` - 32 edges
-2. `MyPrompt Design System` - 28 edges
-3. `useDashboard()` - 19 edges
-4. `useCommunity()` - 13 edges
-5. `EditorForm` - 11 edges
-6. `MyPrompt Conventions` - 11 edges
-7. `useEditorPublish()` - 10 edges
-8. `Folder structure` - 10 edges
-9. `usePromptEditorState()` - 9 edges
-10. `useEditorActions()` - 9 edges
+1. `MyPrompt Design System` - 28 edges
+2. `useDashboardFilters spec` - 25 edges
+3. `ref` - 24 edges
+4. `useCommunity()` - 22 edges
+5. `Dashboard Sidebar` - 19 edges
+6. `useEditorPublish` - 15 edges
+7. `scripts` - 13 edges
+8. `useDashboard()` - 12 edges
+9. `MyPrompt Conventions` - 11 edges
+10. `DashboardContext` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Folder Tree UI (.folder-item)` --semantically_similar_to--> `folders/{folderId} Collection`  [INFERRED] [semantically similar]
-  raw/myprompt-design-system.html → .claude/skills/db.md
-- `Double-Brace Variable System ({{var}})` --semantically_similar_to--> `variableValues (Prompt Template Variables)`  [INFERRED] [semantically similar]
-  raw/myprompt-design-system.html → .claude/skills/db.md
-- `useCommunity()` --calls--> `ref`  [INFERRED]
-  src/composables/community/useCommunity.ts → scripts/seed-public-prompts.mjs
-- `useDashboardFilters()` --calls--> `ref`  [INFERRED]
-  src/composables/dashboard/useDashboardFilters.ts → scripts/seed-public-prompts.mjs
-- `useFolderManager()` --calls--> `ref`  [INFERRED]
-  src/composables/dashboard/useFolderManager.ts → scripts/seed-public-prompts.mjs
+- `Testing rule: run npm run test:all after changes` --conceptually_related_to--> `slugify unit tests`  [INFERRED]
+  CLAUDE.md → src/utils/__tests__/slugify.spec.ts
+- `Testing rule: run npm run test:all after changes` --conceptually_related_to--> `timeAgo unit tests`  [INFERRED]
+  CLAUDE.md → src/utils/__tests__/timeAgo.spec.ts
+- `Testing rule: run npm run test:all after changes` --conceptually_related_to--> `communitySeedAdapter unit tests`  [INFERRED]
+  CLAUDE.md → src/utils/__tests__/communitySeedAdapter.spec.ts
+- `Tech stack: Vue3+TS+Firebase+Tailwind` --conceptually_related_to--> `Firebase config & refs`  [INFERRED]
+  CLAUDE.md → src/config/firebase.ts
+- `Dashboard Sidebar` --calls--> `allTags computed`  [EXTRACTED]
+  raw/dashboard.html → src/composables/dashboard/useDashboardFilters.ts
 
 ## Hyperedges (group relationships)
-- **Firestore Core Data Model (Users, Folders, Prompts, PublicPrompts)** — skills_db_users_collection, skills_db_folders_collection, skills_db_prompts_collection, skills_db_public_prompts_collection [EXTRACTED 1.00]
-- **Authentication Flow (Login, Register, Password Recovery)** — raw_login_login_view, raw_register_register_view, raw_design_system_password_recovery_flow, skills_conventions_email_auth [INFERRED 0.85]
-- **Shared OKLch Design Token System (all raw HTML pages)** — raw_design_system_oklch_tokens, raw_login_design_tokens, raw_design_system_design_system [INFERRED 0.95]
+- **Auth form composables share useAuth + useAuthRedirect** — auth_useloginform_composable, auth_useregisterform_composable, auth_useauth_composable, auth_useauthredirect_resolvepostauthroute [EXTRACTED 1.00]
+- **DashboardContext aggregates all dashboard sub-contexts** — dashboard_types_dashboardcontext, dashboard_types_dashboardusercontext, dashboard_types_dashboardfilterscontext, dashboard_types_dashboardselectioncontext, dashboard_types_dashboardeditorcontext, dashboard_types_dashboardfolderscontext, dashboard_types_dashboardlayoutcontext [EXTRACTED 1.00]
+- **Prompt publishing flow: editor -> useEditorPublish -> usePublishPrompt -> Firestore** — dashboard_editor_useeditorpublish_composable, community_usepublishprompt_composable, root_packagejson_dep_firebase [EXTRACTED 1.00]
+- **useSettings orchestrates useUserProfile + useAuth + useTheme** — settings_usesettings_composable, data_useuserprofile_composable, auth_useauth_composable [EXTRACTED 1.00]
+- **Community sidebar layout composition** — community_communitysidebar_component, community_communitysidebarexplore_component, community_communitysidebarfooter_component [EXTRACTED 1.00]
+- **Community main content prompt display** — community_communitymaincontent_component, community_communityherocard_component, community_communitypromptcard_component [EXTRACTED 1.00]
+- **Dashboard sidebar full composition** — dashboard_dashboardsidebar_component, dashboard_dashboardsidebarlibrary_component, dashboard_dashboardsidebarfolders_component, dashboard_dashboardsidebarauthbanner_component, community_communitysidebarexplore_component [EXTRACTED 1.00]
+- **Auth layout with preview panel** — pages_authlayout_component, pages_authpromptpreview_component, types_index_authpreviewprompt [INFERRED 0.85]
+- **Prompt publish action flow** — dashboard_prompteditoractions_component, dashboard_prompteditorpublishmenu_component, types_index_publicprompt [INFERRED 0.85]
+- **Core Firestore data types** — types_index_user, types_index_folder, types_index_prompt, types_index_publicprompt [EXTRACTED 1.00]
+- **Publish to Community flow** — editor_useeditorpublish_composable, dashboard_publishpromptmodal_component, ui_basemodal_component, e2e_publish_spec [INFERRED 0.85]
+- **Dashboard filter system** — dashboard_usedashboardfilters_composable, dashboard_usedashboardfilters_filtered_prompts, dashboard_usedashboardfilters_all_tags, dashboard_dashboardsidebartags_component, e2e_prompt_spec [INFERRED 0.85]
+- **Firebase infrastructure layer** — config_firebase_config, config_firebase_db, config_firebase_auth, config_firebase_storage, config_firebase_collection_refs [EXTRACTED 1.00]
+- **E2E test suite** — e2e_helpers, e2e_auth_spec, e2e_community_spec, e2e_editor_spec, e2e_publish_spec, e2e_prompt_spec [EXTRACTED 1.00]
+- **Brand visual assets** — public_logo_brand_full, public_logo_dark_brand, public_logo_small_brand, public_logo_small_dark_brand, public_favicon_brand, concept_brand_identity, ui_applogo_component [INFERRED 0.95]
+- **Unit test suite** — tests_timeago_spec, tests_communityseedadapter_spec, tests_slugify_spec, concept_testing_rule [INFERRED 0.85]
 
-## Communities (108 total, 26 thin omitted)
+## Communities (117 total, 37 thin omitted)
 
-### Community 0 - "Publish & Feedback"
-Cohesion: 0.17
-Nodes (18): DashboardContext, DashboardFilter, DashboardFiltersContext, DashboardFoldersContext, DashboardLayoutContext, DashboardSelectionContext, DashboardUserContext, useDashboard() (+10 more)
-
-### Community 1 - "Design System Components"
-Cohesion: 0.12
-Nodes (20): Avatar Component (.avatar), Color Tokens (CSS Custom Properties), MyPrompt Design System, Empty State Component (.empty-state), In-Context Injection Widget, Input Component (.input), Modal / Dialog Component (.modal), Profile Card Component (.profile-card) (+12 more)
-
-### Community 2 - "Sidebar Navigation & Prompts"
-Cohesion: 0.15
-Nodes (14): Prompt Card Component (.prompt-card), Snackbar / Toast Component (.snackbar), Desktop Dashboard Surface Spec, Prompt Entity, Template Variable Entity ({{name}}), Prompt Management Flow (create/edit/copy/delete), Prompt Editor Panel, Editor Action Buttons (Copy/Save/Duplicate/Delete) (+6 more)
-
-### Community 3 - "Auth & User Profile"
+### Community 0 - "UI Components & Design System"
 Cohesion: 0.06
-Nodes (33): useAuth(), useForgotPasswordForm(), useLoginForm(), useRegisterForm(), useCommunityPromptActions(), useCommunityPromptDetail(), createPrivatePromptFromSource(), useForkPrompt() (+25 more)
+Nodes (45): Avatar Component (.avatar), Color Tokens (CSS Custom Properties), MyPrompt Design System, Empty State Component (.empty-state), In-Context Injection Widget, Input Component (.input), Modal / Dialog Component (.modal), Navigation Components (nav-item, folder-item, topbar) (+37 more)
 
-### Community 4 - "Project Dependencies"
-Cohesion: 0.06
-Nodes (32): dependencies, driver.js, firebase, @lucide/vue, tailwindcss, @tailwindcss/vite, vue, vue-router (+24 more)
+### Community 1 - "Project Dependencies"
+Cohesion: 0.05
+Nodes (42): dependencies, driver.js, firebase, @lucide/vue, @tailwindcss/vite, vue, vue-router, vuefire (+34 more)
 
-### Community 5 - "Auth Animations & Preview"
+### Community 2 - "Dashboard Sidebar & Auth UI"
+Cohesion: 0.05
+Nodes (40): currentUser, isLoggedIn, { layout }, displayName, { user }, { filters }, route, router (+32 more)
+
+### Community 3 - "Publish & Editor Actions"
+Cohesion: 0.10
+Nodes (32): PublishPromptInput, UpdatePublishedInput, usePublishPrompt(), { editor }, isOpen, EditorPublish type, DashboardContext, DashboardEditorContext (+24 more)
+
+### Community 4 - "Auth & Marketing UI"
 Cohesion: 0.07
-Nodes (19): AUTH_PREVIEW_PROMPTS, AUTH_PREVIEW_TAGLINES, parsePromptSegments(), useAuthPreview(), TypewriterOptions, useTypewriter(), auth, db (+11 more)
+Nodes (30): AUTH_PREVIEW_TAGLINES, useAuthPreview(), TypewriterOptions, useTypewriter(), CommunityHeroCard component, CommunityMainContent component, CommunityPromptCard component, CommunitySidebar component (+22 more)
 
-### Community 6 - "Auth UI & Flows"
+### Community 5 - "Data Layer & Firebase"
+Cohesion: 0.08
+Nodes (24): createPrivatePromptFromSource(), useForkPrompt(), Firestore schema convention, Tech stack: Vue3+TS+Firebase+Tailwind, Testing rule: run npm run test:all after changes, auth, Firestore collection ref helpers, Firebase config & refs (+16 more)
+
+### Community 6 - "Project Documentation"
+Cohesion: 0.07
+Nodes (32): Architecture, Conventions, Database, Firebase / Firestore, Project: MyPrompt, Stack, Tailwind CSS, VueFire (+24 more)
+
+### Community 7 - "Auth Flows & Forms"
 Cohesion: 0.09
-Nodes (27): Button Component (.btn), Password Recovery Flow (3-step), Login User Flow, Password Recovery User Flow, Registration User Flow, New Prompt Button, Dashboard Topbar, Email Field (+19 more)
+Nodes (25): Button Component (.btn), Password Recovery Flow (3-step), Login User Flow, Password Recovery User Flow, Registration User Flow, Email Field, Forgot Password Link, Google Sign-In Button (+17 more)
 
-### Community 7 - "Project Config & Docs"
-Cohesion: 0.06
-Nodes (38): Architecture, Conventions, Database, Firebase / Firestore, Project: MyPrompt, Stack, Tailwind CSS, VueFire (+30 more)
+### Community 8 - "Dashboard Filters & Tests"
+Cohesion: 0.11
+Nodes (24): useDashboardFilters spec, DashboardFilter, DashboardFiltersContext, allTags computed, useDashboardFilters composable, { activeFilter, activeFolderId, activeTag, setFolderFilter, setTagFilter, setFilter }, { allTags }, clear (+16 more)
 
-### Community 8 - "Community Context & Types"
-Cohesion: 0.18
-Nodes (17): CommunityContext, CommunityDataContext, CommunityLayoutContext, CommunityNavigationContext, filterBySearch(), usageScore(), useCommunity(), CommunityKey (+9 more)
+### Community 9 - "Community Exploration"
+Cohesion: 0.12
+Nodes (16): CommunityContext, useCommunity composable, useCommunity(), CommunityKey, provideCommunity(), { categoriesWithCounts }, { categoryMeta }, code (+8 more)
 
-### Community 9 - "Community Topbar"
+### Community 10 - "Auth Composables & Tests"
+Cohesion: 0.15
+Nodes (15): useLoginForm spec, useRegisterForm spec, useAuth composable, mapAuthError function, isSafeRedirect(), pickStringQuery(), resolvePostAuthRoute(), useLoginForm composable (+7 more)
+
+### Community 11 - "Community Topbar"
 Cohesion: 0.15
 Nodes (10): { featuredRoute }, initials, { isDark, toggleTheme }, isLoggedIn, isPromptDetail, layout, { navigation }, route (+2 more)
 
-### Community 10 - "Community Sidebar & Explore"
-Cohesion: 0.18
-Nodes (7): activeTag, { data }, { featuredRoute, trendingRoute, tagRoute }, isExploreActive, isPromptDetail, navItems, route
+### Community 12 - "Community 12"
+Cohesion: 0.22
+Nodes (8): useAuth(), useLoginForm(), useUserProfile(), ref, useSettings(), ACCENT_COLORS, useTheme(), useTour()
 
-### Community 11 - "Community Seed Data"
-Cohesion: 0.23
-Nodes (10): mergeWithSeedFallback(), COMMUNITY_SEED_PROMPTS, CommunitySeedPrompt, findSeedPublicPrompt(), getSeedPublicPrompts(), isSeedOnlySlug(), SEED_TIMESTAMP, seedToForkSource() (+2 more)
-
-### Community 12 - "TypeScript Config"
-Cohesion: 0.20
-Nodes (9): compilerOptions, noUncheckedIndexedAccess, paths, resolveJsonModule, tsBuildInfoFile, exclude, extends, include (+1 more)
-
-### Community 15 - "Module Group 15"
-Cohesion: 0.47
-Nodes (3): isSafeRedirect(), pickStringQuery(), resolvePostAuthRoute()
-
-### Community 17 - "Module Group 17"
-Cohesion: 0.33
-Nodes (5): SETTINGS_NAV_GROUPS, SETTINGS_SECTION_LABELS, SettingsNavGroup, SettingsNavItem, SettingsSection
-
-### Community 22 - "Module Group 22"
-Cohesion: 0.50
-Nodes (4): COMMUNITY_CATEGORIES, CommunityCategory, findCategoryBySlug(), promptMatchesCategory()
-
-### Community 23 - "Module Group 23"
-Cohesion: 0.40
-Nodes (4): COMMUNITY_MY_PROMPTS, COMMUNITY_NAV_ITEMS, CommunityNavItem, CommunitySection
-
-### Community 25 - "Module Group 25"
-Cohesion: 0.14
-Nodes (6): currentUser, isLoggedIn, { layout }, displayName, { user }, isCommunityRoute
-
-### Community 67 - "Module Group 67"
-Cohesion: 0.29
-Nodes (5): categoryRestPrompts, categoryTopPrompts, description, emptyMessage, emptyTitle
-
-### Community 74 - "Module Group 74"
-Cohesion: 0.20
-Nodes (19): { editor }, isOpen, DashboardEditorContext, DashboardFeedback, usePromptEditorState(), EditorForm, EditorFormFields, PromptEditorDeps (+11 more)
-
-### Community 79 - "Module Group 79"
+### Community 13 - "Community 13"
 Cohesion: 0.17
 Nodes (11): code:ts (interface User {), code:ts (interface Folder {), code:ts (interface Prompt {), code:ts (type PublicPromptStatus = 'published' | 'draft'), code:block5 (match /publicPrompts/{slug} {), DB Schema Firestore, Firestore rules (configure in Firebase Console), folders/{folderId} (+3 more)
 
-### Community 98 - "Community 98"
+### Community 14 - "Community 14"
+Cohesion: 0.26
+Nodes (6): firstCard, titleInput, dismissTour(), loginAndSkipTour(), content, titleInput
+
+### Community 15 - "Community 15"
 Cohesion: 0.17
 Nodes (11): ., code:sh (npm install), code:sh (npm run dev), code:sh (npm run build), Compile and Hot-Reload for Development, Customize configuration, Project Setup, Recommended Browser Setup (+3 more)
 
-### Community 99 - "Community 99"
-Cohesion: 0.24
-Nodes (10): User Entity, Sidebar Footer (User Info), API Key Management, Avatar Block (Profile), Danger Zone Section, Integrations Settings Section, Notifications Settings Section, Settings Page (+2 more)
+### Community 16 - "Community 16"
+Cohesion: 0.18
+Nodes (7): activeTag, { data }, { featuredRoute, trendingRoute, tagRoute }, isExploreActive, isPromptDetail, navItems, route
 
-### Community 100 - "Community 100"
+### Community 17 - "Community 17"
+Cohesion: 0.29
+Nodes (6): CommunityDataContext, CommunityLayoutContext, CommunityNavigationContext, PublicPromptWithId, usePublicPromptBySlug(), usePublicPrompts()
+
+### Community 18 - "Community 18"
+Cohesion: 0.29
+Nodes (8): mergeWithSeedFallback(), findSeedPublicPrompt(), getSeedPublicPrompts(), isSeedOnlySlug(), SEED_TIMESTAMP, seedToForkSource(), seedToPublicPrompt(), sortPublicPrompts()
+
+### Community 19 - "Community 19"
+Cohesion: 0.20
+Nodes (9): compilerOptions, noUncheckedIndexedAccess, paths, resolveJsonModule, tsBuildInfoFile, exclude, extends, include (+1 more)
+
+### Community 20 - "Community 20"
 Cohesion: 0.22
-Nodes (9): Toggle Switch Component (.switch), Surface Specifications (Desktop/Extension/Mobile), Accent Color Picker, Appearance Settings Section, Browser Extension Integration, Danger Zone (Export/Delete Account), Font Size Select, Settings Page (raw/settings.html) (+1 more)
+Nodes (7): app, auth, db, __dirname, firebaseConfig, root, SEED_PROMPTS
 
-### Community 101 - "Community 101"
-Cohesion: 0.25
-Nodes (8): Navigation Components (nav-item, folder-item, topbar), Folder Entity, Tag Entity, Editor Tags Section, Folder Navigation Tree, Dashboard Sidebar, Sidebar Search Input, Tag Navigation
+### Community 22 - "Community 22"
+Cohesion: 0.39
+Nodes (7): usePromptVariables spec, escapeRegExp(), extractVariables(), fillPromptTemplate(), removeVariableFromContent(), syncVariableValues(), result
 
-### Community 102 - "Community 102"
-Cohesion: 0.38
-Nodes (7): Firestore Security Rules, folders/{folderId} Collection, prompts/{promptId} Collection, PublicPromptStatus (published|draft), publicPrompts/{slug} Collection, users/{uid} Collection, variableValues (Prompt Template Variables)
+### Community 24 - "Community 24"
+Cohesion: 0.29
+Nodes (5): categoryRestPrompts, categoryTopPrompts, description, emptyMessage, emptyTitle
 
-### Community 103 - "Community 103"
+### Community 25 - "Community 25"
+Cohesion: 0.33
+Nodes (5): provideSettings(), SettingsKey, useIsDesktop(), useMediaQuery(), useSidebarDrawer()
+
+### Community 26 - "Community 26"
+Cohesion: 0.48
+Nodes (7): MyPrompt visual brand identity, MyPrompt favicon, MyPrompt full logo (light), MyPrompt full logo dark variant, MyPrompt small logo (light), MyPrompt small logo dark variant, AppLogo
+
+### Community 27 - "Community 27"
+Cohesion: 0.33
+Nodes (6): usePasswordStrength spec, usePasswordStrength composable, password, { score }, { score, label }, { segmentColor }
+
+### Community 28 - "Community 28"
 Cohesion: 0.40
-Nodes (3): { filters }, route, router
+Nodes (5): findCategoryBySlug(), promptMatchesCategory(), cases, cat, slugs
 
-### Community 104 - "Community 104"
-Cohesion: 0.83
-Nodes (3): PublishPromptInput, UpdatePublishedInput, usePublishPrompt()
+### Community 29 - "Community 29"
+Cohesion: 0.40
+Nodes (4): SETTINGS_SECTION_LABELS, SettingsNavGroup, SettingsNavItem, SettingsSection
+
+### Community 30 - "Community 30"
+Cohesion: 0.60
+Nodes (3): long, buildCandidateSlug(), slugify()
+
+### Community 33 - "Community 33"
+Cohesion: 0.50
+Nodes (3): original, prompts, sorted
+
+### Community 41 - "Community 41"
+Cohesion: 0.67
+Nodes (3): Playwright E2E config, test:all script (vitest + playwright), Vitest unit config
 
 ## Knowledge Gaps
-- **200 isolated node(s):** `files`, `references`, `extends`, `include`, `exclude` (+195 more)
+- **267 isolated node(s):** `files`, `references`, `extends`, `include`, `exclude` (+262 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ref` connect `Auth & User Profile` to `Community Context & Types`, `Publish & Feedback`, `Module Group 74`, `Auth Animations & Preview`?**
-  _High betweenness centrality (0.192) - this node is a cross-community bridge._
-- **Why does `MyPrompt Design System` connect `Design System Components` to `Sidebar Navigation & Prompts`, `Community 100`, `Community 101`, `Auth UI & Flows`, `Project Config & Docs`?**
-  _High betweenness centrality (0.189) - this node is a cross-community bridge._
-- **Why does `Editor Variable Pills` connect `Module Group 74` to `Design System Components`, `Sidebar Navigation & Prompts`?**
-  _High betweenness centrality (0.183) - this node is a cross-community bridge._
-- **Are the 31 inferred relationships involving `ref` (e.g. with `useSettingsNavigation()` and `useSettings()`) actually correct?**
-  _`ref` has 31 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 2 inferred relationships involving `useDashboard()` (e.g. with `usePrompts()` and `useFolders()`) actually correct?**
-  _`useDashboard()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `MyPrompt Design System` connect `UI Components & Design System` to `Dashboard Sidebar & Auth UI`, `Auth Flows & Forms`?**
+  _High betweenness centrality (0.191) - this node is a cross-community bridge._
+- **Why does `ref` connect `Community 12` to `Publish & Editor Actions`, `Auth & Marketing UI`, `Community 37`, `Dashboard Filters & Tests`, `Community Exploration`, `Auth Composables & Tests`, `Community 17`, `Community 20`, `Community 25`?**
+  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+- **Why does `Editor Variable Pills` connect `Publish & Editor Actions` to `UI Components & Design System`, `Dashboard Sidebar & Auth UI`?**
+  _High betweenness centrality (0.130) - this node is a cross-community bridge._
+- **Are the 23 inferred relationships involving `ref` (e.g. with `useSettingsNavigation.ts` and `useSettings()`) actually correct?**
+  _`ref` has 23 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `useCommunity()` (e.g. with `ref` and `useCommunity composable`) actually correct?**
+  _`useCommunity()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `files`, `references`, `extends` to the rest of the system?**
-  _201 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Design System Components` be split into smaller, more focused modules?**
-  _Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected._
+  _268 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `UI Components & Design System` be split into smaller, more focused modules?**
+  _Cohesion score 0.05656565656565657 - nodes in this community are weakly interconnected._

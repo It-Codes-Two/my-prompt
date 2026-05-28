@@ -9,7 +9,13 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "seed:community": "node scripts/seed-public-prompts.mjs"
+    "seed:community": "node scripts/seed-public-prompts.mjs",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "run-s test:run test:e2e"
   },
   "dependencies": {
     "@lucide/vue": "^1.16.0",
@@ -22,14 +28,19 @@
     "vuefire": "^3.2.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.60.0",
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^24.12.2",
     "@vitejs/plugin-vue": "^6.0.6",
+    "@vitest/ui": "^4.1.7",
+    "@vue/test-utils": "^2.4.10",
     "@vue/tsconfig": "^0.9.1",
+    "jsdom": "^29.1.1",
     "npm-run-all2": "^8.0.4",
     "typescript": "~6.0.0",
     "vite": "^8.0.8",
     "vite-plugin-vue-devtools": "^8.1.1",
+    "vitest": "^4.1.7",
     "vue-tsc": "^3.2.6"
   },
   "engines": {
