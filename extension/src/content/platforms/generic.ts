@@ -10,6 +10,13 @@ function findTextarea(): HTMLTextAreaElement | null {
   )
 }
 
+export function findSendButton(): Element | null {
+  return (
+    document.querySelector('button[type="submit"]') ??
+    document.querySelector('button[aria-label*="Send" i]')
+  )
+}
+
 export function getText(): string {
   const ta = findTextarea()
   if (ta) return ta.value.trim()

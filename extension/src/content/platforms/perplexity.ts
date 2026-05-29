@@ -3,6 +3,14 @@
 // so we use the native setter from the prototype to bypass React's override.
 const SELECTOR = 'textarea[placeholder]'
 
+export function findSendButton(): Element | null {
+  return (
+    document.querySelector('button[aria-label*="Submit"]') ??
+    document.querySelector('button[aria-label*="Send"]') ??
+    document.querySelector('button[type="submit"]')
+  )
+}
+
 export function getText(): string {
   const el = document.querySelector<HTMLTextAreaElement>(SELECTOR)
   return el?.value?.trim() ?? ''

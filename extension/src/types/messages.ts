@@ -1,3 +1,5 @@
+export type ContentToBackgroundMessage = { type: 'OPEN_POPUP' }
+
 export type PopupToContentMessage =
   | { type: 'GET_CURRENT_TEXT' }
   | { type: 'INJECT_TEXT'; text: string }

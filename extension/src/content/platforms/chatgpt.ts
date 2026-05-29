@@ -1,5 +1,12 @@
 const SELECTOR = '#prompt-textarea'
 
+export function findSendButton(): Element | null {
+  return (
+    document.querySelector('button[data-testid="send-button"]') ??
+    document.querySelector('button[aria-label*="Send"]')
+  )
+}
+
 export function getText(): string {
   const el = document.querySelector<HTMLElement>(SELECTOR)
   return el?.innerText?.trim() ?? ''

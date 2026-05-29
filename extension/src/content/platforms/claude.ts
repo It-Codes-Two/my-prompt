@@ -12,6 +12,13 @@ function findInput(): HTMLElement | null {
   return null
 }
 
+export function findSendButton(): Element | null {
+  return (
+    document.querySelector('button[aria-label="Send Message"]') ??
+    document.querySelector('button[aria-label*="Send"]')
+  )
+}
+
 export function getText(): string {
   return findInput()?.innerText?.trim() ?? ''
 }

@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => ({
     webExtension({
       browser: process.env.BROWSER ?? 'chrome',
       disableAutoLaunch: true,
+      skipManifestValidation: true,
       transformManifest(manifest) {
         if (mode === 'development') {
           manifest.content_security_policy = {
