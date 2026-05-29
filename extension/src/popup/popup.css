@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg:           oklch(11% 0.012 250);
+  --sidebar-bg:   oklch(14% 0.014 250);
+  --surface:      oklch(18% 0.014 250);
+  --surface-2:    oklch(22% 0.012 250);
+  --fg:           oklch(94% 0.006 250);
+  --fg-secondary: oklch(74% 0.008 250);
+  --muted:        oklch(58% 0.012 250);
+  --border:       oklch(62% 0.18 255);
+  --accent:       oklch(62% 0.18 255);
+  --accent-bg:    oklch(62% 0.18 255 / 0.16);
+  --hover:        oklch(24% 0.014 250);
+  --danger:       oklch(62% 0.18 25);
+  --danger-bg:    oklch(62% 0.18 25 / 0.14);
+  --success:      oklch(62% 0.16 145);
+  --success-bg:   oklch(62% 0.16 145 / 0.14);
+  --radius:       10px;
+  --radius-sm:    6px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:           oklch(95.5% 0.008 240);
+    --sidebar-bg:   oklch(97% 0.006 240);
+    --surface:      oklch(100% 0 0);
+    --surface-2:    oklch(97.5% 0.006 240);
+    --fg:           oklch(16% 0.018 250);
+    --fg-secondary: oklch(34% 0.014 250);
+    --muted:        oklch(46% 0.014 250);
+    --border:       oklch(52% 0.19 255);
+    --accent:       oklch(52% 0.19 255);
+    --accent-bg:    oklch(52% 0.19 255 / 0.12);
+    --hover:        oklch(92% 0.008 240);
+    --danger:       oklch(52% 0.18 25);
+    --danger-bg:    oklch(52% 0.18 25 / 0.1);
+    --success:      oklch(48% 0.16 145);
+    --success-bg:   oklch(48% 0.16 145 / 0.1);
+  }
+}
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer utilities {
+  .bg-ext-bg       { background-color: var(--bg); }
+  .bg-ext-surface  { background-color: var(--surface); }
+  .bg-ext-surface2 { background-color: var(--surface-2); }
+  .bg-ext-hover    { background-color: var(--hover); }
+  .bg-ext-accent   { background-color: var(--accent); }
+  .text-ext-fg     { color: var(--fg); }
+  .text-ext-2      { color: var(--fg-secondary); }
+  .text-ext-muted  { color: var(--muted); }
+  .text-ext-accent { color: var(--accent); }
+  .text-ext-danger { color: var(--danger); }
+  .border-ext      { border-color: var(--border); }
+  .rounded-ext     { border-radius: var(--radius); }
+  .rounded-ext-sm  { border-radius: var(--radius-sm); }
+  .hover\:bg-ext-hover:hover { background-color: var(--hover); }
+}
