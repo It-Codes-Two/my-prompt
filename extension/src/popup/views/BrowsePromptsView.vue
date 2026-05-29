@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex items-center gap-2 px-3.5 py-3 border-b border-ext">
+    <div class="flex items-center gap-2 px-3.5 py-3 border-b border-ext bg-(--sidebar-bg)">
       <button
         @click="pop"
         class="flex items-center justify-center bg-transparent border-none text-ext-muted hover:text-ext-fg p-0.5 shrink-0"

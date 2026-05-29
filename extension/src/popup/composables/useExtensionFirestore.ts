@@ -1,4 +1,4 @@
-import { getDocs, query, where, orderBy, addDoc, Timestamp } from 'firebase/firestore'
+import { getDocs, query, where, addDoc, Timestamp } from 'firebase/firestore'
 import { promptsRef, foldersRef } from '../../firebase'
 import type { Folder, Prompt } from '@shared/types'
 
@@ -6,19 +6,23 @@ export type FolderWithId = Folder & { id: string }
 export type PromptWithId = Prompt & { id: string }
 
 export async function getFolders(uid: string): Promise<FolderWithId[]> {
-  const q = query(foldersRef(), where('userId', '==', uid), orderBy('name', 'asc'))
+  const q = query(foldersRef(), where('userId', '==', uid))
   const snap = await getDocs(q)
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Folder) }))
+  return snap.docs
+    .map((d) => ({ id: d.id, ...(d.data() as Folder) }))
+    .sort((a, b) => a.name.localeCompare(b.name))
 }
 
 // folderId: null = prompts with no folder, '__all__' = all user prompts
 export async function getPrompts(uid: string, folderId: string | null): Promise<PromptWithId[]> {
   const q =
     folderId === '__all__'
-      ? query(promptsRef(), where('userId', '==', uid), orderBy('updatedAt', 'desc'))
-      : query(promptsRef(), where('userId', '==', uid), where('folderId', '==', folderId), orderBy('updatedAt', 'desc'))
+      ? query(promptsRef(), where('userId', '==', uid))
+      : query(promptsRef(), where('userId', '==', uid), where('folderId', '==', folderId))
   const snap = await getDocs(q)
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Prompt) }))
+  return snap.docs
+    .map((d) => ({ id: d.id, ...(d.data() as Prompt) }))
+    .sort((a, b) => (b.updatedAt?.seconds ?? 0) - (a.updatedAt?.seconds ?? 0))
 }
 
 export async function saveNewPrompt(

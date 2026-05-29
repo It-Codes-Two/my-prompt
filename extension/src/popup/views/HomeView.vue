@@ -1,9 +1,11 @@
 <template>
   <div>
-    <div class="flex items-center justify-between px-3.5 py-3 border-b border-ext">
+    <div
+      class="flex items-center justify-between px-3.5 py-3 border-b border-ext bg-(--sidebar-bg)"
+    >
       <span class="text-[14px] font-semibold text-ext-fg">MyPrompt</span>
       <div class="flex items-center gap-2">
-        <span class="text-[12px] text-ext-muted max-w-[120px] truncate">
+        <span class="text-[12px] text-ext-muted max-w-30 truncate">
           {{ currentUser?.displayName || currentUser?.email }}
         </span>
         <button
@@ -25,7 +27,9 @@
         <Save :size="18" class="text-ext-accent shrink-0" />
         <div>
           <p class="text-[13px] font-medium text-ext-fg">Save prompt</p>
-          <p class="text-[11px] text-ext-muted mt-0.5">Save the text you're currently writing</p>
+          <p class="text-[11px] text-ext-muted mt-0.5">
+            Save the text you're currently writing
+          </p>
         </div>
       </button>
 
@@ -36,7 +40,9 @@
         <FolderOpen :size="18" class="text-ext-accent shrink-0" />
         <div>
           <p class="text-[13px] font-medium text-ext-fg">Browse prompts</p>
-          <p class="text-[11px] text-ext-muted mt-0.5">Insert a prompt from your library</p>
+          <p class="text-[11px] text-ext-muted mt-0.5">
+            Insert a prompt from your library
+          </p>
         </div>
       </button>
 
@@ -51,29 +57,29 @@
 </template>
 
 <script setup lang="ts">
-import { Save, FolderOpen, LogOut } from '@lucide/vue'
-import { usePopupNavigation } from '../composables/usePopupNavigation'
-import { currentUser, logout } from '../composables/useExtensionAuth'
-import { getTextFromActiveTab } from '../composables/useContentScript'
+import { Save, FolderOpen, LogOut } from "@lucide/vue";
+import { usePopupNavigation } from "../composables/usePopupNavigation";
+import { currentUser, logout } from "../composables/useExtensionAuth";
+import { getTextFromActiveTab } from "../composables/useContentScript";
 
 defineProps<{
-  hasCurrentText: boolean
-}>()
+  hasCurrentText: boolean;
+}>();
 
-const { push, reset } = usePopupNavigation()
+const { push, reset } = usePopupNavigation();
 
 async function handleSave() {
-  const result = await getTextFromActiveTab()
-  if (!result?.hasText) return
-  push('FolderPickerView', { currentText: result.text })
+  const result = await getTextFromActiveTab();
+  if (!result?.hasText) return;
+  push("FolderPickerView", { currentText: result.text });
 }
 
 function handleBrowse() {
-  push('BrowseFoldersView')
+  push("BrowseFoldersView");
 }
 
 async function handleLogout() {
-  await logout()
-  reset('LoginView')
+  await logout();
+  reset("LoginView");
 }
 </script>
