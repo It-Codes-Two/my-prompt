@@ -23,6 +23,7 @@
         :key="prompt.id"
         @click="handleSelect(prompt)"
         class="flex flex-col items-start w-full bg-transparent border-none border-b border-ext px-3.5 py-3 text-left hover:bg-ext-hover transition-colors"
+        :class="extractVariables(prompt.content).length > 0 ? 'border-l-[3px] border-l-[var(--accent)]' : ''"
       >
         <span class="text-[13px] font-medium text-ext-fg leading-snug">{{ prompt.title }}</span>
         <span

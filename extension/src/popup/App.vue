@@ -1,5 +1,5 @@
 <template>
-  <div class="border border-ext overflow-hidden bg-ext-bg min-h-[480px] flex flex-col">
+  <div :class="currentViewName === 'VariablesView' ? 'w-[560px]' : 'w-[400px]'" class="border border-ext overflow-hidden bg-ext-bg min-h-70 flex flex-col">
     <div
       v-if="loading"
       class="flex items-center justify-center p-8 text-ext-muted text-[13px]"
@@ -63,4 +63,5 @@ onMounted(async () => {
 
 const currentComponent = computed(() => viewMap[current.value.name]);
 const currentProps = computed(() => current.value.props ?? {});
+const currentViewName = computed(() => current.value.name);
 </script>

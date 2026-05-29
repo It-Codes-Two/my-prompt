@@ -1,5 +1,5 @@
-import { getDocs, query, where, addDoc, Timestamp } from 'firebase/firestore'
-import { promptsRef, foldersRef } from '../../firebase'
+import { getDocs, query, where, addDoc, updateDoc, Timestamp } from 'firebase/firestore'
+import { promptsRef, foldersRef, promptRef } from '../../firebase'
 import type { Folder, Prompt } from '@shared/types'
 
 export type FolderWithId = Folder & { id: string }
@@ -23,6 +23,14 @@ export async function getPrompts(uid: string, folderId: string | null): Promise<
   return snap.docs
     .map((d) => ({ id: d.id, ...(d.data() as Prompt) }))
     .sort((a, b) => (b.updatedAt?.seconds ?? 0) - (a.updatedAt?.seconds ?? 0))
+}
+
+export async function updatePrompt(
+  id: string,
+  content: string,
+  variableValues: Record<string, string>,
+): Promise<void> {
+  await updateDoc(promptRef(id), { content, variableValues, updatedAt: Timestamp.now() })
 }
 
 export async function saveNewPrompt(
