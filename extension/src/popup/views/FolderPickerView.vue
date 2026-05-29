@@ -10,11 +10,6 @@
       <span class="text-[14px] font-semibold text-ext-fg">Save to...</span>
     </div>
 
-    <div class="px-3.5 py-2.5 border-b border-ext bg-ext-surface2">
-      <p class="text-[11px] text-ext-muted uppercase tracking-wide mb-1">Text to save</p>
-      <p class="text-[12px] text-ext-2 leading-relaxed line-clamp-2">{{ currentText || '(empty)' }}</p>
-    </div>
-
     <div v-if="loading" class="flex items-center justify-center gap-2 p-5 text-ext-muted text-[13px]">
       <Loader2 :size="14" class="animate-spin" />
       Loading...

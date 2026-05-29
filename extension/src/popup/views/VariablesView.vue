@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="min-h-[600px]">
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-ext bg-(--sidebar-bg)">
       <button
         @click="pop"

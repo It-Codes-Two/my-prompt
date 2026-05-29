@@ -1,14 +1,12 @@
 <template>
-  <div
-    class="w-100 border border-(--accent) rounded-ext overflow-hidden bg-ext-bg min-h-30"
-  >
+  <div class="border border-ext overflow-hidden bg-ext-bg min-h-[480px] flex flex-col">
     <div
       v-if="loading"
       class="flex items-center justify-center p-8 text-ext-muted text-[13px]"
     >
       Loading...
     </div>
-    <component v-else :is="currentComponent" v-bind="currentProps" />
+    <component v-else :is="currentComponent" v-bind="currentProps" class="flex-1 flex flex-col" />
   </div>
 </template>
 
