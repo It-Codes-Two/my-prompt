@@ -1,7 +1,56 @@
 <template>
-  <div
-    style="border: 1px solid var(--accent); border-radius: var(--radius); min-height: 100px; display: flex; align-items: center; justify-content: center;"
-  >
-    <span style="color: var(--muted); font-size: 13px;">MyPrompt — scaffold ok</span>
+  <div class="w-[320px] border border-ext rounded-ext overflow-hidden bg-ext-bg min-h-[80px]">
+    <div v-if="loading" class="flex items-center justify-center p-8 text-ext-muted text-[13px]">
+      Loading...
+    </div>
+    <component v-else :is="currentComponent" v-bind="currentProps" />
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref, computed, watch, onMounted } from 'vue'
+import { usePopupNavigation } from './composables/usePopupNavigation'
+import { currentUser, authReady } from './composables/useExtensionAuth'
+import { getTextFromActiveTab } from './composables/useContentScript'
+import LoginView from './views/LoginView.vue'
+import HomeView from './views/HomeView.vue'
+import FolderPickerView from './views/FolderPickerView.vue'
+import BrowseFoldersView from './views/BrowseFoldersView.vue'
+import BrowsePromptsView from './views/BrowsePromptsView.vue'
+import VariablesView from './views/VariablesView.vue'
+
+const viewMap = {
+  LoginView,
+  HomeView,
+  FolderPickerView,
+  BrowseFoldersView,
+  BrowsePromptsView,
+  VariablesView,
+} as const
+
+const { current, reset } = usePopupNavigation()
+const loading = ref(true)
+
+onMounted(async () => {
+  if (!authReady.value) {
+    await new Promise<void>((resolve) => {
+      const stop = watch(authReady, (ready) => {
+        if (ready) { stop(); resolve() }
+      }, { immediate: true })
+    })
+  }
+
+  if (!currentUser.value) {
+    reset('LoginView')
+    loading.value = false
+    return
+  }
+
+  const result = await getTextFromActiveTab()
+  reset('HomeView', { hasCurrentText: result?.hasText ?? false })
+  loading.value = false
+})
+
+const currentComponent = computed(() => viewMap[current.value.name])
+const currentProps = computed(() => current.value.props ?? {})
+</script>

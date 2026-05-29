@@ -53,3 +53,20 @@ html, body, #app {
   button:not(:disabled), [role="button"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
 }
+
+@layer utilities {
+  .bg-ext-bg       { background-color: var(--bg); }
+  .bg-ext-surface  { background-color: var(--surface); }
+  .bg-ext-surface2 { background-color: var(--surface-2); }
+  .bg-ext-hover    { background-color: var(--hover); }
+  .bg-ext-accent   { background-color: var(--accent); }
+  .text-ext-fg     { color: var(--fg); }
+  .text-ext-2      { color: var(--fg-secondary); }
+  .text-ext-muted  { color: var(--muted); }
+  .text-ext-accent { color: var(--accent); }
+  .text-ext-danger { color: var(--danger); }
+  .border-ext      { border-color: var(--border); }
+  .rounded-ext     { border-radius: var(--radius); }
+  .rounded-ext-sm  { border-radius: var(--radius-sm); }
+  .hover\:bg-ext-hover:hover { background-color: var(--hover); }
+}
