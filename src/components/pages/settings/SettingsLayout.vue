@@ -44,6 +44,25 @@
           <div v-if="showPanel" class="flex-1 w-full max-w-md min-w-0">
             <SettingsHeader />
             <SettingsPanel @delete-account="$emit('delete-account')" />
+            <div v-if="saveSuccess || isDirty" class="flex items-center justify-end gap-2 mt-10">
+              <button
+                v-if="isDirty"
+                type="button"
+                :disabled="saving"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
+                @click="save()"
+              >
+                <LoaderCircle v-if="saving" :size="15" class="animate-spin" />
+                Save
+              </button>
+              <span
+                v-if="saveSuccess"
+                class="inline-flex items-center gap-1.5 text-[12px] text-[var(--success)]"
+              >
+                <Check :size="14" />
+                Saved
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -53,7 +72,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowLeft } from '@lucide/vue'
+import { ArrowLeft, Check, LoaderCircle } from '@lucide/vue'
 import { SETTINGS_SECTION_LABELS } from '@/constants/settingsNav'
 import SettingsSidebar from '@/components/pages/settings/SettingsSidebar.vue'
 import SettingsHeader from '@/components/pages/settings/SettingsHeader.vue'
@@ -62,7 +81,7 @@ import { useSettingsContext } from '@/composables/settings/useSettingsContext'
 
 defineEmits<{ 'delete-account': [] }>()
 
-const { activeSection, isDesktop, mobilePanelOpen, backToNav } = useSettingsContext()
+const { activeSection, isDesktop, mobilePanelOpen, backToNav, saving, saveSuccess, isDirty, save } = useSettingsContext()
 
 const showNav = computed(() => isDesktop.value || !mobilePanelOpen.value)
 const showPanel = computed(() => isDesktop.value || mobilePanelOpen.value)

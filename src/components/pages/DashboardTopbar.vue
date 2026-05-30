@@ -1,5 +1,5 @@
 <template>
-  <header class="h-[52px] flex items-center px-3 sm:px-5 gap-2 sm:gap-3 border-b border-[var(--border)] shrink-0 bg-[var(--bg)]">
+  <header class="h-[60px] flex items-center px-3 sm:px-5 gap-2 sm:gap-3 border-b border-[var(--border)] shrink-0 bg-[var(--bg)]">
     <button
       v-if="!isDesktop && hasSelection"
       type="button"
@@ -20,15 +20,7 @@
     </button>
 
     <div class="flex-1 min-w-0">
-      <div class="text-[13px] text-[var(--muted)] flex items-center gap-1.5">
-        <span class="hidden sm:inline">{{ greeting }}</span>
-        <template v-if="greeting">
-          <span class="hidden sm:inline text-[var(--border)]">·</span>
-        </template>
-        <span>MyPrompt</span>
-        <ChevronRight :size="14" class="shrink-0 hidden sm:block" />
-        <span class="text-[var(--fg)] font-medium truncate">{{ filterLabel }}</span>
-      </div>
+      <span class="hidden sm:inline text-[14px] text-[var(--muted)] truncate">{{ greeting }}</span>
     </div>
     <button
       id="tour-new-prompt"
@@ -54,7 +46,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowLeft, ChevronRight, Menu, Moon, Plus, Sun } from '@lucide/vue'
+import { ArrowLeft, Menu, Moon, Plus, Sun } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 defineProps<{

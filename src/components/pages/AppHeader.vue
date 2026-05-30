@@ -1,5 +1,8 @@
 <template>
-  <header class="sticky top-0 z-30 h-[56px] flex items-center px-4 sm:px-6 gap-3 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
+  <header class="relative sticky top-0 z-30 h-[56px] flex items-center px-4 sm:px-6 gap-3 bg-[var(--bg)]/90 backdrop-blur-xl">
+    <!-- accent gradient bottom border -->
+    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-50" />
+
     <RouterLink to="/community" class="flex items-center shrink-0 no-underline">
       <AppLogo />
     </RouterLink>
@@ -7,10 +10,12 @@
     <nav class="flex items-center gap-1 ml-2">
       <RouterLink
         to="/community"
-        class="px-3 py-1.5 rounded-[var(--radius-sm)] text-[13px] font-medium text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
-        active-class="text-[var(--fg)] bg-[var(--hover)]"
+        class="relative px-3 py-1.5 rounded-[var(--radius-sm)] text-[13px] font-medium text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline group"
+        active-class="!text-[var(--fg)]"
       >
         Community
+        <!-- active underline indicator -->
+        <span class="absolute bottom-0 left-3 right-3 h-px bg-[var(--accent)] scale-x-0 router-link-active:scale-x-100 transition-transform origin-left duration-200" />
       </RouterLink>
     </nav>
 
@@ -52,7 +57,7 @@
           to="/register"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[13px] font-medium hover:opacity-90 transition-opacity no-underline"
         >
-          Sign up
+          Sign up <ArrowRight :size="13" />
         </RouterLink>
       </template>
     </div>
@@ -61,7 +66,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Moon, Sun } from '@lucide/vue'
+import { ArrowRight, Moon, Sun } from '@lucide/vue'
 import { useCurrentUser } from 'vuefire'
 import AppLogo from '@/components/ui/AppLogo.vue'
 import { useTheme } from '@/composables/ui/useTheme'
