@@ -15,8 +15,9 @@ test.describe('Community', () => {
   })
 
   test('il filtro per categoria aggiorna l\'URL', async ({ page }) => {
-    // Le categorie sono RouterLink, non button
-    await page.getByRole('link', { name: /writing/i }).first().click()
+    // Il link "View all →" nella sezione Writing punta a /tag/writing
+    await page.locator('a[href*="tag/writing"]').first().waitFor({ timeout: 10_000 })
+    await page.locator('a[href*="tag/writing"]').first().click()
     await expect(page).toHaveURL(/writing/)
   })
 
