@@ -132,5 +132,131 @@
       "level": "intermediate",
       "count": "5"
     }
+  },
+  {
+    "slug": "cover-letter",
+    "title": "Cover letter",
+    "description": "Write a compelling cover letter tailored to a job posting.",
+    "tags": ["Writing"],
+    "content": "Write a professional cover letter in English.\n\nRole applied for: {{role}}\nCompany: {{company}}\nMy background: {{background}}\nKey strength to highlight: {{strength}}\n\nRequirements:\n- Opening that grabs attention (no \"I am writing to apply\")\n- 2 paragraphs linking experience to the role\n- Closing with a clear next step\n- Max 300 words",
+    "variableValues": {
+      "role": "Product Designer",
+      "company": "a fast-growing SaaS startup",
+      "background": "5 years in UX design, B2B products",
+      "strength": "turning complex workflows into simple interfaces"
+    }
+  },
+  {
+    "slug": "blog-post",
+    "title": "Blog post",
+    "description": "Write a structured, engaging blog article on any topic.",
+    "tags": ["Writing"],
+    "content": "Write a blog post in English.\n\nTitle: {{title}}\nTarget reader: {{audience}}\nTone: {{tone}}\nWord count: {{length}}\n\nStructure:\n1. Hook (first paragraph, no intro fluff)\n2. 3 main sections with subheadings\n3. Conclusion with takeaway\n\nSEO: include the main keyword naturally at least 3 times.",
+    "variableValues": {
+      "title": "Why Most AI Prompts Fail (And How to Fix Them)",
+      "audience": "non-technical professionals",
+      "tone": "clear and practical",
+      "length": "800 words"
+    }
+  },
+  {
+    "slug": "refactor-code",
+    "title": "Refactor code",
+    "description": "Suggest clean, maintainable improvements to existing code.",
+    "tags": ["Code"],
+    "content": "You are a senior engineer focused on code quality. Refactor the following code.\n\nLanguage/stack: {{stack}}\nGoals: {{goals}}\n\nCode:\n```\n{{code}}\n```\n\nProvide:\n1. Refactored version with inline comments on key changes\n2. List of principles applied (DRY, SRP, etc.)\n3. Any remaining risks or trade-offs",
+    "variableValues": {
+      "stack": "TypeScript",
+      "goals": "improve readability and reduce duplication",
+      "code": "// paste here"
+    }
+  },
+  {
+    "slug": "write-unit-tests",
+    "title": "Write unit tests",
+    "description": "Generate comprehensive unit tests for a function or module.",
+    "tags": ["Code"],
+    "content": "Write unit tests for the following code.\n\nFramework: {{framework}}\nFocus: {{focus}}\n\nCode to test:\n```\n{{code}}\n```\n\nCover:\n- Happy path\n- Edge cases (empty, null, boundary values)\n- Error / exception paths\n- At least {{count}} test cases",
+    "variableValues": {
+      "framework": "Vitest",
+      "focus": "correctness and edge cases",
+      "code": "// paste here",
+      "count": "6"
+    }
+  },
+  {
+    "slug": "brand-positioning",
+    "title": "Brand positioning",
+    "description": "Define a clear and differentiated brand positioning statement.",
+    "tags": ["Marketing"],
+    "content": "Create a brand positioning statement for the following product.\n\nProduct: {{product}}\nTarget audience: {{audience}}\nMain competitors: {{competitors}}\nKey differentiator: {{differentiator}}\n\nOutput:\n- One-line positioning statement\n- 3 brand pillars with short description\n- Tone of voice guidelines (3 adjectives + 3 to avoid)\n- Tagline options (3 variants)",
+    "variableValues": {
+      "product": "AI prompt management app",
+      "audience": "knowledge workers and developers",
+      "competitors": "Notion AI, ChatGPT, generic note apps",
+      "differentiator": "structured prompt library with variables and sharing"
+    }
+  },
+  {
+    "slug": "email-newsletter",
+    "title": "Email newsletter",
+    "description": "Write a newsletter that informs, engages, and converts.",
+    "tags": ["Marketing"],
+    "content": "Write a marketing email newsletter.\n\nBrand: {{brand}}\nTopic: {{topic}}\nGoal: {{goal}}\nSegment: {{segment}}\n\nStructure:\n- Subject line + preheader (3 variants)\n- Opening (personal, relevant)\n- Main body (1 insight + 1 story or example)\n- CTA (single, clear)\n- Max 400 words",
+    "variableValues": {
+      "brand": "MyPrompt",
+      "topic": "New community prompts this week",
+      "goal": "drive clicks to the community page",
+      "segment": "active users who haven't visited in 7 days"
+    }
+  },
+  {
+    "slug": "task-prioritization",
+    "title": "Task prioritization",
+    "description": "Rank a backlog using impact vs. effort to focus on what matters.",
+    "tags": ["Productivity"],
+    "content": "Prioritize the following tasks using impact vs. effort analysis.\n\nRole: {{role}}\nTime available: {{time}}\nContext: {{context}}\n\nTasks:\n{{tasks}}\n\nOutput:\n- Table: Task | Impact (H/M/L) | Effort (H/M/L) | Priority\n- Top 3 to tackle first with reasoning\n- Tasks to delegate or defer",
+    "variableValues": {
+      "role": "Startup founder",
+      "time": "this week",
+      "context": "pre-launch, team of 3",
+      "tasks": "1. Fix onboarding bug\n2. Write investor update\n3. Add dark mode\n4. Set up analytics\n5. Record demo video"
+    }
+  },
+  {
+    "slug": "okr-writing",
+    "title": "Write OKRs",
+    "description": "Define clear Objectives and Key Results for a team or quarter.",
+    "tags": ["Productivity"],
+    "content": "Write OKRs for the following context.\n\nTeam: {{team}}\nQuarter: {{quarter}}\nBig goal: {{goal}}\n\nOutput:\n- 1 Objective (inspiring, qualitative)\n- 3 Key Results (measurable, time-bound)\n- For each KR: current baseline → target\n- Potential risks and mitigations",
+    "variableValues": {
+      "team": "Product team",
+      "quarter": "Q3 2025",
+      "goal": "improve user activation"
+    }
+  },
+  {
+    "slug": "study-plan",
+    "title": "Study plan",
+    "description": "Build a structured learning plan to master a new skill or topic.",
+    "tags": ["Study"],
+    "content": "Create a study plan for learning: {{topic}}\n\nCurrent level: {{level}}\nAvailable time: {{time}} per week\nDeadline: {{deadline}}\n\nOutput:\n- Week-by-week plan\n- Best resources for each phase (free + paid)\n- Milestones to measure progress\n- Practice exercises for each week",
+    "variableValues": {
+      "topic": "TypeScript",
+      "level": "beginner (knows JavaScript)",
+      "time": "5 hours",
+      "deadline": "3 months"
+    }
+  },
+  {
+    "slug": "feynman-explanation",
+    "title": "Feynman explanation",
+    "description": "Break down a hard concept step by step using the Feynman technique.",
+    "tags": ["Study"],
+    "content": "Explain {{concept}} using the Feynman technique.\n\nTarget: {{audience}}\n\nSteps:\n1. Plain-language definition (no jargon)\n2. Real-world analogy\n3. Build up complexity gradually (3 levels)\n4. Common misconceptions to clear up\n5. One-paragraph summary a 10-year-old could repeat",
+    "variableValues": {
+      "concept": "transformer neural networks",
+      "audience": "a product manager with no ML background"
+    }
   }
 ]

@@ -1,27 +1,27 @@
 <template>
-  <div v-if="variables.length" class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-    <div class="flex items-center gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
-      <Braces :size="15" class="text-[var(--accent)] shrink-0" />
+  <div v-if="variables.length" class="rounded-(--radius) border border-(--border) bg-(--surface) overflow-hidden">
+    <div class="flex items-center gap-2 px-4 py-2.5 border-b border-(--border) bg-(--bg)">
+      <Braces :size="15" class="text-(--accent) shrink-0" />
       <div>
         <div class="text-[13px] font-medium">Customize the prompt</div>
-        <div class="text-[11px] text-[var(--muted)]">Values will be substituted when you copy.</div>
+        <div class="text-[11px] text-(--muted)">Values will be substituted when you copy.</div>
       </div>
     </div>
     <div class="p-4 space-y-3">
       <div v-for="v in variables" :key="v" class="flex flex-col gap-1">
-        <label class="text-[11px] font-mono text-[var(--accent)]">&#123;&#123;{{ v }}&#125;&#125;</label>
+        <label class="text-[11px] font-mono text-(--accent)">&#123;&#123;{{ v }}&#125;&#125;</label>
         <input
           :value="modelValue[v] ?? ''"
           type="text"
           :placeholder="`Value for ${v}...`"
-          class="w-full px-3 py-2 text-[14px] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/15"
+          class="w-full px-3 py-2 text-[14px] rounded-(--radius-sm) border border-(--border) bg-(--bg) outline-none focus:border-(--accent) focus:ring-2 focus:ring-(--accent)/15"
           @input="onInput(v, $event)"
         />
       </div>
     </div>
     <div v-if="preview" class="px-4 pb-4">
-      <div class="text-[11px] font-medium text-[var(--muted)] uppercase tracking-wider mb-2">Filled preview</div>
-      <p class="text-[14px] leading-[1.7] text-[var(--fg-secondary)] whitespace-pre-wrap">{{ preview }}</p>
+      <div class="text-[11px] font-medium text-(--muted) uppercase tracking-wider mb-2">Filled preview</div>
+      <p class="text-[14px] leading-[1.7] text-(--fg-secondary) whitespace-pre-wrap">{{ preview }}</p>
     </div>
   </div>
 </template>

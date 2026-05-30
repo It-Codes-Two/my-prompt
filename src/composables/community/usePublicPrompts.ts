@@ -15,11 +15,9 @@ function mergeWithSeedFallback(
   remote: PublicPromptWithId[] | undefined,
 ): PublicPromptWithId[] {
   const published = (remote ?? []).filter(p => p.status === 'published')
-  if (published.length > 0) return sortPublicPrompts(published)
-
   const remoteSlugs = new Set(published.map(p => p.slug))
   const seeds = getSeedPublicPrompts().filter(s => !remoteSlugs.has(s.slug))
-  return sortPublicPrompts(seeds)
+  return sortPublicPrompts([...published, ...seeds])
 }
 
 export function usePublicPrompts() {
