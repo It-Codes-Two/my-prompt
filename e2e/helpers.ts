@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-export const TEST_EMAIL = process.env.TEST_EMAIL ?? 'test@myprompt.dev'
-export const TEST_PASSWORD = process.env.TEST_PASSWORD ?? 'TestPassword123!'
+export const TEST_EMAIL = process.env.TEST_EMAIL ?? 'myprompt@demo.it'
+export const TEST_PASSWORD = process.env.TEST_PASSWORD ?? 'Alessio.2002'
 
 /**
  * Clicks through all driver.js tour steps if the overlay is present.
@@ -37,7 +37,7 @@ export async function dismissTour(page: Page): Promise<void> {
         prevProgress,
         { timeout: 8000 },
       )
-      .catch(() => {})
+      .catch(() => { })
 
     const overlayGone = await page
       .locator('.driver-overlay')

@@ -15,6 +15,7 @@
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:e2e:extension": "playwright test --config=playwright.extension.config.ts",
     "test:all": "run-s test:run test:e2e"
   },
   "dependencies": {
