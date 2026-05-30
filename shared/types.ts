@@ -7,6 +7,7 @@ export interface User {
   createdAt: Timestamp
   lastLogin: Timestamp
   preferences: Record<string, unknown>
+  aiProvider?: { id: string; apiKey: string }
 }
 
 export interface Folder {

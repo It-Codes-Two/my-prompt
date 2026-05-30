@@ -65,6 +65,24 @@ html, body {
   }
 }
 
+/* ─── Edit with AI animated border ─── */
+@property --ai-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ai-border-spin {
+  to { --ai-angle: 360deg; }
+}
+
+.ai-btn-ring {
+  background: conic-gradient(from var(--ai-angle), transparent 70%, var(--accent) 85%, transparent 95%);
+  animation: ai-border-spin 2s linear infinite;
+  border-radius: calc(var(--radius-sm) + 1px);
+  padding: 1px;
+}
+
 /* ─── Driver.js tour theme ─── */
 .driver-popover {
   background-color: var(--surface);

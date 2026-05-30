@@ -1,4 +1,15 @@
 <template>
+  <div class="ai-btn-ring shrink-0">
+    <button
+      type="button"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-sm)] text-[13px] font-medium bg-[var(--surface)] text-[var(--accent)] transition-all duration-200 cursor-pointer hover:bg-[var(--hover)] w-full"
+      @click="showAIModal = true"
+    >
+      <Sparkles :size="15" class="shrink-0" />
+      Edit with AI
+    </button>
+  </div>
+
   <PromptEditorPublishMenu
     :is-published="publish.isPublished.value"
     :publish-success="publish.publishSuccess.value"
@@ -45,12 +56,21 @@
     @close="publish.closePublishModal()"
     @confirm="publish.confirmPublish()"
   />
+
+  <EditWithAIModal
+    :open="showAIModal"
+    :prompt-content="editor.editorContent.value"
+    @close="showAIModal = false"
+    @apply="editor.editorContent.value = $event"
+  />
 </template>
 
 <script setup lang="ts">
-import { Check, Copy, Save } from '@lucide/vue'
+import { ref } from 'vue'
+import { Check, Copy, Save, Sparkles } from '@lucide/vue'
 import PromptEditorPublishMenu from './PromptEditorPublishMenu.vue'
 import PublishPromptModal from './PublishPromptModal.vue'
+import EditWithAIModal from './EditWithAIModal.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
@@ -58,4 +78,5 @@ const { editor } = useDashboardContext()
 const saveSuccess = editor.saveSuccess
 const copySuccess = editor.copySuccess
 const publish = editor.publish
+const showAIModal = ref(false)
 </script>
