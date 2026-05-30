@@ -24,7 +24,10 @@ export function useUserProfile() {
 
   async function savePreferences(prefs: Record<string, unknown>) {
     if (!user.value) return
-    await updateDoc(doc(db, 'users', user.value.uid), { preferences: prefs })
+    const dotted = Object.fromEntries(
+      Object.entries(prefs).map(([k, v]) => [`preferences.${k}`, v]),
+    )
+    await updateDoc(doc(db, 'users', user.value.uid), dotted)
   }
 
   async function uploadProfilePhoto(file: File): Promise<string> {
