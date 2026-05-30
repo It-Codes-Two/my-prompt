@@ -1,8 +1,9 @@
 <template>
   <div>
+    <IntroScreen v-if="showIntro" @hero-ready="heroDone = true" @done="showIntro = false" />
     <LandingHeader />
     <main>
-      <HeroSection />
+      <HeroSection :intro-done="heroDone" />
       <FeaturesSection />
       <ProductsSection />
       <CommunitySection />
@@ -12,10 +13,15 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
+import IntroScreen from './components/IntroScreen.vue'
 import LandingHeader from './components/LandingHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import FeaturesSection from './components/FeaturesSection.vue'
 import ProductsSection from './components/ProductsSection.vue'
 import CommunitySection from './components/CommunitySection.vue'
 import FooterSection from './components/FooterSection.vue'
+
+const showIntro = ref(true)
+const heroDone = ref(false)
 </script>
