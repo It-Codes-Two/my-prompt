@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useDocument, useCurrentUser } from 'vuefire'
-import { doc, updateDoc } from 'firebase/firestore'
+import { doc, updateDoc, setDoc, deleteField } from 'firebase/firestore'
 import { updateProfile, deleteUser } from 'firebase/auth'
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 import { db, auth, storage } from '@/config/firebase'
@@ -41,10 +41,20 @@ export function useUserProfile() {
     return url
   }
 
+  async function saveAiProvider(id: string, apiKey: string) {
+    if (!user.value) return
+    await setDoc(doc(db, 'users', user.value.uid), { aiProvider: { id, apiKey: apiKey.trim() } }, { merge: true })
+  }
+
+  async function clearAiProvider() {
+    if (!user.value) return
+    await updateDoc(doc(db, 'users', user.value.uid), { aiProvider: deleteField() })
+  }
+
   async function deleteAccount() {
     if (!auth.currentUser) return
     await deleteUser(auth.currentUser)
   }
 
-  return { profile, saveProfile, savePreferences, uploadProfilePhoto, deleteAccount }
+  return { profile, saveProfile, savePreferences, uploadProfilePhoto, deleteAccount, saveAiProvider, clearAiProvider }
 }

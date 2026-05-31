@@ -1,7 +1,7 @@
-import { User, Palette, Bell, Plug, Shield } from '@lucide/vue'
+import { User, Palette, Plug, Shield } from '@lucide/vue'
 import type { LucideIcon } from '@lucide/vue'
 
-export type SettingsSection = 'profile' | 'appearance' | 'notifications' | 'integrations' | 'account'
+export type SettingsSection = 'profile' | 'appearance' | 'integrations' | 'account'
 
 export interface SettingsNavItem {
   id: SettingsSection
@@ -30,7 +30,6 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
   {
     label: 'Preferences',
     items: [
-      { id: 'notifications', label: 'Notifications', icon: Bell },
       { id: 'integrations', label: 'Integrations', icon: Plug },
     ],
   },
@@ -51,13 +50,9 @@ export const SETTINGS_SECTION_LABELS: Record<SettingsSection, { title: string; d
     title: 'Appearance',
     description: 'Theme and accent color.',
   },
-  notifications: {
-    title: 'Notifications',
-    description: 'How and when to receive updates.',
-  },
   integrations: {
     title: 'Integrations',
-    description: 'Browser extension and external connections.',
+    description: 'Browser extension and AI providers.',
   },
   account: {
     title: 'Account',
