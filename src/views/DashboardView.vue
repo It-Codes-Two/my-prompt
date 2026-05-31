@@ -2,7 +2,7 @@
   <div class="flex h-screen overflow-hidden bg-[var(--bg)]">
     <DashboardSidebar />
     <DashboardCommunityColumn v-if="isCommunityMode" />
-    <DashboardMainColumn v-else :is-dark="isDark" @toggle-theme="toggleTheme" />
+    <DashboardMainColumn v-else />
     <DashboardFeedbackModal />
   </div>
 </template>
@@ -17,7 +17,6 @@ import DashboardFeedbackModal from '@/components/pages/dashboard/editor/Dashboar
 import { provideDashboard } from '@/composables/dashboard/useDashboardContext'
 import { provideCommunity } from '@/composables/community/useCommunityContext'
 import { useDashboardForkHandler } from '@/composables/dashboard/useDashboardForkHandler'
-import { useTheme } from '@/composables/ui/useTheme'
 import { useTour } from '@/composables/ui/useTour'
 import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
@@ -27,8 +26,6 @@ const dashboard = provideDashboard()
 provideCommunity()
 
 useDashboardForkHandler({ selectedId: dashboard.selection.selectedId })
-
-const { isDark, toggleTheme } = useTheme()
 
 useTour({
   hasSelection: dashboard.selection.hasSelection,
