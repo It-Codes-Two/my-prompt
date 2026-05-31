@@ -23,11 +23,16 @@ Leggi solo la sezione del progetto su cui stai lavorando.
 
 **Database schema:** `.claude/skills/db.md` — leggilo prima di scrivere query o composables che accedono a Firestore
 
+**Security rules:** `firestore.rules` + `storage.rules` (wiring in `firebase.json`). Sono la **fonte di verità** versionata, non più la Console. Ogni nuova collezione o nuovo campo deve avere la sua regola owner-scoped qui. Dopo averle modificate:
+- testa: `npm run test:rules` (richiede Java/JRE — usa gli emulatori Firestore/Storage; test in `test/rules/`)
+- deploya: `firebase deploy --only firestore:rules,storage`
+
 **Architettura / dipendenze:** `graphify-out/GRAPH_REPORT.md` — leggilo prima di rispondere a domande su struttura e dipendenze
 
 **Test:**
 - Unit: `npm run test:run` (Vitest · `src/**/*.test.ts`)
 - E2E: `npm run test:e2e` (Playwright · `e2e/*.spec.ts` · `e2e/extension/*.spec.ts`)
+- Security rules: `npm run test:rules` (Vitest + emulatori · `test/rules/`)
 - Tutto: `npm run test:all`
 - Dopo ogni modifica al codice, esegui `npm run test:all` e correggi eventuali fallimenti prima di considerare il task completo
 

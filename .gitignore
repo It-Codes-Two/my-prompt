@@ -43,5 +43,9 @@ __screenshots__/
 # Test credentials
 .env.test.local
 
+# Extension signing key & packaged build — MAI committare (chiave privata!)
+*.pem
+*.crx
+
 # Graphify — file auto-generati, ricostruibili con `graphify update .`
 graphify-out/
