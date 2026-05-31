@@ -7,10 +7,13 @@ interface FolderManagerDeps {
   folders: Ref<(Folder & { id: string })[] | null | undefined>
   prompts: Ref<(Prompt & { id: string })[] | null | undefined>
   createFolder: (name: string) => Promise<string>
+  deleteFolder: (folderId: string) => Promise<void>
   updatePrompt: (id: string, data: Partial<Omit<Prompt, 'userId' | 'createdAt'>>) => Promise<void>
   selectedId: Ref<string | null>
   editorFolderId: Ref<string | null>
   setFolderFilter: (folderId: string) => void
+  clearSelection: () => void
+  activeFolderId: Ref<string | null>
 }
 
 export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersContext {
@@ -19,6 +22,8 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
   const draggingPromptId = ref<string | null>(null)
   const dropTargetFolderId = ref<string | null>(null)
   const isDropTargetUncategorized = ref(false)
+  const deletingFolderId = ref<string | null>(null)
+  const deleteFolderSuccess = ref(false)
 
   function startCreateFolder() {
     isCreatingFolder.value = true
@@ -78,6 +83,24 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
     if (deps.selectedId.value === promptId) deps.editorFolderId.value = folderId
   }
 
+  function requestDeleteFolder(folderId: string) {
+    deletingFolderId.value = folderId
+  }
+
+  function cancelDeleteFolder() {
+    deletingFolderId.value = null
+  }
+
+  async function confirmDeleteFolder() {
+    const id = deletingFolderId.value
+    if (!id) return
+    await deps.deleteFolder(id)
+    if (deps.activeFolderId.value === id) deps.clearSelection()
+    deletingFolderId.value = null
+    deleteFolderSuccess.value = true
+    setTimeout(() => { deleteFolderSuccess.value = false }, 3000)
+  }
+
   async function onPromptDrop(folderId: string | null, event: DragEvent) {
     const promptId = getPromptIdFromDragEvent(event)
     if (!promptId) return
@@ -92,6 +115,8 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
     draggingPromptId,
     dropTargetFolderId,
     isDropTargetUncategorized,
+    deletingFolderId,
+    deleteFolderSuccess,
     startCreateFolder,
     cancelCreateFolder,
     submitCreateFolder,
@@ -102,5 +127,8 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
     onFolderDragLeave,
     onPromptDrop,
     movePromptToFolder,
+    requestDeleteFolder,
+    cancelDeleteFolder,
+    confirmDeleteFolder,
   }
 }

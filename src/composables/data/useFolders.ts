@@ -6,6 +6,10 @@ import {
   where,
   orderBy,
   addDoc,
+  deleteDoc,
+  getDocs,
+  doc,
+  writeBatch,
   serverTimestamp,
 } from 'firebase/firestore'
 import { db } from '@/config/firebase'
@@ -38,5 +42,16 @@ export function useFolders() {
     return ref.id
   }
 
-  return { folders, createFolder }
+  async function deleteFolder(folderId: string): Promise<void> {
+    if (!user.value) throw new Error('Not authenticated')
+    const promptsSnap = await getDocs(
+      query(collection(db, 'prompts'), where('userId', '==', user.value.uid), where('folderId', '==', folderId)),
+    )
+    const batch = writeBatch(db)
+    promptsSnap.docs.forEach(d => batch.delete(d.ref))
+    batch.delete(doc(db, 'folders', folderId))
+    await batch.commit()
+  }
+
+  return { folders, createFolder, deleteFolder }
 }

@@ -14,7 +14,7 @@ export type { DashboardContext, DashboardFilter } from './types'
 export function useDashboard(): DashboardContext {
   const userRef = useCurrentUser()
   const { prompts, createPrompt, updatePrompt, deletePrompt, touchPrompt } = usePrompts()
-  const { folders, createFolder } = useFolders()
+  const { folders, createFolder, deleteFolder } = useFolders()
 
   const user = useDashboardUser(userRef)
 
@@ -36,10 +36,13 @@ export function useDashboard(): DashboardContext {
     folders,
     prompts,
     createFolder,
+    deleteFolder,
     updatePrompt,
     selectedId: selection.selectedId,
     editorFolderId: editor.editorFolderId,
     setFolderFilter: filters.setFolderFilter,
+    clearSelection: selection.clearSelection,
+    activeFolderId: filters.activeFolderId,
   })
 
   const layout = useDashboardLayout()

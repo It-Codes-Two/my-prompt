@@ -95,6 +95,8 @@ export interface DashboardFoldersContext {
   draggingPromptId: Ref<string | null>
   dropTargetFolderId: Ref<string | null>
   isDropTargetUncategorized: Ref<boolean>
+  deletingFolderId: Ref<string | null>
+  deleteFolderSuccess: Ref<boolean>
   startCreateFolder: () => void
   cancelCreateFolder: () => void
   submitCreateFolder: () => Promise<void>
@@ -105,6 +107,9 @@ export interface DashboardFoldersContext {
   onFolderDragLeave: () => void
   onPromptDrop: (folderId: string | null, event: DragEvent) => Promise<void>
   movePromptToFolder: (promptId: string, folderId: string | null) => Promise<void>
+  requestDeleteFolder: (folderId: string) => void
+  cancelDeleteFolder: () => void
+  confirmDeleteFolder: () => Promise<void>
 }
 
 export interface DashboardContext {

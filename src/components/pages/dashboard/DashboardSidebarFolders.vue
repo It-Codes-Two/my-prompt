@@ -56,32 +56,46 @@
       Drag here to remove from folder
     </div>
 
-    <button
+    <div
       v-for="folder in foldersList"
       :key="folder.id"
-      type="button"
-      :class="[
-        'w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] cursor-pointer transition-colors text-left',
-        !isCommunityRoute && activeFolderId === folder.id && !draggingPromptId
-          ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
-          : 'text-[var(--fg)] hover:bg-[var(--hover)]',
-        draggingPromptId && dropTargetFolderId === folder.id
-          ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-bg)]'
-          : '',
-      ]"
-      @click="selectFolder(folder.id)"
-      @dragover.prevent="folders.onFolderDragOver(folder.id)"
-      @dragleave="folders.onFolderDragLeave()"
-      @drop.prevent="folders.onPromptDrop(folder.id, $event)"
+      class="group relative"
     >
-      <Folder :size="18" class="shrink-0" />
-      <span class="truncate flex-1">{{ folder.name }}</span>
-      <span class="text-[11px] text-[var(--muted)] shrink-0">{{ folderPromptCounts[folder.id] ?? 0 }}</span>
-    </button>
+      <button
+        type="button"
+        :class="[
+          'w-full flex items-center gap-2.5 px-3 py-[7px] rounded-[var(--radius-sm)] text-[13px] cursor-pointer transition-colors text-left',
+          !isCommunityRoute && activeFolderId === folder.id && !draggingPromptId
+            ? 'bg-[var(--accent-bg)] text-[var(--accent)] font-medium'
+            : 'text-[var(--fg)] hover:bg-[var(--hover)]',
+          draggingPromptId && dropTargetFolderId === folder.id
+            ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-bg)]'
+            : '',
+        ]"
+        @click="selectFolder(folder.id)"
+        @dragover.prevent="folders.onFolderDragOver(folder.id)"
+        @dragleave="folders.onFolderDragLeave()"
+        @drop.prevent="folders.onPromptDrop(folder.id, $event)"
+      >
+        <FolderIcon :size="18" class="shrink-0" />
+        <span class="truncate flex-1">{{ folder.name }}</span>
+        <span class="text-[11px] text-[var(--muted)] shrink-0 group-hover:hidden">{{ folderPromptCounts[folder.id] ?? 0 }}</span>
+      </button>
+      <button
+        type="button"
+        class="absolute right-2 top-1/2 -translate-y-1/2 hidden group-hover:flex items-center justify-center w-6 h-6 rounded-[var(--radius-sm)] text-[var(--muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors cursor-pointer"
+        :aria-label="`Delete folder ${folder.name}`"
+        @click.stop="folders.requestDeleteFolder(folder.id)"
+      >
+        <Trash2 :size="13" />
+      </button>
+    </div>
 
     <p v-if="draggingPromptId && foldersList.length" class="px-3 py-2 text-[11px] text-[var(--muted)]">
       Drop on a folder to move the prompt
     </p>
+
+    <FolderDeleteModal />
   </div>
 </template>
 
@@ -89,7 +103,8 @@
 import { ref, watch, nextTick, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useCurrentUser } from 'vuefire'
-import { Folder, FolderPlus } from '@lucide/vue'
+import { Folder as FolderIcon, FolderPlus, Trash2 } from '@lucide/vue'
+import FolderDeleteModal from './FolderDeleteModal.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 import { isDashboardCommunityPath } from '@/composables/community/useCommunityRoutes'
 
