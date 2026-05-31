@@ -35,7 +35,8 @@ test.describe('Editor — opzioni prompt', () => {
     await page.getByRole('button', { name: 'Save' }).click()
     await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible()
 
-    await page.getByRole('button', { name: 'Prompt options' }).first().click()
+    const card = page.locator('[draggable="true"]').filter({ hasText: unique })
+    await card.getByRole('button', { name: 'Prompt options' }).click({ force: true })
     await page.getByRole('button', { name: 'Add to favorites' }).click()
 
     // Switch to Favorites filter and verify the prompt appears there
