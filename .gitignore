@@ -47,5 +47,9 @@ __screenshots__/
 *.pem
 *.crx
 
+# Playwright — report e artefatti generati dai test e2e
+playwright-report/
+test-results/
+
 # Graphify — file auto-generati, ricostruibili con `graphify update .`
 graphify-out/
