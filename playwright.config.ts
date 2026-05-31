@@ -30,7 +30,11 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm run emulators',
-      port: 8080, // Firestore emulator: pronto = porta in ascolto
+      // Readiness sulla porta Auth (9099): è quella che serve al global-setup
+      // per seminare l'utente. Agganciarla a 8080 (Firestore) rendeva possibile
+      // che un emulatore Firestore "zombie" residuo facesse credere a Playwright
+      // (reuseExistingServer) che la suite fosse già su, lasciando Auth spento.
+      port: 9099,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },
