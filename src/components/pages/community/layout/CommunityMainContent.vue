@@ -149,9 +149,9 @@
 import { computed } from "vue";
 import { Search, SearchX } from "@lucide/vue";
 import { useCurrentUser } from "vuefire";
-import CommunityPromptCard from "@/components/pages/community/CommunityPromptCard.vue";
-import CommunityEmptyState from "@/components/pages/community/CommunityEmptyState.vue";
-import CommunityCategorySection from "@/components/pages/community/CommunityCategorySection.vue";
+import CommunityPromptCard from "@/components/pages/community/prompt/CommunityPromptCard.vue";
+import CommunityEmptyState from "@/components/pages/community/layout/CommunityEmptyState.vue";
+import CommunityCategorySection from "@/components/pages/community/layout/CommunityCategorySection.vue";
 import { useCommunityContext } from "@/composables/community/useCommunityContext";
 import { useCommunityRoutes } from "@/composables/community/useCommunityRoutes";
 

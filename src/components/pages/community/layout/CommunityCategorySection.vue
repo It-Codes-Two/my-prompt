@@ -26,7 +26,7 @@ import type { PublicPromptWithId } from '@/composables/community/usePublicPrompt
 import type { CommunityCategory } from '@/constants/communityCategories'
 import { promptMatchesCategory } from '@/constants/communityCategories'
 import { useCommunityRoutes } from '@/composables/community/useCommunityRoutes'
-import CommunityPromptCard from '@/components/pages/community/CommunityPromptCard.vue'
+import CommunityPromptCard from '@/components/pages/community/prompt/CommunityPromptCard.vue'
 
 const props = defineProps<{
   category: CommunityCategory & { count: number }

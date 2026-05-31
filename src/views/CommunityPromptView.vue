@@ -7,6 +7,6 @@
 </template>
 
 <script setup lang="ts">
-import CommunityLayout from '@/components/pages/community/CommunityLayout.vue'
-import CommunityPromptDetailContent from '@/components/pages/community/CommunityPromptDetailContent.vue'
+import CommunityLayout from '@/components/pages/community/layout/CommunityLayout.vue'
+import CommunityPromptDetailContent from '@/components/pages/community/prompt/CommunityPromptDetailContent.vue'
 </script>

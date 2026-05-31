@@ -45,7 +45,7 @@ import DashboardSidebarFolders from './DashboardSidebarFolders.vue'
 import DashboardSidebarLibrary from './DashboardSidebarLibrary.vue'
 import DashboardSidebarFooter from './DashboardSidebarFooter.vue'
 import DashboardSidebarAuthBanner from './DashboardSidebarAuthBanner.vue'
-import CommunitySidebarExplore from '@/components/pages/community/CommunitySidebarExplore.vue'
+import CommunitySidebarExplore from '@/components/pages/community/sidebar/CommunitySidebarExplore.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { layout } = useDashboardContext()

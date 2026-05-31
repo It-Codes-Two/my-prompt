@@ -22,7 +22,7 @@ import DashboardTopbar from '@/components/pages/DashboardTopbar.vue'
 import DashboardPromptList from '@/components/pages/DashboardPromptList.vue'
 import DashboardWelcome from '@/components/pages/DashboardWelcome.vue'
 import DashboardEmptyEditor from '@/components/pages/DashboardEmptyEditor.vue'
-import PromptEditor from '@/components/pages/dashboard/PromptEditor.vue'
+import PromptEditor from '@/components/pages/dashboard/editor/PromptEditor.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 defineProps<{

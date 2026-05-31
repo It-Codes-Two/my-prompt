@@ -11,8 +11,8 @@
 </template>
 
 <script setup lang="ts">
-import CommunitySidebar from '@/components/pages/community/CommunitySidebar.vue'
-import CommunityTopbar from '@/components/pages/community/CommunityTopbar.vue'
+import CommunitySidebar from '@/components/pages/community/sidebar/CommunitySidebar.vue'
+import CommunityTopbar from '@/components/pages/community/layout/CommunityTopbar.vue'
 import { provideCommunity } from '@/composables/community/useCommunityContext'
 
 provideCommunity()
