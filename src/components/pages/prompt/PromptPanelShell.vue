@@ -34,7 +34,7 @@
         <div class="flex-1 min-h-0 overflow-y-auto p-3">
           <slot name="variables" />
         </div>
-        <div v-if="$slots.preview" class="shrink-0 border-t border-[var(--border)] p-3 max-h-[140px] overflow-y-auto bg-[var(--bg)]">
+        <div v-if="$slots.preview" class="hidden lg:block shrink-0 border-t border-[var(--border)] p-3 max-h-[140px] overflow-y-auto bg-[var(--bg)]">
           <div class="text-[10px] font-medium text-[var(--muted)] uppercase tracking-wider mb-1.5">Preview</div>
           <slot name="preview" />
         </div>
