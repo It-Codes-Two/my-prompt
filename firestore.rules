@@ -83,7 +83,12 @@ service cloud.firestore {
                && request.resource.data.copyCount >= resource.data.copyCount;
       }
 
-      allow read: if resource.data.status == 'published' || isAuthor();
+      // resource == null → consente il get di uno slug inesistente (ritorna "non
+      // esiste"): serve a findFreeSlug() in fase di pubblicazione. Senza, getDoc su
+      // slug libero verrebbe negato e la pubblicazione fallirebbe.
+      allow read: if resource == null
+                  || resource.data.status == 'published'
+                  || isAuthor();
       allow create: if isSignedIn() && validPublic(request.resource.data);
       allow update: if (isAuthor()
                         && request.resource.data.authorId == resource.data.authorId

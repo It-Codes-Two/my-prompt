@@ -136,6 +136,10 @@ describe('publicPrompts/{slug}', () => {
     await assertSucceeds(getDoc(doc(db(), 'publicPrompts/my-slug')))
   })
 
+  it('get of a non-existent slug is allowed (needed by findFreeSlug)', async () => {
+    await assertSucceeds(getDoc(doc(db(ALICE), 'publicPrompts/does-not-exist')))
+  })
+
   it('non-author cannot read a draft', async () => {
     await seed('publicPrompts/my-slug', publicPromptDoc({ status: 'draft' }))
     await assertFails(getDoc(doc(db(BOB), 'publicPrompts/my-slug')))

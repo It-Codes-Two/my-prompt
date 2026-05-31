@@ -19,6 +19,10 @@
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
     "types": ["node"],
 
+    // e2e/ contiene callback eseguite NEL browser (page.evaluate / waitForFunction)
+    // che usano `document`, `HTMLElement`, ecc. → serve la lib DOM oltre a ESNext.
+    "lib": ["ESNext", "DOM"],
+
     // Disable emitting output during `vue-tsc --build`, which is used for type-checking only.
     "noEmit": true,
 
