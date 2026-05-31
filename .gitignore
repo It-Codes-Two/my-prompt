@@ -42,3 +42,6 @@ __screenshots__/
 
 # Test credentials
 .env.test.local
+
+# Graphify — file auto-generati, ricostruibili con `graphify update .`
+graphify-out/
