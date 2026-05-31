@@ -2,8 +2,7 @@ import { computed } from 'vue'
 import { useDocument, useCurrentUser } from 'vuefire'
 import { doc, updateDoc, setDoc, deleteField } from 'firebase/firestore'
 import { updateProfile, deleteUser } from 'firebase/auth'
-import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
-import { db, auth, storage } from '@/config/firebase'
+import { db, auth } from '@/config/firebase'
 import type { User } from '@/types'
 
 export function useUserProfile() {
@@ -30,17 +29,6 @@ export function useUserProfile() {
     await updateDoc(doc(db, 'users', user.value.uid), dotted)
   }
 
-  async function uploadProfilePhoto(file: File): Promise<string> {
-    if (!user.value) throw new Error('Not authenticated')
-    const ref = storageRef(storage, `avatars/${user.value.uid}`)
-    await uploadBytes(ref, file)
-    const url = await getDownloadURL(ref)
-    await updateProfile(user.value, { photoURL: url })
-    await updateDoc(doc(db, 'users', user.value.uid), { photoURL: url })
-    await user.value.reload()
-    return url
-  }
-
   async function saveAiProvider(id: string, apiKey: string) {
     if (!user.value) return
     await setDoc(doc(db, 'users', user.value.uid), { aiProvider: { id, apiKey: apiKey.trim() } }, { merge: true })
@@ -56,5 +44,5 @@ export function useUserProfile() {
     await deleteUser(auth.currentUser)
   }
 
-  return { profile, saveProfile, savePreferences, uploadProfilePhoto, deleteAccount, saveAiProvider, clearAiProvider }
+  return { profile, saveProfile, savePreferences, deleteAccount, saveAiProvider, clearAiProvider }
 }

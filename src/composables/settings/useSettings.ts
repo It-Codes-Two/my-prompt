@@ -6,7 +6,7 @@ import { useAuth } from '@/composables/auth/useAuth'
 
 export function useSettings() {
   const user = useCurrentUser()
-  const { profile, saveProfile, savePreferences, uploadProfilePhoto, deleteAccount } = useUserProfile()
+  const { profile, saveProfile, savePreferences, deleteAccount } = useUserProfile()
   const { isDark, toggleTheme, setAccent, currentAccent } = useTheme()
   const { logout } = useAuth()
 
@@ -17,7 +17,6 @@ export function useSettings() {
   const notifSounds = ref(true)
   const saving = ref(false)
   const saveSuccess = ref(false)
-  const photoUploading = ref(false)
   const initialized = ref(false)
   const isDirty = ref(false)
 
@@ -71,15 +70,6 @@ export function useSettings() {
     }
   }
 
-  async function uploadPhoto(file: File) {
-    photoUploading.value = true
-    try {
-      await uploadProfilePhoto(file)
-    } finally {
-      photoUploading.value = false
-    }
-  }
-
   return {
     profile,
     name,
@@ -89,7 +79,6 @@ export function useSettings() {
     notifSounds,
     saving,
     saveSuccess,
-    photoUploading,
     isDirty,
     initials,
     isDark,
@@ -98,7 +87,6 @@ export function useSettings() {
     currentAccent,
     ACCENT_COLORS,
     save,
-    uploadPhoto,
     deleteAccount,
     logout,
   }

@@ -22,8 +22,6 @@ export interface SettingsContext {
   currentAccent: () => string
   ACCENT_COLORS: string[]
   save: () => Promise<void>
-  uploadPhoto: (file: File) => Promise<void>
-  photoUploading: Ref<boolean>
   deleteAccount: () => Promise<void>
   logout: () => Promise<void>
 }
