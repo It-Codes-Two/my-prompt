@@ -135,5 +135,6 @@ export async function editPromptWithAI(
   }
 
   const baseUrl = PROVIDER_BASE_URLS[providerId]
+  if (!baseUrl) throw new Error(`Unknown provider: ${providerId}`)
   return callOpenAICompatible(baseUrl, provider.model, apiKey, promptContent, instruction)
 }

@@ -1,0 +1,105 @@
+rules_version = '2';
+
+// MyPrompt — Firestore Security Rules
+// Modello: ogni utente accede solo ai propri dati (owner-scoped).
+// I publicPrompts pubblicati sono leggibili da tutti; i contatori fork/copy
+// possono essere incrementati da qualunque utente autenticato (MVP — vedi nota).
+// Deploy: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // --- users/{uid} -------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 320;
+      // l'uid del documento non può cambiare (è il path), quindi basta isOwner
+      allow update: if isOwner(uid);
+      allow delete: if isOwner(uid);
+    }
+
+    // --- folders/{folderId} ------------------------------------------------
+    match /folders/{folderId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid;
+      // userId immutabile: non si può "regalare" o rubare una cartella
+      allow update: if isSignedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == resource.data.userId;
+    }
+
+    // --- prompts/{promptId} ------------------------------------------------
+    match /prompts/{promptId} {
+      function validPromptContent(d) {
+        return d.content is string && d.content.size() <= 20000
+               && d.title is string && d.title.size() <= 500;
+      }
+
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && validPromptContent(request.resource.data);
+      allow update: if isSignedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == resource.data.userId
+                    && validPromptContent(request.resource.data);
+    }
+
+    // --- publicPrompts/{slug} ---------------------------------------------
+    match /publicPrompts/{slug} {
+      function isAuthor() {
+        return isSignedIn() && resource.data.authorId == request.auth.uid;
+      }
+
+      function validPublic(d) {
+        return d.authorId == request.auth.uid
+               && d.title is string && d.title.size() <= 500
+               && d.content is string && d.content.size() <= 20000
+               && d.description is string && d.description.size() <= 4000
+               && d.status in ['published', 'draft'];
+      }
+
+      // Qualunque utente autenticato può incrementare SOLO i contatori
+      // (fork/copy) su un prompt pubblicato, senza poter decrementare né
+      // toccare altri campi. MVP: per impedire valori arbitrari, migrare a
+      // una Cloud Function con increment lato server.
+      function isCounterOnlyUpdate() {
+        return isSignedIn()
+               && resource.data.status == 'published'
+               && request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['forkCount', 'copyCount', 'updatedAt'])
+               && request.resource.data.authorId == resource.data.authorId
+               && request.resource.data.forkCount >= resource.data.forkCount
+               && request.resource.data.copyCount >= resource.data.copyCount;
+      }
+
+      // resource == null → consente il get di uno slug inesistente (ritorna "non
+      // esiste"): serve a findFreeSlug() in fase di pubblicazione. Senza, getDoc su
+      // slug libero verrebbe negato e la pubblicazione fallirebbe.
+      allow read: if resource == null
+                  || resource.data.status == 'published'
+                  || isAuthor();
+      allow create: if isSignedIn() && validPublic(request.resource.data);
+      allow update: if (isAuthor()
+                        && request.resource.data.authorId == resource.data.authorId
+                        && validPublic(request.resource.data))
+                    || isCounterOnlyUpdate();
+      allow delete: if isAuthor();
+    }
+
+    // --- default deny ------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

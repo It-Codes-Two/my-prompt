@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app"
-import { collection, doc, getFirestore } from "firebase/firestore"
-import { getAuth } from "firebase/auth"
-import { getStorage } from "firebase/storage"
+import { collection, doc, getFirestore, connectFirestoreEmulator } from "firebase/firestore"
+import { getAuth, connectAuthEmulator } from "firebase/auth"
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_API_KEY,
@@ -15,7 +14,17 @@ const firebaseConfig = {
 export const firebaseApp = initializeApp(firebaseConfig)
 export const db = getFirestore(firebaseApp)
 export const auth = getAuth(firebaseApp)
-export const storage = getStorage(firebaseApp)
+
+// In locale ci si connette al Firebase Local Emulator Suite invece che a
+// produzione (vedi firebase.json → emulators, e `npm run emulators`).
+// Attivato dal flag VITE_USE_EMULATORS, impostato a true in .env.development.
+// I build di produzione NON hanno il flag → usano sempre il Firebase reale.
+if (import.meta.env.VITE_USE_EMULATORS === 'true') {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+    connectFirestoreEmulator(db, '127.0.0.1', 8080)
+    // eslint-disable-next-line no-console
+    console.info('[firebase] Connesso agli emulatori locali (auth:9099, firestore:8080)')
+}
 
 export const usersRef = () => collection(db, 'users')
 export const userRef = (uid: string) => doc(db, 'users', uid)

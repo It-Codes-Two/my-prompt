@@ -23,11 +23,22 @@ Leggi solo la sezione del progetto su cui stai lavorando.
 
 **Database schema:** `.claude/skills/db.md` — leggilo prima di scrivere query o composables che accedono a Firestore
 
+**Dev locale = emulatori (NON produzione):** `npm run dev` gira in mode `development`, che carica `.env.development` (`VITE_USE_EMULATORS=true`, config demo) → `src/config/firebase.ts` si connette al **Firebase Local Emulator Suite**, non al progetto reale. Workflow:
+1. terminale A: `npm run emulators` (Auth 9099 · Firestore 8080 · UI su 127.0.0.1:4000)
+2. terminale B: `npm run dev`
+Gli emulatori partono vuoti: crea utente/dati dalla Emulator UI. I build di produzione (`vite build`, mode `production`) **non** hanno il flag e usano il Firebase reale da `.env` (gitignored).
+
+**Security rules:** `firestore.rules` (wiring in `firebase.json`). Sono la **fonte di verità** versionata, non più la Console. Ogni nuova collezione o nuovo campo deve avere la sua regola owner-scoped qui. Dopo averle modificate:
+- testa: `npm run test:rules` (richiede Java/JRE — usa l'emulatore Firestore; test in `test/rules/`)
+- deploya: `firebase deploy --only firestore:rules`
+> Nota: Storage non è usato (niente upload). Se in futuro lo riattivi, ripristina `storage.rules` + il blocco `storage` in `firebase.json`.
+
 **Architettura / dipendenze:** `graphify-out/GRAPH_REPORT.md` — leggilo prima di rispondere a domande su struttura e dipendenze
 
 **Test:**
 - Unit: `npm run test:run` (Vitest · `src/**/*.test.ts`)
 - E2E: `npm run test:e2e` (Playwright · `e2e/*.spec.ts` · `e2e/extension/*.spec.ts`)
+- Security rules: `npm run test:rules` (Vitest + emulatori · `test/rules/`)
 - Tutto: `npm run test:all`
 - Dopo ogni modifica al codice, esegui `npm run test:all` e correggi eventuali fallimenti prima di considerare il task completo
 
