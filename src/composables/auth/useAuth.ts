@@ -40,6 +40,7 @@ export function useAuth() {
         createdAt: serverTimestamp(),
         lastLogin: serverTimestamp(),
         preferences: {},
+        plan: 'free',
       })
     } catch (err) {
       error.value = mapAuthError((err as AuthError).code)

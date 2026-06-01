@@ -1,4 +1,4 @@
-import { ref, type Ref } from 'vue'
+import { ref, type Ref, type ComputedRef } from 'vue'
 import { getPromptIdFromDragEvent } from '@/composables/ui/usePromptDrag'
 import type { Folder, Prompt } from '@/types'
 import type { DashboardFoldersContext } from './types'
@@ -14,6 +14,7 @@ interface FolderManagerDeps {
   setFolderFilter: (folderId: string) => void
   clearSelection: () => void
   activeFolderId: Ref<string | null>
+  canCreateFolder: ComputedRef<boolean>
 }
 
 export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersContext {
@@ -24,6 +25,7 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
   const isDropTargetUncategorized = ref(false)
   const deletingFolderId = ref<string | null>(null)
   const deleteFolderSuccess = ref(false)
+  const showUpgradeModal = ref(false)
 
   function startCreateFolder() {
     isCreatingFolder.value = true
@@ -38,6 +40,11 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
   async function submitCreateFolder() {
     const name = newFolderName.value.trim()
     if (!name) return
+    if (!deps.canCreateFolder.value) {
+      showUpgradeModal.value = true
+      cancelCreateFolder()
+      return
+    }
     const id = await deps.createFolder(name)
     cancelCreateFolder()
     deps.setFolderFilter(id)
@@ -112,6 +119,7 @@ export function useFolderManager(deps: FolderManagerDeps): DashboardFoldersConte
     folders: deps.folders,
     isCreatingFolder,
     newFolderName,
+    showUpgradeModal,
     draggingPromptId,
     dropTargetFolderId,
     isDropTargetUncategorized,

@@ -1,7 +1,7 @@
-import { User, Palette, Plug, Shield } from '@lucide/vue'
+import { User, Palette, Plug, Shield, CreditCard } from '@lucide/vue'
 import type { LucideIcon } from '@lucide/vue'
 
-export type SettingsSection = 'profile' | 'appearance' | 'integrations' | 'account'
+export type SettingsSection = 'profile' | 'appearance' | 'integrations' | 'subscription' | 'account'
 
 export interface SettingsNavItem {
   id: SettingsSection
@@ -34,6 +34,12 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
     ],
   },
   {
+    label: 'Billing',
+    items: [
+      { id: 'subscription', label: 'Subscription', icon: CreditCard },
+    ],
+  },
+  {
     label: 'Security',
     items: [
       { id: 'account', label: 'Account', icon: Shield },
@@ -53,6 +59,10 @@ export const SETTINGS_SECTION_LABELS: Record<SettingsSection, { title: string; d
   integrations: {
     title: 'Integrations',
     description: 'Browser extension and AI providers.',
+  },
+  subscription: {
+    title: 'Subscription',
+    description: 'Your current plan and available features.',
   },
   account: {
     title: 'Account',

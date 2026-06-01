@@ -53,6 +53,7 @@ export interface DashboardFeedback {
 }
 
 export interface DashboardEditorContext {
+  showUpgradeModal: Ref<boolean>
   editorTitle: Ref<string>
   editorContent: Ref<string>
   editorTags: Ref<string[]>
@@ -89,6 +90,7 @@ export interface DashboardEditorContext {
 }
 
 export interface DashboardFoldersContext {
+  showUpgradeModal: Ref<boolean>
   folders: Ref<(Folder & { id: string })[] | null | undefined>
   isCreatingFolder: Ref<boolean>
   newFolderName: Ref<string>

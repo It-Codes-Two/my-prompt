@@ -5,7 +5,11 @@
     </div>
     <div class="flex-1 min-w-0">
       <div class="text-[13px] font-medium truncate">{{ displayName }}</div>
-      <div class="text-[11px] text-[var(--muted)] truncate">{{ email }}</div>
+      <span
+        class="inline-block mt-0.5 text-[10px] font-semibold px-1.5 py-px rounded-full"
+        :class="isPro ? 'text-white' : 'text-(--muted) bg-(--hover)'"
+        :style="isPro ? 'background: var(--accent)' : ''"
+      >{{ isPro ? 'Pro' : 'Free' }}</span>
     </div>
     <button
       type="button"
@@ -30,9 +34,11 @@ import { computed } from 'vue'
 import { Moon, Settings, Sun } from '@lucide/vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 import { useTheme } from '@/composables/ui/useTheme'
+import { usePlan } from '@/composables/usePlan'
 
 const { user } = useDashboardContext()
 const { isDark, toggleTheme } = useTheme()
+const { isPro } = usePlan()
 
 const userInitials = user.userInitials
 const displayName = computed(() => user.user.value?.displayName ?? '')

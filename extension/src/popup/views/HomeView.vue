@@ -5,6 +5,10 @@
     >
       <span class="text-[14px] font-semibold text-ext-fg">MyPrompt</span>
       <div class="flex items-center gap-2">
+        <span
+          class="text-[10px] font-semibold px-1.5 py-px rounded-full shrink-0"
+          :class="plan === 'pro' ? 'text-white bg-(--ext-accent)' : 'text-ext-muted bg-ext-hover'"
+        >{{ plan === 'pro' ? 'Pro' : 'Free' }}</span>
         <span class="text-[12px] text-ext-muted max-w-30 truncate">
           {{ currentUser?.displayName || currentUser?.email }}
         </span>
@@ -84,11 +88,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { Save, FolderOpen, LogOut } from "@lucide/vue";
 import { usePopupNavigation } from "../composables/usePopupNavigation";
 import { currentUser, logout } from "../composables/useExtensionAuth";
 import { getTextFromActiveTab } from "../composables/useContentScript";
+import { getUserPlan } from "../composables/useExtensionFirestore";
 
 defineProps<{
   hasCurrentText: boolean;
@@ -96,6 +101,12 @@ defineProps<{
 
 const { push, reset } = usePopupNavigation();
 const showConfirm = ref(false);
+const plan = ref<'free' | 'pro'>('free');
+
+onMounted(async () => {
+  const uid = currentUser.value?.uid;
+  if (uid) plan.value = await getUserPlan(uid);
+});
 
 async function handleSave() {
   const result = await getTextFromActiveTab();

@@ -2,6 +2,7 @@ import { initializeApp } from "firebase/app"
 import { collection, doc, getFirestore } from "firebase/firestore"
 import { getAuth } from "firebase/auth"
 import { getStorage } from "firebase/storage"
+import { getFunctions } from "firebase/functions"
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_API_KEY,
@@ -16,6 +17,7 @@ export const firebaseApp = initializeApp(firebaseConfig)
 export const db = getFirestore(firebaseApp)
 export const auth = getAuth(firebaseApp)
 export const storage = getStorage(firebaseApp)
+export const functions = getFunctions(firebaseApp, 'europe-west1')
 
 export const usersRef = () => collection(db, 'users')
 export const userRef = (uid: string) => doc(db, 'users', uid)

@@ -2,6 +2,7 @@
   <SettingsProfilePanel v-if="activeSection === 'profile'" />
   <SettingsAppearancePanel v-else-if="activeSection === 'appearance'" />
   <SettingsIntegrationsPanel v-else-if="activeSection === 'integrations'" />
+  <SettingsSubscriptionPanel v-else-if="activeSection === 'subscription'" />
   <SettingsAccountPanel v-else-if="activeSection === 'account'" @delete-account="$emit('delete-account')" />
 </template>
 
@@ -9,6 +10,7 @@
 import SettingsProfilePanel from './SettingsProfilePanel.vue'
 import SettingsAppearancePanel from './SettingsAppearancePanel.vue'
 import SettingsIntegrationsPanel from './SettingsIntegrationsPanel.vue'
+import SettingsSubscriptionPanel from './SettingsSubscriptionPanel.vue'
 import SettingsAccountPanel from './SettingsAccountPanel.vue'
 import { useSettingsContext } from '@/composables/settings/useSettingsContext'
 
