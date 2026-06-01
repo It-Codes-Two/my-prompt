@@ -53,6 +53,7 @@ export interface DashboardFeedback {
 }
 
 export interface DashboardEditorContext {
+  showUpgradeModal: Ref<boolean>
   editorTitle: Ref<string>
   editorContent: Ref<string>
   editorTags: Ref<string[]>
@@ -89,12 +90,15 @@ export interface DashboardEditorContext {
 }
 
 export interface DashboardFoldersContext {
+  showUpgradeModal: Ref<boolean>
   folders: Ref<(Folder & { id: string })[] | null | undefined>
   isCreatingFolder: Ref<boolean>
   newFolderName: Ref<string>
   draggingPromptId: Ref<string | null>
   dropTargetFolderId: Ref<string | null>
   isDropTargetUncategorized: Ref<boolean>
+  deletingFolderId: Ref<string | null>
+  deleteFolderSuccess: Ref<boolean>
   startCreateFolder: () => void
   cancelCreateFolder: () => void
   submitCreateFolder: () => Promise<void>
@@ -105,6 +109,9 @@ export interface DashboardFoldersContext {
   onFolderDragLeave: () => void
   onPromptDrop: (folderId: string | null, event: DragEvent) => Promise<void>
   movePromptToFolder: (promptId: string, folderId: string | null) => Promise<void>
+  requestDeleteFolder: (folderId: string) => void
+  cancelDeleteFolder: () => void
+  confirmDeleteFolder: () => Promise<void>
 }
 
 export interface DashboardContext {

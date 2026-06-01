@@ -7,6 +7,6 @@
 </template>
 
 <script setup lang="ts">
-import CommunityLayout from '@/components/pages/community/CommunityLayout.vue'
-import CommunityMainContent from '@/components/pages/community/CommunityMainContent.vue'
+import CommunityLayout from '@/components/pages/community/layout/CommunityLayout.vue'
+import CommunityMainContent from '@/components/pages/community/layout/CommunityMainContent.vue'
 </script>

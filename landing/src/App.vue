@@ -6,6 +6,7 @@
       <HeroSection :intro-done="heroDone" />
       <FeaturesSection />
       <ProductsSection />
+      <PricingSection />
       <CommunitySection />
     </main>
     <FooterSection />
@@ -18,6 +19,7 @@ import IntroScreen from './components/IntroScreen.vue'
 import LandingHeader from './components/LandingHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import FeaturesSection from './components/FeaturesSection.vue'
+import PricingSection from './components/PricingSection.vue'
 import ProductsSection from './components/ProductsSection.vue'
 import CommunitySection from './components/CommunitySection.vue'
 import FooterSection from './components/FooterSection.vue'

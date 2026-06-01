@@ -40,9 +40,9 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { FileQuestion } from '@lucide/vue'
-import CommunityPromptPanel from '@/components/pages/community/CommunityPromptPanel.vue'
-import CommunityEmptyState from '@/components/pages/community/CommunityEmptyState.vue'
-import CommunitySaveAuthModal from '@/components/pages/community/CommunitySaveAuthModal.vue'
+import CommunityPromptPanel from '@/components/pages/community/prompt/CommunityPromptPanel.vue'
+import CommunityEmptyState from '@/components/pages/community/layout/CommunityEmptyState.vue'
+import CommunitySaveAuthModal from '@/components/pages/community/prompt/CommunitySaveAuthModal.vue'
 import { useCommunityPromptDetail } from '@/composables/community/useCommunityPromptDetail'
 
 const route = useRoute()

@@ -1,6 +1,8 @@
 import { initializeApp } from "firebase/app"
 import { collection, doc, getFirestore, connectFirestoreEmulator } from "firebase/firestore"
 import { getAuth, connectAuthEmulator } from "firebase/auth"
+import { getStorage } from "firebase/storage"
+import { getFunctions } from "firebase/functions"
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_API_KEY,
@@ -25,6 +27,8 @@ if (import.meta.env.VITE_USE_EMULATORS === 'true') {
     // eslint-disable-next-line no-console
     console.info('[firebase] Connesso agli emulatori locali (auth:9099, firestore:8080)')
 }
+export const storage = getStorage(firebaseApp)
+export const functions = getFunctions(firebaseApp, 'europe-west1')
 
 export const usersRef = () => collection(db, 'users')
 export const userRef = (uid: string) => doc(db, 'users', uid)

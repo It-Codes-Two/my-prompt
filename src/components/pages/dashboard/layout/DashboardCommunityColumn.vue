@@ -12,9 +12,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import CommunityTopbar from '@/components/pages/community/CommunityTopbar.vue'
-import CommunityMainContent from '@/components/pages/community/CommunityMainContent.vue'
-import CommunityPromptDetailContent from '@/components/pages/community/CommunityPromptDetailContent.vue'
+import CommunityTopbar from '@/components/pages/community/layout/CommunityTopbar.vue'
+import CommunityMainContent from '@/components/pages/community/layout/CommunityMainContent.vue'
+import CommunityPromptDetailContent from '@/components/pages/community/prompt/CommunityPromptDetailContent.vue'
 
 const route = useRoute()
 
