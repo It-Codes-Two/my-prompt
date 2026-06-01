@@ -30,6 +30,11 @@
           class="hover:text-white transition-colors"
           >Terms</a
         >
+        <a
+          href="mailto:support@myprompt.app"
+          class="hover:text-white transition-colors"
+          >Support</a
+        >
       </nav>
 
       <p class="text-sm" style="color: var(--muted)">© 2026 MyPrompt</p>

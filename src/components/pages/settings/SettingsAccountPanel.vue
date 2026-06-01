@@ -20,6 +20,15 @@
       </button>
     </SettingsRow>
 
+    <SettingsRow label="Support" description="Need help? Contact us at support@myprompt.app">
+      <a
+        href="mailto:support@myprompt.app"
+        class="px-3 py-1.5 text-[12px] rounded-sm border border-(--border) text-(--fg) hover:bg-(--hover) transition-colors cursor-pointer"
+      >
+        Contact
+      </a>
+    </SettingsRow>
+
     <SettingsRow label="Delete account" description="Permanently delete your account and all data">
       <button
         type="button"

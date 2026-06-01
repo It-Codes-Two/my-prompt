@@ -63,6 +63,8 @@ export function useAuth() {
 
   async function logout() {
     await signOut(auth)
+    localStorage.removeItem('mp-theme')
+    localStorage.removeItem('mp-accent')
   }
 
   return { login, register, sendPasswordReset, logout, loading, error }

@@ -23,7 +23,7 @@ export const auth = getAuth(firebaseApp)
 // I build di produzione NON hanno il flag → usano sempre il Firebase reale.
 if (import.meta.env.VITE_USE_EMULATORS === 'true') {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
-    connectFirestoreEmulator(db, '127.0.0.1', 8080)
+    connectFirestoreEmulator(db, '127.0.0.1', 8081)
     // eslint-disable-next-line no-console
     console.info('[firebase] Connesso agli emulatori locali (auth:9099, firestore:8080)')
 }
