@@ -72,8 +72,8 @@ Gli emulatori partono vuoti: crea utente/dati dalla Emulator UI. I build di prod
 **Build:** `cd landing && npm run dev` (sviluppo) · `npm run build` → `landing/dist/`.
 
 **Domini (architettura di produzione):**
-- Landing (marketing) = dominio **radice** `https://myprompt.app`
-- Web app = sottodominio `https://app.myprompt.app` (origin canonico per la SEO dei prompt pubblici — vedi `shared/seo.ts`, `SITE_ORIGIN`)
+- Landing (marketing) = dominio **radice** `https://myprompt.dev`
+- Web app = sottodominio `https://app.myprompt.dev` (origin canonico per la SEO dei prompt pubblici — vedi `shared/seo.ts`, `SITE_ORIGIN`)
 - La landing linka l'app (`/register`, `/community`, `/privacy`, `/terms`); le route `/privacy` e `/terms` vanno ancora create nell'app.
 
 ---

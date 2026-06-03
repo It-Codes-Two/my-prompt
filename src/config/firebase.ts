@@ -3,6 +3,7 @@ import { collection, doc, getFirestore, connectFirestoreEmulator } from "firebas
 import { getAuth, connectAuthEmulator } from "firebase/auth"
 import { getStorage } from "firebase/storage"
 import { getFunctions } from "firebase/functions"
+import { getAnalytics, isSupported } from "firebase/analytics"
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_API_KEY,
@@ -11,6 +12,7 @@ const firebaseConfig = {
     storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
     messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
     appId: import.meta.env.VITE_APP_ID,
+    measurementId: 'G-30S7VC7QRK',
 }
 
 export const firebaseApp = initializeApp(firebaseConfig)
@@ -29,6 +31,10 @@ if (import.meta.env.VITE_USE_EMULATORS === 'true') {
 }
 export const storage = getStorage(firebaseApp)
 export const functions = getFunctions(firebaseApp, 'europe-west1')
+
+if (import.meta.env.VITE_USE_EMULATORS !== 'true') {
+    isSupported().then(supported => { if (supported) getAnalytics(firebaseApp) })
+}
 
 export const usersRef = () => collection(db, 'users')
 export const userRef = (uid: string) => doc(db, 'users', uid)
