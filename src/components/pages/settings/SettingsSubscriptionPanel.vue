@@ -31,6 +31,30 @@
         </span>
       </SettingsRow>
     </div>
+
+    <div class="mt-6">
+      <div
+        class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-(--radius) border"
+        style="border-color: var(--border)"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-lg shrink-0">☕</span>
+          <div>
+            <p class="text-[13px] font-medium text-(--fg)">Support MyPrompt</p>
+            <p class="text-[12px] mt-0.5 text-(--muted)">MyPrompt is free and independent. If it saves you time, consider buying us a coffee.</p>
+          </div>
+        </div>
+        <a
+          href="https://paypal.me/myprompt"
+          target="_blank"
+          rel="noopener"
+          class="text-[12px] font-medium px-3 py-1.5 rounded-sm border transition-colors hover:bg-(--hover) shrink-0 whitespace-nowrap text-(--fg-secondary)"
+          style="border-color: var(--border)"
+        >
+          Donate →
+        </a>
+      </div>
+    </div>
   </div>
 </template>
 

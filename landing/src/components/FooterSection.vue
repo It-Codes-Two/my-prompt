@@ -1,7 +1,33 @@
 <template>
-  <footer class="py-12 px-6 border-t" style="border-color: var(--border)">
+  <footer class="px-6 border-t" style="border-color: var(--border)">
+
+    <!-- Support box -->
+    <div class="max-w-6xl mx-auto pt-10 pb-6">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between gap-4 px-6 py-5 rounded-xl border"
+        style="background: var(--surface); border-color: var(--border)"
+      >
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <span class="text-xl shrink-0">☕</span>
+          <div>
+            <p class="text-sm font-medium" style="color: var(--fg)">MyPrompt is free and independent.</p>
+            <p class="text-xs mt-0.5" style="color: var(--fg-secondary)">If it saves you time, consider supporting the project.</p>
+          </div>
+        </div>
+        <a
+          href="https://paypal.me/myprompt"
+          target="_blank"
+          rel="noopener"
+          class="text-sm font-medium px-4 py-2 rounded-lg border transition-colors hover:border-white/30 shrink-0 whitespace-nowrap"
+          style="border-color: var(--border); color: var(--fg-secondary)"
+        >
+          Support the project →
+        </a>
+      </div>
+    </div>
+
     <div
-      class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6"
+      class="max-w-6xl mx-auto py-8 flex flex-col md:flex-row items-center justify-between gap-6"
     >
       <a href="#" class="flex items-center">
         <img src="/logo.png" alt="MyPrompt" class="h-7 w-auto" />

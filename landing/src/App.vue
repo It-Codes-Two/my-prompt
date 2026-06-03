@@ -7,7 +7,6 @@
       <ExtensionSection />
       <FeaturesSection />
       <ProductsSection />
-      <PricingSection />
       <CommunitySection />
     </main>
     <FooterSection />
@@ -22,7 +21,6 @@ import LandingHeader from './components/LandingHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import ExtensionSection from './components/ExtensionSection.vue'
 import FeaturesSection from './components/FeaturesSection.vue'
-import PricingSection from './components/PricingSection.vue'
 import ProductsSection from './components/ProductsSection.vue'
 import CommunitySection from './components/CommunitySection.vue'
 import FooterSection from './components/FooterSection.vue'

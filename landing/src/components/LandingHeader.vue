@@ -19,9 +19,6 @@
         <a href="#features" class="hover:text-white transition-colors"
           >Features</a
         >
-        <a href="#pricing" class="hover:text-white transition-colors"
-          >Pricing</a
-        >
         <a href="#products" class="hover:text-white transition-colors"
           >Products</a
         >

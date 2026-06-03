@@ -11,11 +11,18 @@
           Community
         </span>
         <h2 class="text-3xl md:text-4xl font-bold mb-5 tracking-tight" style="color: var(--fg)">
-          A community built into your workflow
+          Discover prompts that already work.<br class="hidden md:block" /> Share yours with the world.
         </h2>
-        <p class="text-lg max-w-xl mx-auto" style="color: var(--fg-secondary)">
-          No separate platform to visit. Browse, fork, and save prompts to your private library — all in one place.
+        <p class="text-lg max-w-xl mx-auto mb-6" style="color: var(--fg-secondary)">
+          Not a separate forum — the community lives inside your library. Browse, fork, and save prompts directly into your private collection, then use them instantly via the extension.
         </p>
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full"
+          style="background: var(--surface); border: 1px solid var(--border); color: var(--fg-secondary)"
+        >
+          <TrendingUp :size="11" />
+          1,000+ prompts shared by the community
+        </span>
       </div>
 
       <!-- Differentiators -->
@@ -67,8 +74,8 @@
       <div class="text-center">
         <a
           href="https://app.myprompt.dev/community"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base border transition-colors hover:border-white/30"
-          style="border-color: var(--border); color: var(--fg-secondary)"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base text-white transition-opacity hover:opacity-90"
+          style="background: var(--accent)"
         >
           Explore the community
           <ArrowRight :size="18" />
@@ -84,18 +91,18 @@ import { TrendingUp, ArrowRight, Users, GitFork, Lock, Share2 } from 'lucide-vue
 const points = [
   {
     icon: GitFork,
-    title: 'Fork & customize',
-    description: 'Found a prompt you like? Fork it, tweak the variables, and save your version to your private library in one click.',
+    title: 'Fork & make it yours',
+    description: 'Found a prompt you like? Fork it, adjust the variables, and save your version to your private library — then use it directly from the extension.',
   },
   {
     icon: Share2,
-    title: 'Publish your best work',
-    description: 'Share your most effective prompts with the community. See how many people use and save them.',
+    title: 'Publish and get credit',
+    description: 'Share your best prompts with the community. See how many people use and save them — your work compounds over time.',
   },
   {
     icon: Lock,
     title: 'Private by default',
-    description: 'Your library is only visible to you. You choose what to share — nothing goes public without your approval.',
+    description: 'Your library is only visible to you. Nothing goes public without your explicit decision — you stay in control.',
   },
 ]
 

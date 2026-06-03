@@ -131,19 +131,28 @@
         </div>
       </div>
 
-      <!-- 3 steps -->
-      <div class="grid md:grid-cols-3 gap-8 mt-20">
-        <div v-for="step in steps" :key="step.number" class="text-center">
-          <div
-            class="inline-flex items-center justify-center w-10 h-10 rounded-2xl mb-4"
-            style="background: var(--accent-bg)"
-          >
-            <component :is="step.icon" :size="18" style="color: var(--accent)" />
+      <!-- How it works -->
+      <div class="text-center mt-20 mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest" style="color: var(--muted)">How it works</p>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-0">
+        <template v-for="(step, i) in steps" :key="step.number">
+          <div class="text-center md:flex-1 px-2">
+            <div
+              class="inline-flex items-center justify-center w-10 h-10 rounded-2xl mb-4"
+              style="background: var(--accent-bg)"
+            >
+              <component :is="step.icon" :size="18" style="color: var(--accent)" />
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent)">Step {{ step.number }}</p>
+            <h3 class="text-base font-semibold mb-2" style="color: var(--fg)">{{ step.title }}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--fg-secondary)">{{ step.description }}</p>
           </div>
-          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent)">Step {{ step.number }}</p>
-          <h3 class="text-base font-semibold mb-2" style="color: var(--fg)">{{ step.title }}</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--fg-secondary)">{{ step.description }}</p>
-        </div>
+          <div v-if="i < steps.length - 1" class="hidden md:flex items-center justify-center shrink-0 px-1" style="color: var(--muted)">
+            <ChevronRight :size="20" />
+          </div>
+        </template>
       </div>
 
       <!-- CTA -->
@@ -168,7 +177,7 @@
 </template>
 
 <script setup lang="ts">
-import { Lock, Search, ArrowRight, Download, BookOpen, Zap, Chrome, Mail, Code2, PenLine, FileText, PuzzleIcon } from 'lucide-vue-next'
+import { Lock, Search, ArrowRight, ChevronRight, Download, BookOpen, Zap, Chrome, Mail, Code2, PenLine, FileText, PuzzleIcon } from 'lucide-vue-next'
 
 const mockPrompts = [
   { label: 'Email rewriter', icon: Mail, active: false },
@@ -182,19 +191,19 @@ const steps = [
     number: 1,
     icon: Download,
     title: 'Install once',
-    description: 'Add MyPrompt to Chrome in one click. It activates automatically on ChatGPT, Claude, Gemini, and Perplexity.',
+    description: 'Add MyPrompt to Chrome in one click — no restart needed. It activates automatically as a side panel on ChatGPT, Claude, Gemini, and Perplexity.',
   },
   {
     number: 2,
     icon: BookOpen,
     title: 'Open your library',
-    description: 'Click the MyPrompt icon while in any AI chat. Your entire prompt library appears in a side panel.',
+    description: 'Click the MyPrompt icon in any AI chat. Search your prompts by name — your entire library appears instantly in the side panel.',
   },
   {
     number: 3,
     icon: Zap,
     title: 'Insert with one click',
-    description: 'Select a prompt and it fills the chat input instantly. No copy-pasting, no leaving the page.',
+    description: 'Select a prompt and it fills the chat input instantly. Variables like {{topic}} become editable fields — no copy-pasting, no tab switching.',
   },
 ]
 </script>
