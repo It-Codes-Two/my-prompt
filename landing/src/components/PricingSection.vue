@@ -72,13 +72,13 @@
             </li>
           </ul>
 
-          <a
-            href="https://app.myprompt.app/settings?section=subscription"
-            class="w-full py-3 rounded-xl text-sm font-semibold text-center text-white transition-opacity hover:opacity-90"
-            style="background: var(--accent)"
+          <button
+            disabled
+            class="w-full py-3 rounded-xl text-sm font-semibold text-center cursor-not-allowed opacity-60"
+            style="background: var(--accent); color: white"
           >
-            Get Pro
-          </a>
+            Coming soon
+          </button>
         </div>
       </div>
     </div>
