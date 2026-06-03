@@ -8,14 +8,29 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeApp } from 'firebase/app'
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  connectAuthEmulator,
+} from 'firebase/auth'
+import {
+  getFirestore,
+  connectFirestoreEmulator,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp,
+} from 'firebase/firestore'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 
-function loadEnvFile() {
-  const envPath = resolve(root, '.env')
+// loadEnvFile tiene il PRIMO valore visto per ogni chiave: chi viene caricato
+// prima vince. In emulator mode carichiamo .env.development per primo, così la
+// config demo-myprompt sovrascrive quella reale di .env (vedi sotto).
+function loadEnvFile(name) {
+  const envPath = resolve(root, name)
   if (!existsSync(envPath)) return
   for (const line of readFileSync(envPath, 'utf8').split('\n')) {
     const trimmed = line.trim()
@@ -28,7 +43,10 @@ function loadEnvFile() {
   }
 }
 
-loadEnvFile()
+const useEmulators = process.env.VITE_USE_EMULATORS === 'true'
+// In emulator mode la config demo deve vincere su quella reale → .env.development prima.
+if (useEmulators) loadEnvFile('.env.development')
+loadEnvFile('.env')
 
 const SEED_PROMPTS = JSON.parse(
   readFileSync(resolve(root, 'src/data/community-seed-prompts.json'), 'utf8'),
@@ -60,7 +78,28 @@ const app = initializeApp(firebaseConfig)
 const auth = getAuth(app)
 const db = getFirestore(app)
 
-const { user } = await signInWithEmailAndPassword(auth, email, password)
+if (useEmulators) {
+  // Stesse porte di firebase.json e src/config/firebase.ts.
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+  connectFirestoreEmulator(db, '127.0.0.1', 8081)
+}
+// Guardrail: stampa sempre dove stai per scrivere.
+console.log(`Target: ${useEmulators ? 'EMULATORE' : 'PRODUZIONE'} — project ${firebaseConfig.projectId}`)
+
+// L'emulatore parte vuoto: se l'utente non esiste lo creiamo (solo in emulator
+// mode — in produzione gli utenti non vanno mai auto-creati da uno script).
+let user
+try {
+  ;({ user } = await signInWithEmailAndPassword(auth, email, password))
+} catch (e) {
+  const recoverable = ['auth/user-not-found', 'auth/invalid-credential', 'auth/invalid-login-credentials']
+  if (useEmulators && recoverable.includes(e.code)) {
+    ;({ user } = await createUserWithEmailAndPassword(auth, email, password))
+    console.log(`Utente creato nell'emulatore: ${user.email}`)
+  } else {
+    throw e
+  }
+}
 console.log(`Authenticated as ${user.email}`)
 
 let created = 0

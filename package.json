@@ -11,6 +11,7 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "seed:community": "node scripts/seed-public-prompts.mjs",
+    "seed:community:local": "VITE_USE_EMULATORS=true SEED_EMAIL=seed@example.com SEED_PASSWORD=Password123! node scripts/seed-public-prompts.mjs",
     "test": "vitest",
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
