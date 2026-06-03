@@ -1,4 +1,4 @@
-import { computed, type ComputedRef } from 'vue'
+import { computed, ref, watch, type ComputedRef } from 'vue'
 import { useCollection, useDocument } from 'vuefire'
 import { query, where } from 'firebase/firestore'
 import { publicPromptsRef, publicPromptRef } from '@/config/firebase'
@@ -27,12 +27,19 @@ export function usePublicPrompts() {
 
   const remotePrompts = useCollection<PublicPrompt>(publicPromptsQuery)
 
+  // Once Firestore errors (e.g. database not found), the SDK retries with
+  // backoff causing VueFire to alternate between pending=true and error.
+  // A sticky flag ensures we fall back to seed data permanently after the
+  // first failure, without the UI toggling back to the loading skeleton.
+  const hasErrored = ref(false)
+  watch(() => remotePrompts.error.value, err => { if (err) hasErrored.value = true })
+
   const publicPrompts = computed(() => {
-    if (remotePrompts.error.value) return getSeedPublicPrompts()
+    if (hasErrored.value || remotePrompts.error.value) return getSeedPublicPrompts()
     return mergeWithSeedFallback(remotePrompts.value as PublicPromptWithId[] | undefined)
   })
 
-  const pending = remotePrompts.pending
+  const pending = computed(() => !hasErrored.value && remotePrompts.pending.value)
 
   return { publicPrompts, pending }
 }

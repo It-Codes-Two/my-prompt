@@ -3,7 +3,7 @@
   "name": "MyPrompt",
   "version": "1.0.0",
   "description": "Save and inject your prompts on any AI platform.",
-  "permissions": ["storage", "activeTab", "scripting"],
+  "permissions": ["storage", "activeTab"],
   "host_permissions": [
     "https://chatgpt.com/*",
     "https://claude.ai/*",
