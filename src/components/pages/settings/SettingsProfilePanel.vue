@@ -3,16 +3,7 @@
     <div class="flex flex-col items-center text-center mb-8">
       <!-- Avatar -->
       <div class="relative mb-3">
-        <img
-          v-if="photoURL"
-          :src="photoURL"
-          alt="Profile photo"
-          class="w-14 h-14 rounded-full object-cover"
-        />
-        <div
-          v-else
-          class="w-14 h-14 rounded-full bg-[var(--accent)] grid place-items-center text-white text-lg font-semibold"
-        >
+        <div class="w-14 h-14 rounded-full bg-[var(--accent)] grid place-items-center text-white text-lg font-semibold">
           {{ initials }}
         </div>
       </div>
@@ -43,13 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useCurrentUser } from 'vuefire'
 import { useSettingsContext } from '@/composables/settings/useSettingsContext'
 
 const { name, email, initials } = useSettingsContext()
-
-const user = useCurrentUser()
-
-const photoURL = computed(() => user.value?.photoURL ?? null)
 </script>
