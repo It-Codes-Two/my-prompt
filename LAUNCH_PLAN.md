@@ -2,7 +2,7 @@
 
 ## Stato attuale
 - Firebase Hosting **non** configurato in `firebase.json`
-- Dominio `myprompt.app` hardcoded ovunque ma non ancora acquistato/collegato
+- Dominio `myprompt.dev` hardcoded ovunque ma non ancora acquistato/collegato
 - Link Chrome Web Store con TODO placeholder in `src/components/pages/settings/SettingsIntegrationsPanel.vue:7`
 - I tre progetti (web app, landing, extension) sono pronti per la build
 
@@ -110,10 +110,10 @@ Poi rebuilddare e redeployare.
 
 ## Step 6 — Comprare il dominio e collegarlo a Firebase
 
-1. Comprare `myprompt.app` (Namecheap, Google Domains, ecc.)
+1. Comprare `myprompt.dev` (Namecheap, Google Domains, ecc.)
 2. Firebase Console → Hosting → seleziona sito → "Add custom domain":
-   - `myprompt.app` → sito landing
-   - `app.myprompt.app` → sito web app
+   - `myprompt.dev` → sito landing
+   - `app.myprompt.dev` → sito web app
 3. Aggiungere i record DNS forniti da Firebase nel pannello del registrar
 4. SSL viene provisioned automaticamente (Let's Encrypt, ~24h)
 
@@ -125,19 +125,19 @@ Poi rebuilddare e redeployare.
 |---|---|---|
 | `SettingsIntegrationsPanel.vue:7` | Chrome Web Store (TODO) | aggiornare dopo publish |
 | `landing/FooterSection.vue:17` | Chrome Web Store (generico) | aggiornare dopo publish |
-| `landing/FooterSection.vue:12` | `https://app.myprompt.app/community` | verificare live |
-| `SettingsAccountPanel.vue:23` | `mailto:support@myprompt.app` | verificare che l'email esista |
-| Landing CTA | `https://app.myprompt.app/register` | verificare live |
+| `landing/FooterSection.vue:12` | `https://app.myprompt.dev/community` | verificare live |
+| `SettingsAccountPanel.vue:23` | `mailto:support@myprompt.dev` | verificare che l'email esista |
+| Landing CTA | `https://app.myprompt.dev/register` | verificare live |
 
 ---
 
 ## Checklist finale
 
-- [ ] `myprompt.app` carica la landing page
-- [ ] `app.myprompt.app` carica la web app (login/register funzionanti)
+- [ ] `myprompt.dev` carica la landing page
+- [ ] `app.myprompt.dev` carica la web app (login/register funzionanti)
 - [ ] Link "Extension" nella landing apre la pagina Chrome Web Store corretta
 - [ ] Link "Community", "Privacy", "Terms" funzionano nell'app
-- [ ] `support@myprompt.app` è una email reale e riceve messaggi
+- [ ] `support@myprompt.dev` è una email reale e riceve messaggi
 - [ ] L'estensione installata da Chrome Store funziona su ChatGPT, Claude, Gemini, Perplexity
 - [ ] Privacy policy e cookie policy visibili e linkate correttamente
 

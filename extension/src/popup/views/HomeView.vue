@@ -56,6 +56,15 @@
       >
         Start writing on ChatGPT, Claude, Gemini, or Perplexity to save a prompt
       </p>
+
+      <a
+        href="https://paypal.me/PLACEHOLDER"
+        target="_blank"
+        rel="noopener"
+        class="text-[11px] text-ext-muted text-center mt-auto hover:text-ext-fg transition-colors"
+      >
+        ☕ Support MyPrompt
+      </a>
     </div>
 
     <!-- Sign out confirm overlay -->

@@ -36,7 +36,7 @@
 
       <div class="text-center">
         <a
-          href="https://app.myprompt.app/community"
+          href="https://app.myprompt.dev/community"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base border transition-colors hover:border-white/30"
           style="border-color: var(--border); color: var(--fg-secondary)"
         >

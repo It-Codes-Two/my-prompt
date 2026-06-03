@@ -30,7 +30,7 @@ export const createCheckoutSession = onCall({ cors: true }, async (request) => {
     await userRef.update({ stripeCustomerId: customerId })
   }
 
-  const appUrl = process.env.APP_URL ?? 'https://app.myprompt.app'
+  const appUrl = process.env.APP_URL ?? 'https://app.myprompt.dev'
 
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
@@ -55,7 +55,7 @@ export const createPortalSession = onCall({ cors: true }, async (request) => {
   if (!customerId) throw new HttpsError('not-found', 'No Stripe customer found')
 
   const stripe = getStripe()
-  const appUrl = process.env.APP_URL ?? 'https://app.myprompt.app'
+  const appUrl = process.env.APP_URL ?? 'https://app.myprompt.dev'
 
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,

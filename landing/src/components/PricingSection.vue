@@ -6,7 +6,7 @@
           Simple and transparent
         </h2>
         <p class="text-lg max-w-xl mx-auto" style="color: var(--fg-secondary)">
-          Start for free. Upgrade to Pro when you're ready.
+          Start for free. Support the project if you find it useful.
         </p>
       </div>
 
@@ -32,7 +32,7 @@
           </ul>
 
           <a
-            href="https://app.myprompt.app/register"
+            href="https://app.myprompt.dev/register"
             class="w-full py-3 rounded-xl text-sm font-semibold text-center transition-colors border"
             style="color: var(--fg); border-color: var(--border)"
             onmouseover="this.style.background='oklch(14% 0.012 250)'"
@@ -42,7 +42,7 @@
           </a>
         </div>
 
-        <!-- Pro card -->
+        <!-- Donation card -->
         <div
           class="p-8 rounded-2xl flex flex-col relative border-2"
           style="background: oklch(11% 0.012 250); border-color: var(--accent)"
@@ -51,34 +51,36 @@
             class="absolute -top-3.5 left-6 text-xs font-semibold px-3 py-1 rounded-full text-white"
             style="background: var(--accent)"
           >
-            Recommended
+            Support us
           </div>
 
           <div class="mb-6">
             <div class="flex items-center gap-2 mb-2">
-              <Sparkles :size="14" style="color: var(--accent)" />
-              <span class="text-xs font-semibold uppercase tracking-widest" style="color: var(--accent)">Pro</span>
+              <Heart :size="14" style="color: var(--accent)" />
+              <span class="text-xs font-semibold uppercase tracking-widest" style="color: var(--accent)">Donate</span>
             </div>
             <div class="text-4xl font-bold" style="color: var(--fg)">
-              €4.99
-              <span class="text-base font-normal" style="color: var(--fg-secondary)">/month</span>
+              ☕
+              <span class="text-base font-normal" style="color: var(--fg-secondary)">your choice</span>
             </div>
           </div>
 
           <ul class="space-y-3 mb-8 flex-1">
-            <li v-for="f in proFeatures" :key="f" class="flex items-center gap-2.5 text-sm" style="color: var(--fg-secondary)">
+            <li v-for="f in donateFeatures" :key="f" class="flex items-center gap-2.5 text-sm" style="color: var(--fg-secondary)">
               <Check :size="15" style="color: var(--accent); flex-shrink: 0" />
               {{ f }}
             </li>
           </ul>
 
-          <button
-            disabled
-            class="w-full py-3 rounded-xl text-sm font-semibold text-center cursor-not-allowed opacity-60"
+          <a
+            href="https://paypal.me/PLACEHOLDER"
+            target="_blank"
+            rel="noopener"
+            class="w-full py-3 rounded-xl text-sm font-semibold text-center transition-opacity"
             style="background: var(--accent); color: white"
           >
-            Coming soon
-          </button>
+            Donate with PayPal
+          </a>
         </div>
       </div>
     </div>
@@ -86,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-import { Check, Sparkles } from 'lucide-vue-next'
+import { Check, Heart } from 'lucide-vue-next'
 
 const freeFeatures = [
   'Up to 5 prompts',
@@ -96,11 +98,10 @@ const freeFeatures = [
   'Community hub',
 ]
 
-const proFeatures = [
-  'Unlimited prompts',
-  'Unlimited folders',
-  'Everything in Free',
-  'Exclusive features coming soon',
-  'Priority support',
+const donateFeatures = [
+  'Keep the project alive',
+  'Help us build new features',
+  'Early access to Pro when available',
+  'Our eternal gratitude',
 ]
 </script>

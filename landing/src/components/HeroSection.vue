@@ -28,7 +28,7 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a
-          href="https://app.myprompt.app/register"
+          href="https://app.myprompt.dev/register"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white text-base transition-opacity hover:opacity-90"
           style="background: var(--accent)"
         >

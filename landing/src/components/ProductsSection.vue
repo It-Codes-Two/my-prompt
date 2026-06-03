@@ -66,7 +66,7 @@ const products = [
     description: 'Full prompt management from your browser. Create folders, write templates, browse the community, and publish your own prompts.',
     badge: 'Available now',
     cta: 'Open web app',
-    href: 'https://app.myprompt.app',
+    href: 'https://app.myprompt.dev',
     external: false,
     comingSoon: false,
   },

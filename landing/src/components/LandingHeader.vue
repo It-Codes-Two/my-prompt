@@ -39,13 +39,13 @@
 
       <div class="flex items-center gap-3">
         <a
-          href="https://app.myprompt.app"
+          href="https://app.myprompt.dev"
           class="hidden md:inline-flex text-sm px-4 py-2 rounded-lg transition-colors"
           style="color: var(--fg-secondary)"
           >Sign in</a
         >
         <a
-          href="https://app.myprompt.app/register"
+          href="https://app.myprompt.dev/register"
           class="inline-flex text-sm px-4 py-2 rounded-lg font-medium text-white transition-opacity hover:opacity-90"
           style="background: var(--accent)"
           >Get started</a

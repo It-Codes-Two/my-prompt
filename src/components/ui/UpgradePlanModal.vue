@@ -84,16 +84,15 @@
             </div>
           </div>
 
-          <button
+          <a
+            href="https://paypal.me/PLACEHOLDER"
+            target="_blank"
+            rel="noopener"
             class="w-full py-2.5 rounded-[var(--radius-sm)] text-[13px] font-semibold text-white transition-opacity cursor-pointer flex items-center justify-center gap-2"
             style="background: var(--accent)"
-            :class="{ 'opacity-70 cursor-not-allowed': isLoading }"
-            :disabled="isLoading"
-            @click="handleUpgrade"
           >
-            <Loader2 v-if="isLoading" :size="14" class="animate-spin" />
-            <span>{{ isLoading ? 'Redirecting…' : 'Upgrade to Pro →' }}</span>
-          </button>
+            ☕ Support the project
+          </a>
         </div>
       </div>
     </Transition>
@@ -102,9 +101,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Sparkles, X, Check, Loader2 } from '@lucide/vue'
+import { Sparkles, X, Check } from '@lucide/vue'
 import { usePlan } from '@/composables/usePlan'
-import { useStripe } from '@/composables/useStripe'
 
 const props = defineProps<{
   open: boolean
@@ -114,15 +112,10 @@ const props = defineProps<{
 defineEmits<{ close: [] }>()
 
 const { promptUsage, folderUsage } = usePlan()
-const { redirectToCheckout, isLoading } = useStripe()
 
 const limitMessage = computed(() =>
   props.reason === 'prompt'
-    ? 'The Free plan allows up to 5 prompts. Upgrade to Pro for unlimited.'
-    : 'The Free plan allows 1 folder. Upgrade to Pro for unlimited.',
+    ? 'The Free plan allows up to 5 prompts. Support the project to help us build more.'
+    : 'The Free plan allows 1 folder. Support the project to help us build more.',
 )
-
-function handleUpgrade() {
-  redirectToCheckout()
-}
 </script>

@@ -20,12 +20,23 @@
       </button>
     </SettingsRow>
 
-    <SettingsRow label="Support" description="Need help? Contact us at support@myprompt.app">
+    <SettingsRow label="Support" description="Need help? Contact us at support@myprompt.dev">
       <a
-        href="mailto:support@myprompt.app"
+        href="mailto:support@myprompt.dev"
         class="px-3 py-1.5 text-[12px] rounded-sm border border-(--border) text-(--fg) hover:bg-(--hover) transition-colors cursor-pointer"
       >
         Contact
+      </a>
+    </SettingsRow>
+
+    <SettingsRow label="Support MyPrompt" description="If you find it useful, buy us a coffee ☕">
+      <a
+        href="https://paypal.me/PLACEHOLDER"
+        target="_blank"
+        rel="noopener"
+        class="px-3 py-1.5 text-[12px] rounded-sm border border-(--border) text-(--fg) hover:bg-(--hover) transition-colors cursor-pointer"
+      >
+        Donate
       </a>
     </SettingsRow>
 

@@ -9,7 +9,7 @@
 
       <nav class="flex items-center gap-6 text-sm" style="color: var(--muted)">
         <a
-          href="https://app.myprompt.app/community"
+          href="https://app.myprompt.dev/community"
           class="hover:text-white transition-colors"
           >Community</a
         >
@@ -21,17 +21,17 @@
           >Extension</a
         >
         <a
-          href="https://app.myprompt.app/privacy"
+          href="https://app.myprompt.dev/privacy"
           class="hover:text-white transition-colors"
           >Privacy</a
         >
         <a
-          href="https://app.myprompt.app/terms"
+          href="https://app.myprompt.dev/terms"
           class="hover:text-white transition-colors"
           >Terms</a
         >
         <a
-          href="mailto:support@myprompt.app"
+          href="mailto:support@myprompt.dev"
           class="hover:text-white transition-colors"
           >Support</a
         >
