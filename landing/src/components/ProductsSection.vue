@@ -61,6 +61,16 @@ import { Monitor, PuzzleIcon, Smartphone, ArrowRight } from 'lucide-vue-next'
 
 const products = [
   {
+    icon: PuzzleIcon,
+    name: 'Browser Extension',
+    description: 'Access your entire library inside ChatGPT, Claude, Gemini, and Perplexity. Select a prompt and it fills the chat input instantly — no copy-pasting.',
+    badge: 'Our differentiator',
+    cta: 'Install for Chrome',
+    href: 'https://chromewebstore.google.com',
+    external: true,
+    comingSoon: false,
+  },
+  {
     icon: Monitor,
     name: 'Web App',
     description: 'Full prompt management from your browser. Create folders, write templates, browse the community, and publish your own prompts.',
@@ -68,16 +78,6 @@ const products = [
     cta: 'Open web app',
     href: 'https://app.myprompt.dev',
     external: false,
-    comingSoon: false,
-  },
-  {
-    icon: PuzzleIcon,
-    name: 'Browser Extension',
-    description: 'Access your entire library inside ChatGPT, Claude, Gemini, and Perplexity. Insert any prompt in one click without leaving the chat.',
-    badge: 'Available now',
-    cta: 'Install for Chrome',
-    href: 'https://chromewebstore.google.com',
-    external: true,
     comingSoon: false,
   },
   {

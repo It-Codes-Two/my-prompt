@@ -7,7 +7,7 @@
         style="border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent)"
       >
         <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent)" />
-        Web app · Browser extension · Mobile coming soon
+        The only prompt manager that lives inside your AI chats
       </div>
 
       <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6" style="color: var(--fg)">

@@ -4,6 +4,7 @@
     <LandingHeader />
     <main>
       <HeroSection :intro-done="heroDone" />
+      <ExtensionSection />
       <FeaturesSection />
       <ProductsSection />
       <PricingSection />
@@ -18,6 +19,7 @@ import { ref } from 'vue'
 import IntroScreen from './components/IntroScreen.vue'
 import LandingHeader from './components/LandingHeader.vue'
 import HeroSection from './components/HeroSection.vue'
+import ExtensionSection from './components/ExtensionSection.vue'
 import FeaturesSection from './components/FeaturesSection.vue'
 import PricingSection from './components/PricingSection.vue'
 import ProductsSection from './components/ProductsSection.vue'

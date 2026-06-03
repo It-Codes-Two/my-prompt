@@ -1,15 +1,45 @@
 <template>
   <section id="community" class="py-32 px-6">
     <div class="max-w-6xl mx-auto">
+
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--fg)">
-          Discover what others have built
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full mb-6"
+          style="background: var(--accent-bg); color: var(--accent)"
+        >
+          <Users :size="12" />
+          Community
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold mb-5 tracking-tight" style="color: var(--fg)">
+          A community built into your workflow
         </h2>
         <p class="text-lg max-w-xl mx-auto" style="color: var(--fg-secondary)">
-          Thousands of prompts shared by the community — ready to use and customize.
+          No separate platform to visit. Browse, fork, and save prompts to your private library — all in one place.
         </p>
       </div>
 
+      <!-- Differentiators -->
+      <div class="grid md:grid-cols-3 gap-4 mb-16">
+        <div
+          v-for="point in points"
+          :key="point.title"
+          class="flex items-start gap-4 p-5 rounded-xl border"
+          style="background: var(--surface); border-color: var(--border)"
+        >
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            style="background: var(--accent-bg)"
+          >
+            <component :is="point.icon" :size="16" style="color: var(--accent)" />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold mb-1" style="color: var(--fg)">{{ point.title }}</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--fg-secondary)">{{ point.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample cards -->
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
         <div
           v-for="prompt in samplePrompts"
@@ -40,7 +70,7 @@
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base border transition-colors hover:border-white/30"
           style="border-color: var(--border); color: var(--fg-secondary)"
         >
-          Browse all prompts
+          Explore the community
           <ArrowRight :size="18" />
         </a>
       </div>
@@ -49,7 +79,25 @@
 </template>
 
 <script setup lang="ts">
-import { TrendingUp, ArrowRight } from 'lucide-vue-next'
+import { TrendingUp, ArrowRight, Users, GitFork, Lock, Share2 } from 'lucide-vue-next'
+
+const points = [
+  {
+    icon: GitFork,
+    title: 'Fork & customize',
+    description: 'Found a prompt you like? Fork it, tweak the variables, and save your version to your private library in one click.',
+  },
+  {
+    icon: Share2,
+    title: 'Publish your best work',
+    description: 'Share your most effective prompts with the community. See how many people use and save them.',
+  },
+  {
+    icon: Lock,
+    title: 'Private by default',
+    description: 'Your library is only visible to you. You choose what to share — nothing goes public without your approval.',
+  },
+]
 
 const samplePrompts = [
   {
@@ -72,7 +120,7 @@ const samplePrompts = [
   },
   {
     category: 'Learning',
-    title: 'Explain like I\'m 5',
+    title: "Explain like I'm 5",
     preview: 'Explain {{concept}} in the simplest possible way, using analogies and examples a 5-year-old would understand.',
     uses: '980',
   },
