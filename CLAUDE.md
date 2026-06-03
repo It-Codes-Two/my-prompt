@@ -8,7 +8,7 @@ Leggi solo la sezione del progetto su cui stai lavorando.
 |---|---|---|---|
 | **Web app** | `src/` (root) | Vue 3 · Firebase · VueFire · Tailwind | `npm run dev` |
 | **Extension** | `extension/` | Vue 3 · Vite · Chrome APIs | `cd extension && node_modules/.bin/vite build` |
-| **Landing page** | `landing/` *(non ancora creata)* | TBD | TBD |
+| **Landing page** | `landing/` | Vue 3 · Vite · Tailwind (no Firebase) | `cd landing && npm run dev` / `npm run build` |
 | **Shared** | `shared/` | TypeScript puro | — (importato come alias `@shared`) |
 
 > Regola pratica: se la task riguarda l'estensione, opera dentro `extension/`. Non usare `npm` dal root per buildarla.
@@ -60,6 +60,21 @@ Gli emulatori partono vuoti: crea utente/dati dalla Emulator UI. I build di prod
 **Ricarica dopo build:** `chrome://extensions` → ricarica → hard-refresh sulla tab AI
 
 **Test e2e:** `npm run test:e2e:extension` (dalla root — usa `e2e/extension/`)
+
+---
+
+## Landing page (`landing/`)
+
+**Stack:** Vue 3 + TypeScript · Vite · Tailwind CSS. **Sito marketing statico, senza Firebase.**
+
+**Entry:** `index.html` → `src/main.ts` → `src/App.vue`. Sezioni in `src/components/` (Hero, Features, Products, Pricing, Community, Footer, ecc.).
+
+**Build:** `cd landing && npm run dev` (sviluppo) · `npm run build` → `landing/dist/`.
+
+**Domini (architettura di produzione):**
+- Landing (marketing) = dominio **radice** `https://myprompt.app`
+- Web app = sottodominio `https://app.myprompt.app` (origin canonico per la SEO dei prompt pubblici — vedi `shared/seo.ts`, `SITE_ORIGIN`)
+- La landing linka l'app (`/register`, `/community`, `/privacy`, `/terms`); le route `/privacy` e `/terms` vanno ancora create nell'app.
 
 ---
 

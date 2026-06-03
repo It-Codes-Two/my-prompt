@@ -10,7 +10,7 @@
   >
     <div class="flex flex-col gap-3 text-left -mt-1">
       <p class="text-[13px] text-[var(--muted)] leading-relaxed">
-        This prompt will be visible to everyone at <span class="font-mono text-[12px] text-[var(--fg)]">/dashboard/community/p/{{ slugPreview }}</span>. You can remove it at any time.
+        This prompt will be visible to everyone at <span class="font-mono text-[12px] text-[var(--fg)]">/p/{{ slugPreview }}</span>. You can remove it at any time.
       </p>
 
       <div class="flex flex-col gap-1.5">

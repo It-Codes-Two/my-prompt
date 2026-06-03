@@ -3,7 +3,13 @@ import type { RouteLocationRaw } from 'vue-router'
 export type CommunityRouteScope = 'dashboard'
 
 export function isDashboardCommunityPath(path: string): boolean {
-  return path.startsWith('/dashboard/community')
+  return (
+    path === '/community' ||
+    path.startsWith('/community/') ||
+    path.startsWith('/p/') ||
+    // back-compat: vecchi URL prima del redirect ai path puliti
+    path.startsWith('/dashboard/community')
+  )
 }
 
 export function useCommunityRoutes() {

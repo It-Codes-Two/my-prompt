@@ -33,7 +33,7 @@
     >
       <a
         v-if="publishedSlug"
-        :href="`/dashboard/community/p/${publishedSlug}`"
+        :href="`/p/${publishedSlug}`"
         target="_blank"
         rel="noopener"
         class="w-full flex items-center gap-2 px-3 py-2.5 text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer text-left no-underline"

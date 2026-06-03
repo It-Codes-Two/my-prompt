@@ -44,6 +44,7 @@ import CommunityPromptPanel from '@/components/pages/community/prompt/CommunityP
 import CommunityEmptyState from '@/components/pages/community/layout/CommunityEmptyState.vue'
 import CommunitySaveAuthModal from '@/components/pages/community/prompt/CommunitySaveAuthModal.vue'
 import { useCommunityPromptDetail } from '@/composables/community/useCommunityPromptDetail'
+import { useSeoHead } from '@/composables/seo/useSeoHead'
 
 const route = useRoute()
 
@@ -64,4 +65,12 @@ const {
   onCopy,
   onSave,
 } = useCommunityPromptDetail(slug)
+
+useSeoHead({
+  title: computed(() => prompt.value?.title || 'Prompt'),
+  description: computed(
+    () => prompt.value?.description || (prompt.value?.content ?? '').slice(0, 160),
+  ),
+  canonicalPath: computed(() => `/p/${slug.value}`),
+})
 </script>
