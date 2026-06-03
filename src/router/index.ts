@@ -75,6 +75,18 @@ const router = createRouter({
       redirect: (to) => `/p/${to.params.slug}`,
     },
 
+    // --- Pagine legali (pubbliche) ---
+    {
+      path: '/privacy',
+      name: 'privacy',
+      component: () => import('@/views/PrivacyView.vue'),
+    },
+    {
+      path: '/terms',
+      name: 'terms',
+      component: () => import('@/views/TermsView.vue'),
+    },
+
     {
       path: '/login',
       name: 'login',

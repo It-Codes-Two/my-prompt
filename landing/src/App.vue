@@ -10,6 +10,7 @@
       <CommunitySection />
     </main>
     <FooterSection />
+    <CookieBanner />
   </div>
 </template>
 
@@ -23,6 +24,7 @@ import PricingSection from './components/PricingSection.vue'
 import ProductsSection from './components/ProductsSection.vue'
 import CommunitySection from './components/CommunitySection.vue'
 import FooterSection from './components/FooterSection.vue'
+import CookieBanner from './components/CookieBanner.vue'
 
 const showIntro = ref(true)
 const heroDone = ref(false)

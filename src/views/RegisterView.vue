@@ -58,7 +58,10 @@
       </BaseButton>
 
       <p class="text-[11px] text-[var(--muted)] leading-relaxed text-center -mt-1">
-        By signing up, you agree to the Terms of Service and Privacy Policy.
+        By signing up, you agree to the
+        <RouterLink to="/terms" class="text-[var(--accent)] hover:underline">Terms of Service</RouterLink>
+        and
+        <RouterLink to="/privacy" class="text-[var(--accent)] hover:underline">Privacy Policy</RouterLink>.
       </p>
     </form>
 
