@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { createHead } from '@unhead/vue/client'
 import { VueFire, VueFireAuth } from 'vuefire'
 import { firebaseApp } from './config/firebase'
 import router from './router'
@@ -15,6 +16,7 @@ if (savedAccent) {
 }
 
 createApp(App)
+  .use(createHead())
   .use(VueFire, {
     firebaseApp,
     modules: [VueFireAuth()],

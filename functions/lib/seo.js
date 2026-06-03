@@ -1,0 +1,21 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SITE_ORIGIN = void 0;
+exports.canonicalUrl = canonicalUrl;
+exports.promptUrl = promptUrl;
+exports.tagUrl = tagUrl;
+// Copia sincronizzata di `shared/seo.ts`.
+// `functions/` ha `rootDir: src` e non può importare fuori da qui, quindi
+// la costante è duplicata. Se cambi il dominio, aggiorna ENTRAMBI i file.
+exports.SITE_ORIGIN = 'https://app.myprompt.app';
+function canonicalUrl(path) {
+    const clean = path.startsWith('/') ? path : `/${path}`;
+    return `${exports.SITE_ORIGIN}${clean === '/' ? '' : clean}`;
+}
+function promptUrl(slug) {
+    return canonicalUrl(`/p/${slug}`);
+}
+function tagUrl(tag) {
+    return canonicalUrl(`/community/tag/${tag}`);
+}
+//# sourceMappingURL=seo.js.map

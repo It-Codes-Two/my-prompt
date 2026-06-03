@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# App autenticata e flussi auth: non indicizzare
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+
+Sitemap: https://app.myprompt.app/sitemap.xml

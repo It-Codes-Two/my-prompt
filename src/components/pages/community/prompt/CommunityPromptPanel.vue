@@ -67,10 +67,6 @@
       </div>
     </template>
 
-    <template v-if="preview" #preview>
-      <p class="text-[12px] leading-relaxed text-[var(--fg-secondary)] whitespace-pre-wrap">{{ preview }}</p>
-    </template>
-
     <template #content>
       <div class="flex-1 min-h-0 overflow-y-auto p-4">
         <p class="text-[14px] leading-[1.7] text-[var(--fg)] whitespace-pre-wrap">{{ prompt.content }}</p>
@@ -89,7 +85,6 @@ const props = defineProps<{
   prompt: PublicPrompt
   variables: string[]
   variableValues: Record<string, string>
-  preview: string
   copySuccess: boolean
   saveSuccess: boolean
   saving: boolean

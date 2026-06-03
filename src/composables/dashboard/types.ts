@@ -60,7 +60,6 @@ export interface DashboardEditorContext {
   editorFolderId: Ref<string | null>
   editorVariableValues: Ref<Record<string, string>>
   editorVariables: ComputedRef<string[]>
-  filledPreview: ComputedRef<string>
   handleCreatePrompt: () => Promise<void>
   saveCurrentPrompt: () => Promise<void>
   copyCurrentPrompt: () => Promise<void>

@@ -20,6 +20,18 @@
           </span>
         </div>
 
+        <!-- Heading SEO della tag-page (solo categoria, non ricerca) -->
+        <template v-if="navigation.category.value">
+          <h1
+            class="text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[var(--fg)] mb-1"
+          >
+            {{ navigation.category.value.label }}
+          </h1>
+          <p class="text-[14px] text-[var(--muted)] mb-6">
+            {{ navigation.category.value.description }}
+          </p>
+        </template>
+
         <!-- Search bar compatta -->
         <div class="relative mb-8 max-w-md">
           <Search
@@ -157,10 +169,21 @@ import CommunityCategorySection from "@/components/pages/community/layout/Commun
 import SkeletonCommunityCard from "@/components/ui/SkeletonCommunityCard.vue";
 import { useCommunityContext } from "@/composables/community/useCommunityContext";
 import { useCommunityRoutes } from "@/composables/community/useCommunityRoutes";
+import { useSeoHead } from "@/composables/seo/useSeoHead";
 
 const { navigation, data } = useCommunityContext();
 const { featuredRoute } = useCommunityRoutes();
 const user = useCurrentUser();
+
+useSeoHead({
+  title: computed(() => navigation.category.value?.label ?? "Community"),
+  description: navigation.sectionDescription,
+  canonicalPath: computed(() =>
+    navigation.categorySlug.value
+      ? `/community/tag/${navigation.categorySlug.value}`
+      : "/community",
+  ),
+});
 
 const displayPrompts = data.displayPrompts;
 const pending = data.pending;

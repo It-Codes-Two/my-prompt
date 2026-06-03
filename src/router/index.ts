@@ -9,42 +9,72 @@ const router = createRouter({
       path: '/',
       redirect: LANDING_ROUTE,
     },
+
+    // --- Public community (URL canonici, indicizzabili) ---
     {
       path: '/community',
-      redirect: '/dashboard/community',
-    },
-    {
-      path: '/community/most-used',
-      redirect: '/dashboard/community/most-used',
-    },
-    {
-      path: '/community/piu-usati',
-      redirect: '/dashboard/community/most-used',
+      name: 'dashboard-community',
+      component: () => import('@/views/DashboardView.vue'),
     },
     {
       path: '/community/tag/:tag',
-      redirect: (to) => `/dashboard/community/tag/${to.params.tag}`,
-    },
-    {
-      path: '/community/tag/scrittura',
-      redirect: '/dashboard/community/tag/writing',
-    },
-    {
-      path: '/community/tag/codice',
-      redirect: '/dashboard/community/tag/code',
-    },
-    {
-      path: '/community/tag/produttivita',
-      redirect: '/dashboard/community/tag/productivity',
-    },
-    {
-      path: '/community/tag/studio',
-      redirect: '/dashboard/community/tag/study',
+      name: 'dashboard-community-tag',
+      component: () => import('@/views/DashboardView.vue'),
     },
     {
       path: '/p/:slug',
-      redirect: (to) => `/dashboard/community/p/${to.params.slug}`,
+      name: 'dashboard-community-prompt',
+      component: () => import('@/views/DashboardView.vue'),
     },
+
+    // Alias tag localizzati (IT) → tag canonici (EN)
+    {
+      path: '/community/tag/scrittura',
+      redirect: '/community/tag/writing',
+    },
+    {
+      path: '/community/tag/codice',
+      redirect: '/community/tag/code',
+    },
+    {
+      path: '/community/tag/produttivita',
+      redirect: '/community/tag/productivity',
+    },
+    {
+      path: '/community/tag/studio',
+      redirect: '/community/tag/study',
+    },
+    {
+      path: '/community/most-used',
+      redirect: '/community',
+    },
+    {
+      path: '/community/piu-usati',
+      redirect: '/community',
+    },
+
+    // Back-compat: vecchi URL /dashboard/community/* → canonici puliti
+    {
+      path: '/dashboard/community',
+      redirect: '/community',
+    },
+    {
+      path: '/dashboard/community/most-used',
+      redirect: '/community',
+    },
+    {
+      path: '/dashboard/community/piu-usati',
+      redirect: '/community',
+    },
+    {
+      path: '/dashboard/community/tag/:tag',
+      redirect: (to) => `/community/tag/${to.params.tag}`,
+    },
+    {
+      path: '/dashboard/community/p/:slug',
+      redirect: (to) => `/p/${to.params.slug}`,
+    },
+
     {
       path: '/login',
       name: 'login',
@@ -68,29 +98,6 @@ const router = createRouter({
       name: 'dashboard',
       component: () => import('@/views/DashboardView.vue'),
       meta: { requiresAuth: true },
-    },
-    {
-      path: '/dashboard/community',
-      name: 'dashboard-community',
-      component: () => import('@/views/DashboardView.vue'),
-    },
-    {
-      path: '/dashboard/community/most-used',
-      redirect: '/dashboard/community',
-    },
-    {
-      path: '/dashboard/community/piu-usati',
-      redirect: '/dashboard/community',
-    },
-    {
-      path: '/dashboard/community/tag/:tag',
-      name: 'dashboard-community-tag',
-      component: () => import('@/views/DashboardView.vue'),
-    },
-    {
-      path: '/dashboard/community/p/:slug',
-      name: 'dashboard-community-prompt',
-      component: () => import('@/views/DashboardView.vue'),
     },
     {
       path: '/settings',
