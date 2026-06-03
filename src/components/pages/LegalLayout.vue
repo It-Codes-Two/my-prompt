@@ -6,7 +6,7 @@
           {{ title }}
         </h1>
         <p class="text-[13px] text-[var(--muted)]">
-          Ultimo aggiornamento: {{ lastUpdated }}
+          Last updated: {{ lastUpdated }}
         </p>
       </header>
 

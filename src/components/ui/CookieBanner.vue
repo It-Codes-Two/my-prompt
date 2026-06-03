@@ -10,17 +10,17 @@
         class="pointer-events-auto mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center gap-4 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-5 py-4 shadow-lg"
       >
         <p class="flex-1 text-[13px] leading-relaxed text-[var(--muted)]">
-          Usiamo solo cookie strettamente necessari al funzionamento del servizio.
-          Nessun tracciamento.
+          We only use cookies strictly necessary for the service to work.
+          No tracking.
           <RouterLink
             to="/privacy#cookie"
             class="text-[var(--accent)] hover:underline whitespace-nowrap"
           >
-            Scopri di più
+            Learn more
           </RouterLink>
         </p>
         <div class="shrink-0 sm:w-auto w-full">
-          <BaseButton variant="primary" @click="accept">Ho capito</BaseButton>
+          <BaseButton variant="primary" @click="accept">Got it</BaseButton>
         </div>
       </div>
     </div>

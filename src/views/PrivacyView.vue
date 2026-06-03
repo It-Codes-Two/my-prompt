@@ -1,130 +1,124 @@
 <template>
   <LegalLayout title="Privacy Policy" :last-updated="LAST_UPDATED">
     <p>
-      La presente Privacy Policy descrive come MyPrompt (di seguito "il Servizio")
-      raccoglie, utilizza e protegge i dati personali degli utenti, in conformità al
-      Regolamento (UE) 2016/679 ("GDPR") e alla normativa italiana applicabile.
+      This Privacy Policy describes how MyPrompt (the "Service") collects, uses and
+      protects users' personal data, in compliance with Regulation (EU) 2016/679 (the
+      "GDPR") and applicable Italian law.
     </p>
 
-    <h2>Titolari del trattamento</h2>
+    <h2>Data controllers</h2>
     <p>
-      Il Servizio è gestito in qualità di <strong>contitolari del trattamento</strong>
-      da <strong>Alessio Allegrini</strong> e <strong>Tommaso Musetti</strong>, persone
-      fisiche operanti in Italia. Per qualsiasi richiesta relativa ai tuoi dati puoi
-      contattarci all'indirizzo
+      The Service is operated as <strong>joint controllers</strong> by
+      <strong>Alessio Allegrini</strong> and <strong>Tommaso Musetti</strong>, natural
+      persons based in Italy. For any request regarding your data you can reach us at
       <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
     </p>
 
-    <h2>Dati che raccogliamo</h2>
+    <h2>Data we collect</h2>
     <ul>
       <li>
-        <strong>Dati dell'account</strong>: indirizzo email e nome, forniti in fase di
-        registrazione e autenticazione.
+        <strong>Account data</strong>: email address and name, provided during sign-up
+        and authentication.
       </li>
       <li>
-        <strong>Contenuti creati nell'app</strong>: prompt, cartelle e relative
-        impostazioni che scegli di salvare.
+        <strong>Content you create</strong>: prompts, folders and related settings you
+        choose to save.
       </li>
       <li>
-        <strong>Dati tecnici e di utilizzo</strong>: dati raccolti automaticamente dalla
-        nostra infrastruttura (Google Firebase) per il funzionamento e la sicurezza del
-        Servizio, quali indirizzo IP, identificativi di sessione e log di accesso.
+        <strong>Technical and usage data</strong>: data automatically collected by our
+        infrastructure (Google Firebase) to operate and secure the Service, such as IP
+        address, session identifiers and access logs.
       </li>
     </ul>
 
-    <h2>Come usiamo i dati e base giuridica</h2>
-    <p>Trattiamo i tuoi dati personali per le seguenti finalità:</p>
+    <h2>How we use data and legal basis</h2>
+    <p>We process your personal data for the following purposes:</p>
     <ul>
       <li>
-        <strong>Erogazione del Servizio</strong> (creazione account, autenticazione,
-        salvataggio e sincronizzazione dei tuoi contenuti). Base giuridica:
-        esecuzione del contratto — art. 6, par. 1, lett. b) GDPR.
+        <strong>Providing the Service</strong> (account creation, authentication, saving
+        and syncing your content). Legal basis: performance of a contract —
+        Art. 6(1)(b) GDPR.
       </li>
       <li>
-        <strong>Sicurezza e prevenzione degli abusi</strong> (monitoraggio tecnico,
-        protezione da accessi non autorizzati). Base giuridica: legittimo interesse —
-        art. 6, par. 1, lett. f) GDPR.
+        <strong>Security and abuse prevention</strong> (technical monitoring, protection
+        against unauthorized access). Legal basis: legitimate interest —
+        Art. 6(1)(f) GDPR.
       </li>
       <li>
-        <strong>Adempimenti di legge</strong>, ove applicabili. Base giuridica:
-        obbligo legale — art. 6, par. 1, lett. c) GDPR.
+        <strong>Legal compliance</strong>, where applicable. Legal basis: legal
+        obligation — Art. 6(1)(c) GDPR.
       </li>
     </ul>
-    <p>Non utilizziamo i tuoi dati per profilazione o pubblicità.</p>
+    <p>We do not use your data for profiling or advertising.</p>
 
-    <h2>Fornitori e trasferimenti dei dati</h2>
+    <h2>Providers and data transfers</h2>
     <p>
-      Per erogare il Servizio ci avvaliamo di <strong>Google Firebase</strong>
-      (Authentication, Cloud Firestore, Hosting e Cloud Functions), fornito da Google,
-      che agisce come responsabile del trattamento. I dati sono ospitati sulla loro
-      infrastruttura cloud e potrebbero essere trasferiti al di fuori dello Spazio
-      Economico Europeo; tali trasferimenti sono regolati dalle Clausole Contrattuali
-      Standard approvate dalla Commissione Europea. Non vendiamo né cediamo i tuoi dati
-      personali a terzi.
+      To operate the Service we rely on <strong>Google Firebase</strong> (Authentication,
+      Cloud Firestore, Hosting and Cloud Functions), provided by Google, which acts as a
+      data processor. Data is hosted on their cloud infrastructure and may be transferred
+      outside the European Economic Area; such transfers are governed by the Standard
+      Contractual Clauses approved by the European Commission. We do not sell or rent your
+      personal data to third parties.
     </p>
 
-    <h2>Conservazione e sicurezza</h2>
+    <h2>Retention and security</h2>
     <p>
-      Conserviamo i tuoi dati per tutta la durata del tuo account. Alla cancellazione
-      dell'account, i dati personali associati vengono eliminati, fatti salvi i
-      contenuti resi pubblici (vedi sezione "Contenuti pubblici") e gli eventuali
-      obblighi di conservazione previsti dalla legge. Adottiamo misure tecniche e
-      organizzative adeguate per proteggere i dati da accessi non autorizzati, perdita o
-      distruzione.
+      We retain your data for as long as your account exists. When you delete your
+      account, the associated personal data is removed, except for content you have made
+      public (see "Public content") and any retention obligations required by law. We
+      apply appropriate technical and organizational measures to protect data against
+      unauthorized access, loss or destruction.
     </p>
 
-    <h2>I tuoi diritti</h2>
+    <h2>Your rights</h2>
     <p>
-      In qualità di interessato hai il diritto di accedere ai tuoi dati, rettificarli,
-      cancellarli, limitarne o opporti al trattamento, nonché alla portabilità dei dati,
-      ai sensi degli artt. 15-22 GDPR. Puoi esercitare questi diritti scrivendo a
-      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>. Hai inoltre il
-      diritto di proporre reclamo all'Autorità Garante per la protezione dei dati
-      personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).
+      As a data subject you have the right to access, rectify, erase, restrict or object
+      to the processing of your data, as well as the right to data portability, under
+      Articles 15-22 GDPR. You can exercise these rights by writing to
+      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>. You also have the
+      right to lodge a complaint with the Italian Data Protection Authority
+      (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).
     </p>
 
-    <h2>Contenuti pubblici</h2>
+    <h2>Public content</h2>
     <p>
-      Quando scegli di pubblicare un prompt nella sezione community, questo diventa
-      <strong>visibile e accessibile a chiunque</strong>. Ti invitiamo a
-      <strong>non inserire dati personali, riservati o sensibili</strong> nei prompt che
-      rendi pubblici: tali contenuti sono resi pubblici per tua libera scelta e possono
-      essere consultati, copiati e riutilizzati da altri utenti (vedi i Termini di
-      Servizio).
+      When you choose to publish a prompt in the community section, it becomes
+      <strong>visible and accessible to anyone</strong>. Please
+      <strong>do not include personal, confidential or sensitive data</strong> in prompts
+      you make public: such content is made public by your own choice and may be viewed,
+      copied and reused by other users (see the Terms of Service).
     </p>
 
-    <h2 id="cookie">Cookie</h2>
+    <h2 id="cookie">Cookies</h2>
     <p>
-      MyPrompt utilizza esclusivamente <strong>cookie e tecnologie di archiviazione
-      strettamente necessari</strong> al funzionamento del Servizio. Non utilizziamo
-      cookie di profilazione o di analytics, né strumenti di tracciamento di terze parti.
+      MyPrompt uses only <strong>strictly necessary cookies and storage
+      technologies</strong> required for the Service to function. We do not use profiling
+      or analytics cookies, nor any third-party tracking tools.
     </p>
     <ul>
       <li>
-        <strong>Sessione di autenticazione (Firebase Authentication)</strong>: necessaria
-        per mantenerti autenticato. Senza di essa il login non funziona.
+        <strong>Authentication session (Firebase Authentication)</strong>: required to
+        keep you signed in. Without it, login does not work.
       </li>
       <li>
-        <strong>Preferenze locali</strong>: archiviazione nel browser (localStorage) di
-        impostazioni quali il tema dell'interfaccia e la conferma di presa visione di
-        questa informativa cookie.
+        <strong>Local preferences</strong>: browser storage (localStorage) of settings
+        such as the interface theme and your acknowledgment of this cookie notice.
       </li>
     </ul>
     <p>
-      Trattandosi di strumenti tecnici strettamente necessari, non è richiesto il
-      consenso preventivo dell'utente.
+      As these are strictly necessary technical tools, no prior user consent is required.
     </p>
 
-    <h2>Modifiche a questa informativa</h2>
+    <h2>Changes to this policy</h2>
     <p>
-      Potremo aggiornare la presente Privacy Policy nel tempo. La data in cima alla
-      pagina indica l'ultimo aggiornamento; le modifiche sostanziali saranno comunicate
-      tramite il Servizio.
+      We may update this Privacy Policy over time. The date at the top of the page
+      indicates the last update; material changes will be communicated through the
+      Service.
     </p>
 
-    <h2>Contatti</h2>
+    <h2>Contact</h2>
     <p>
-      Per qualsiasi richiesta relativa al trattamento dei dati:
+      For any request regarding data processing:
       <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
     </p>
   </LegalLayout>
@@ -134,12 +128,12 @@
 import LegalLayout from '@/components/pages/LegalLayout.vue'
 import { useSeoHead } from '@/composables/seo/useSeoHead'
 
-const LAST_UPDATED = '3 giugno 2026'
+const LAST_UPDATED = 'June 3, 2026'
 
 useSeoHead({
   title: 'Privacy Policy',
   description:
-    'Come MyPrompt raccoglie, utilizza e protegge i dati personali degli utenti, inclusa la cookie policy.',
+    'How MyPrompt collects, uses and protects users’ personal data, including the cookie policy.',
   canonicalPath: '/privacy',
 })
 </script>

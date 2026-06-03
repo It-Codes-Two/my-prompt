@@ -1,96 +1,92 @@
 <template>
   <LegalLayout title="Terms of Service" :last-updated="LAST_UPDATED">
     <p>
-      Utilizzando MyPrompt (di seguito "il Servizio") accetti i presenti Termini di
-      Servizio. Se non li accetti, ti preghiamo di non utilizzare il Servizio.
+      By using MyPrompt (the "Service") you agree to these Terms of Service. If you do not
+      agree, please do not use the Service.
     </p>
 
-    <h2>Il servizio</h2>
+    <h2>The service</h2>
     <p>
-      MyPrompt è uno strumento che consente di salvare, organizzare e riutilizzare prompt
-      per piattaforme di intelligenza artificiale, inclusa la possibilità di condividere
-      prompt pubblicamente nella sezione community. Il Servizio è gestito da
-      <strong>Alessio Allegrini</strong> e <strong>Tommaso Musetti</strong>, persone
-      fisiche operanti in Italia. Il Servizio è attualmente offerto a titolo gratuito.
+      MyPrompt is a tool that lets you save, organize and reuse prompts for artificial
+      intelligence platforms, including the ability to share prompts publicly in the
+      community section. The Service is operated by <strong>Alessio Allegrini</strong> and
+      <strong>Tommaso Musetti</strong>, natural persons based in Italy. The Service is
+      currently offered free of charge.
     </p>
 
     <h2>Account</h2>
     <p>
-      Per utilizzare il Servizio devi registrare un account fornendo informazioni
-      veritiere e aggiornate. Sei responsabile della riservatezza delle tue credenziali e
-      di ogni attività svolta tramite il tuo account. Il Servizio non è destinato a minori
-      di 14 anni.
+      To use the Service you must register an account and provide truthful, up-to-date
+      information. You are responsible for keeping your credentials confidential and for
+      all activity carried out through your account. The Service is not intended for
+      children under 14.
     </p>
 
-    <h2>Uso accettabile</h2>
-    <p>Utilizzando il Servizio ti impegni a non:</p>
+    <h2>Acceptable use</h2>
+    <p>When using the Service, you agree not to:</p>
     <ul>
-      <li>violare leggi applicabili o diritti di terzi;</li>
+      <li>violate applicable laws or the rights of third parties;</li>
       <li>
-        pubblicare contenuti illegali, offensivi, diffamatori, o che violino diritti di
-        proprietà intellettuale altrui;
+        publish content that is unlawful, offensive, defamatory, or that infringes others'
+        intellectual property rights;
       </li>
       <li>
-        tentare di compromettere la sicurezza, l'integrità o la disponibilità del
-        Servizio (es. accessi non autorizzati, abusi automatizzati, sovraccarico);
+        attempt to compromise the security, integrity or availability of the Service
+        (e.g. unauthorized access, automated abuse, overload);
       </li>
-      <li>utilizzare il Servizio per inviare spam o contenuti ingannevoli.</li>
+      <li>use the Service to send spam or deceptive content.</li>
     </ul>
     <p>
-      Ci riserviamo il diritto di sospendere o chiudere account che violino i presenti
-      Termini.
+      We reserve the right to suspend or terminate accounts that violate these Terms.
     </p>
 
-    <h2>Contenuti degli utenti</h2>
+    <h2>User content</h2>
     <p>
-      Mantieni la <strong>proprietà</strong> dei prompt e dei contenuti che crei. I
-      contenuti che mantieni privati restano accessibili solo a te.
+      You retain <strong>ownership</strong> of the prompts and content you create. Content
+      you keep private remains accessible only to you.
     </p>
     <p>
-      Quando scegli di <strong>pubblicare un prompt nella community</strong>, riconosci e
-      accetti che esso diventa pubblicamente accessibile e che concedi a MyPrompt e a tutti
-      gli altri utenti una <strong>licenza mondiale, gratuita, non esclusiva, perpetua e
-      irrevocabile</strong> di consultare, copiare, utilizzare, modificare e ridistribuire
-      tale prompt nell'ambito del Servizio. Tale licenza <strong>rimane valida anche dopo
-      l'eventuale rimozione del prompt o la cancellazione del tuo account</strong>, poiché
-      altri utenti potrebbero averne già fatto copia. Sei l'unico responsabile dei
-      contenuti che pubblichi e garantisci di averne i diritti necessari.
-    </p>
-
-    <h2>Disponibilità del servizio</h2>
-    <p>
-      Il Servizio è fornito "così com'è" ("as is") e "come disponibile", senza garanzie di
-      alcun tipo. Non garantiamo che il Servizio sarà sempre disponibile, ininterrotto o
-      privo di errori, e ci riserviamo il diritto di modificarlo o sospenderlo in qualsiasi
-      momento.
+      When you choose to <strong>publish a prompt in the community</strong>, you
+      acknowledge and agree that it becomes publicly accessible and that you grant MyPrompt
+      and all other users a <strong>worldwide, royalty-free, non-exclusive, perpetual and
+      irrevocable license</strong> to view, copy, use, modify and redistribute that prompt
+      within the Service. This license <strong>remains valid even after the prompt is
+      removed or your account is deleted</strong>, since other users may already have made
+      a copy. You are solely responsible for the content you publish and warrant that you
+      hold the necessary rights to it.
     </p>
 
-    <h2>Limitazione di responsabilità</h2>
+    <h2>Service availability</h2>
     <p>
-      Nei limiti massimi consentiti dalla legge, i gestori del Servizio non saranno
-      responsabili per danni indiretti, incidentali o conseguenti derivanti dall'uso o
-      dall'impossibilità di utilizzare il Servizio, inclusa l'eventuale perdita di dati o
-      contenuti. Ti invitiamo a conservare copie autonome dei contenuti per te importanti.
+      The Service is provided "as is" and "as available", without warranties of any kind.
+      We do not guarantee that the Service will always be available, uninterrupted or
+      error-free, and we reserve the right to modify or suspend it at any time.
     </p>
 
-    <h2>Modifiche ai termini</h2>
+    <h2>Limitation of liability</h2>
     <p>
-      Potremo aggiornare i presenti Termini nel tempo. La data in cima alla pagina indica
-      l'ultimo aggiornamento; le modifiche sostanziali saranno comunicate tramite il
-      Servizio. L'uso continuato del Servizio dopo la pubblicazione delle modifiche ne
-      costituisce accettazione.
+      To the maximum extent permitted by law, the operators of the Service shall not be
+      liable for any indirect, incidental or consequential damages arising from the use of
+      or inability to use the Service, including any loss of data or content. We encourage
+      you to keep independent copies of content that is important to you.
     </p>
 
-    <h2>Legge applicabile</h2>
+    <h2>Changes to these terms</h2>
     <p>
-      I presenti Termini sono regolati dalla legge italiana. Per le controversie con
-      consumatori si applica il foro inderogabile previsto dalla normativa a tutela del
-      consumatore.
+      We may update these Terms over time. The date at the top of the page indicates the
+      last update; material changes will be communicated through the Service. Continued
+      use of the Service after changes are published constitutes acceptance.
     </p>
 
-    <h2>Contatti</h2>
+    <h2>Governing law</h2>
     <p>
-      Per domande sui presenti termini:
+      These Terms are governed by Italian law. For disputes with consumers, the mandatory
+      jurisdiction provided by consumer protection law applies.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For questions about these terms:
       <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
     </p>
   </LegalLayout>
@@ -100,11 +96,11 @@
 import LegalLayout from '@/components/pages/LegalLayout.vue'
 import { useSeoHead } from '@/composables/seo/useSeoHead'
 
-const LAST_UPDATED = '3 giugno 2026'
+const LAST_UPDATED = 'June 3, 2026'
 
 useSeoHead({
   title: 'Terms of Service',
-  description: 'I termini e le condizioni di utilizzo del servizio MyPrompt.',
+  description: 'The terms and conditions for using the MyPrompt service.',
   canonicalPath: '/terms',
 })
 </script>

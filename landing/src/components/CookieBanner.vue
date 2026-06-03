@@ -11,14 +11,14 @@
         style="background-color: var(--surface); border-color: var(--border)"
       >
         <p class="flex-1 text-[13px] leading-relaxed" style="color: var(--muted)">
-          Usiamo solo cookie strettamente necessari al funzionamento del servizio.
-          Nessun tracciamento.
+          We only use cookies strictly necessary for the service to work.
+          No tracking.
           <a
             href="https://app.myprompt.dev/privacy#cookie"
             class="hover:underline whitespace-nowrap"
             style="color: var(--accent)"
           >
-            Scopri di più
+            Learn more
           </a>
         </p>
         <button
@@ -27,7 +27,7 @@
           style="background-color: var(--accent); border-color: var(--accent)"
           @click="accept"
         >
-          Ho capito
+          Got it
         </button>
       </div>
     </div>
