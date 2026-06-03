@@ -20,4 +20,15 @@ export default defineConfig({
   optimizeDeps: {
     entries: ['src/**/*.{vue,ts,tsx}'],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) return 'firebase'
+          if (id.includes('node_modules/vuefire')) return 'vuefire'
+          if (id.includes('node_modules/vue-router') || id.includes('node_modules/vue/') || id.includes('node_modules/@unhead')) return 'vendor'
+        },
+      },
+    },
+  },
 })

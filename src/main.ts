@@ -4,7 +4,6 @@ import { VueFire, VueFireAuth } from 'vuefire'
 import { firebaseApp } from './config/firebase'
 import router from './router'
 import App from './App.vue'
-import 'driver.js/dist/driver.css'
 import './assets/main.css'
 
 const savedTheme = localStorage.getItem('mp-theme') ?? 'dark'

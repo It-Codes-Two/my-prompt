@@ -1,5 +1,4 @@
 import { ref, watch, nextTick, onMounted, type Ref } from 'vue'
-import { driver } from 'driver.js'
 import { useCurrentUser } from 'vuefire'
 import { doc, updateDoc } from 'firebase/firestore'
 import { db } from '@/config/firebase'
@@ -70,7 +69,11 @@ export function useTour(deps: TourDeps) {
     }
   }
 
-  function startTour() {
+  async function startTour() {
+    const [{ driver }] = await Promise.all([
+      import('driver.js'),
+      import('driver.js/dist/driver.css'),
+    ])
     const driverObj = driver({
       allowClose: false,
       showProgress: true,
