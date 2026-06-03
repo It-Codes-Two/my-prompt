@@ -121,4 +121,5 @@ export interface DashboardContext {
   editor: DashboardEditorContext
   folders: DashboardFoldersContext
   layout: DashboardLayoutContext
+  promptsPending: Ref<boolean>
 }

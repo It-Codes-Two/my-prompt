@@ -30,8 +30,12 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-2">
+        <template v-if="promptsPending">
+          <SkeletonPromptCard v-for="n in 6" :key="n" />
+        </template>
+
         <div
-          v-if="count === 0"
+          v-else-if="count === 0"
           class="flex flex-col items-center justify-center h-full text-center px-4 py-10"
         >
           <ClipboardList :size="36" class="mb-4 text-[var(--muted)] opacity-40 shrink-0" />
@@ -49,22 +53,24 @@
           </button>
         </div>
 
-        <PromptCard
-          v-for="p in prompts"
-          :key="p.id"
-          :prompt="p"
-          :active="selectedId === p.id"
-          :time-ago="timeAgo(p.updatedAt)"
-          :folders="foldersList"
-          :is-dragging="draggingPromptId === p.id"
-          @click="selection.selectPrompt(p.id)"
-          @duplicate="editor.duplicatePrompt(p)"
-          @favorite="editor.toggleFavoritePrompt(p)"
-          @delete="editor.requestDeletePrompt(p.id, p.title || 'Untitled')"
-          @move="folderId => folders.movePromptToFolder(p.id, folderId)"
-          @drag-start="folders.onPromptDragStart($event)"
-          @drag-end="folders.onPromptDragEnd()"
-        />
+        <template v-else>
+          <PromptCard
+            v-for="p in prompts"
+            :key="p.id"
+            :prompt="p"
+            :active="selectedId === p.id"
+            :time-ago="timeAgo(p.updatedAt)"
+            :folders="foldersList"
+            :is-dragging="draggingPromptId === p.id"
+            @click="selection.selectPrompt(p.id)"
+            @duplicate="editor.duplicatePrompt(p)"
+            @favorite="editor.toggleFavoritePrompt(p)"
+            @delete="editor.requestDeletePrompt(p.id, p.title || 'Untitled')"
+            @move="folderId => folders.movePromptToFolder(p.id, folderId)"
+            @drag-start="folders.onPromptDragStart($event)"
+            @drag-end="folders.onPromptDragEnd()"
+          />
+        </template>
       </div>
     </div>
 
@@ -76,11 +82,12 @@
 import { computed } from 'vue'
 import { ClipboardList, Plus } from '@lucide/vue'
 import PromptCard from '@/components/pages/PromptCard.vue'
+import SkeletonPromptCard from '@/components/ui/SkeletonPromptCard.vue'
 import ResizeHandle from '@/components/ui/ResizeHandle.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 import { timeAgo } from '@/utils/timeAgo'
 
-const { filters, selection, folders, editor, layout } = useDashboardContext()
+const { filters, selection, folders, editor, layout, promptsPending } = useDashboardContext()
 
 const prompts = filters.filteredPrompts
 const filterLabel = filters.filterLabel

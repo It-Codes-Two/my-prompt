@@ -35,8 +35,8 @@
         </div>
 
         <!-- Loading -->
-        <div v-if="pending" class="text-center py-16">
-          <p class="text-[14px] text-[var(--muted)]">Loading…</p>
+        <div v-if="pending" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+          <SkeletonCommunityCard v-for="n in 6" :key="n" />
         </div>
 
         <!-- Grid risultati -->
@@ -105,8 +105,10 @@
       </section>
 
       <!-- Category sections -->
-      <div v-if="pending" class="text-center py-16">
-        <p class="text-[14px] text-[var(--muted)]">Loading…</p>
+      <div v-if="pending" class="px-6 py-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+          <SkeletonCommunityCard v-for="n in 9" :key="n" />
+        </div>
       </div>
 
       <div v-else class="px-6 py-12 max-w-7xl mx-auto space-y-14">
@@ -152,6 +154,7 @@ import { useCurrentUser } from "vuefire";
 import CommunityPromptCard from "@/components/pages/community/prompt/CommunityPromptCard.vue";
 import CommunityEmptyState from "@/components/pages/community/layout/CommunityEmptyState.vue";
 import CommunityCategorySection from "@/components/pages/community/layout/CommunityCategorySection.vue";
+import SkeletonCommunityCard from "@/components/ui/SkeletonCommunityCard.vue";
 import { useCommunityContext } from "@/composables/community/useCommunityContext";
 import { useCommunityRoutes } from "@/composables/community/useCommunityRoutes";
 

@@ -68,5 +68,5 @@ export function usePrompts() {
     })
   }
 
-  return { prompts, createPrompt, updatePrompt, deletePrompt, touchPrompt }
+  return { prompts, promptsPending: prompts.pending, createPrompt, updatePrompt, deletePrompt, touchPrompt }
 }

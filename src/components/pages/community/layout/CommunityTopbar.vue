@@ -1,6 +1,6 @@
 <template>
   <header class="h-16 flex items-center px-5 sm:px-8 gap-4 border-b border-[var(--border)] shrink-0 bg-[var(--bg)]">
-    <!-- Back arrow (prompt detail on mobile) -->
+    <!-- Back arrow (prompt detail) -->
     <button
       v-if="isPromptDetail"
       type="button"
@@ -9,6 +9,17 @@
       @click="goBack"
     >
       <ArrowLeft :size="18" />
+    </button>
+
+    <!-- Hamburger (mobile, non-detail) -->
+    <button
+      v-else-if="!isDesktop"
+      type="button"
+      class="w-8 h-8 grid place-items-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] rounded-[var(--radius-sm)] transition-colors shrink-0 cursor-pointer"
+      aria-label="Open menu"
+      @click="layout.toggleSidebar()"
+    >
+      <Menu :size="18" />
     </button>
 
     <!-- Logo -->
@@ -56,18 +67,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft } from '@lucide/vue'
+import { ArrowLeft, Menu } from '@lucide/vue'
 import { useCurrentUser } from 'vuefire'
 import AppLogo from '@/components/ui/AppLogo.vue'
+import { useCommunityContext } from '@/composables/community/useCommunityContext'
 import { useCommunityRoutes } from '@/composables/community/useCommunityRoutes'
 import { useAuth } from '@/composables/auth/useAuth'
 
 const route = useRoute()
 const router = useRouter()
+const { layout } = useCommunityContext()
 const { featuredRoute } = useCommunityRoutes()
 const user = useCurrentUser()
 const { logout } = useAuth()
 
+const isDesktop = layout.isDesktop
 const isLoggedIn = computed(() => Boolean(user.value))
 const isPromptDetail = computed(() => route.name === 'dashboard-community-prompt')
 
