@@ -19,12 +19,8 @@ export function usePlan() {
   const isPro = computed(() => plan.value === 'pro')
   const limits = computed(() => PLAN_LIMITS[plan.value])
 
-  const canCreatePrompt = computed(
-    () => (prompts.value?.length ?? 0) < limits.value.maxPrompts,
-  )
-  const canCreateFolder = computed(
-    () => (folders.value?.length ?? 0) < limits.value.maxFolders,
-  )
+  const canCreatePrompt = computed(() => true)
+  const canCreateFolder = computed(() => true)
 
   const promptUsage = computed(() => ({
     current: prompts.value?.length ?? 0,

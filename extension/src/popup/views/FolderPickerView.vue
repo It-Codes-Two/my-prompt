@@ -54,26 +54,17 @@
     >
       <div class="bg-ext-surface border border-ext rounded-ext-sm p-4 flex flex-col gap-3">
         <div>
-          <p class="text-[13px] font-semibold text-ext-fg">Limit reached</p>
+          <p class="text-[13px] font-semibold text-ext-fg">Pro plan</p>
           <p class="text-[11px] text-ext-muted mt-1 leading-relaxed">
-            The Free plan allows up to 5 prompts. Upgrade to Pro for unlimited.
+            Unlimited prompts and folders. Coming soon.
           </p>
         </div>
-        <div class="flex gap-2">
-          <button
-            @click="showUpgrade = false"
-            class="flex-1 bg-transparent border border-ext rounded-ext-sm py-2 text-[12px] text-ext-fg hover:bg-ext-hover transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            @click="openWebApp"
-            class="flex-1 border-none rounded-ext-sm py-2 text-[12px] font-medium text-white hover:opacity-90 transition-opacity"
-            style="background: var(--ext-accent)"
-          >
-            Go Pro →
-          </button>
-        </div>
+        <button
+          @click="showUpgrade = false"
+          class="bg-transparent border border-ext rounded-ext-sm py-2 text-[12px] text-ext-fg hover:bg-ext-hover transition-colors"
+        >
+          OK
+        </button>
       </div>
     </div>
   </div>
@@ -84,10 +75,8 @@ import { ref, onMounted } from 'vue'
 import { ArrowLeft, Folder, FileText, Loader2 } from '@lucide/vue'
 import { usePopupNavigation } from '../composables/usePopupNavigation'
 import { currentUser } from '../composables/useExtensionAuth'
-import { getFolders, saveNewPrompt, getUserPlan, getPromptsCount } from '../composables/useExtensionFirestore'
+import { getFolders, saveNewPrompt } from '../composables/useExtensionFirestore'
 import type { FolderWithId } from '../composables/useExtensionFirestore'
-
-const FREE_PLAN_MAX_PROMPTS = 5
 
 const props = defineProps<{
   currentText: string
@@ -116,15 +105,6 @@ async function save(folderId: string | null) {
   const uid = currentUser.value?.uid
   if (!uid || saving.value) return
 
-  const userPlan = await getUserPlan(uid)
-  if (userPlan === 'free') {
-    const count = await getPromptsCount(uid)
-    if (count >= FREE_PLAN_MAX_PROMPTS) {
-      showUpgrade.value = true
-      return
-    }
-  }
-
   saving.value = true
   error.value = ''
   try {
@@ -137,8 +117,4 @@ async function save(folderId: string | null) {
   }
 }
 
-function openWebApp() {
-  window.open('https://app.myprompt.app/settings?section=subscription', '_blank')
-  window.close()
-}
 </script>
