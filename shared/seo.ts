@@ -4,7 +4,7 @@
 // NOTE: `functions/` non può importare fuori dal suo `rootDir: src`, quindi
 // tiene una copia sincronizzata in `functions/src/seo.ts`. Se cambi qui,
 // aggiorna anche lì.
-export const SITE_ORIGIN = 'https://app.myprompt.app'
+export const SITE_ORIGIN = 'https://app.myprompt.dev'
 
 /** Costruisce un URL assoluto canonico da un path applicativo. */
 export function canonicalUrl(path: string): string {
