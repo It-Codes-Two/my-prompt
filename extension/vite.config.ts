@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => ({
       disableAutoLaunch: true,
       skipManifestValidation: true,
       transformManifest(manifest) {
+        if (process.env.BROWSER === 'firefox' && manifest.background?.service_worker) {
+          manifest.background = { scripts: [manifest.background.service_worker] }
+        }
         if (mode === 'development') {
           manifest.content_security_policy = {
             extension_pages: "script-src 'self' http://localhost:5173; object-src 'self'",

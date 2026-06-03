@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --mode development",
     "build": "node_modules/.bin/vite build",
-    "build:firefox": "BROWSER=firefox node_modules/.bin/vite build"
+    "build:firefox": "BROWSER=firefox node_modules/.bin/vite build",
+    "zip:firefox": "BROWSER=firefox node_modules/.bin/vite build && cd dist && zip -r ../myprompt-firefox.zip ."
   },
   "dependencies": {
     "@lucide/vue": "^1.16.0",
