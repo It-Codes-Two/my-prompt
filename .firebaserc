@@ -2,6 +2,13 @@
   "projects": {
     "MyPrompt": "my-prompt-265e8"
   },
-  "targets": {},
+  "targets": {
+    "my-prompt-265e8": {
+      "hosting": {
+        "app": ["my-prompt-app"],
+        "landing": ["my-prompt-265e8"]
+      }
+    }
+  },
   "etags": {}
 }
