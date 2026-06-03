@@ -28,7 +28,7 @@ test.describe('Community', () => {
     await expect(page).toHaveURL(/\/dashboard/)
   })
 
-  test('variabili community si compilano e aggiornano il preview', async ({ page }) => {
+  test('variabili community accettano un valore', async ({ page }) => {
     await page.goto('/p/professional-email')
     // Wait for the variable form to appear
     await expect(page.locator('input[placeholder="Value for recipient"]')).toBeVisible({
@@ -37,7 +37,7 @@ test.describe('Community', () => {
 
     await page.locator('input[placeholder="Value for recipient"]').fill('Alice')
 
-    // The filled preview section should show the value
-    await expect(page.getByText('Alice')).toBeVisible()
+    // The variable input holds the entered value
+    await expect(page.locator('input[placeholder="Value for recipient"]')).toHaveValue('Alice')
   })
 })

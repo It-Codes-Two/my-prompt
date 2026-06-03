@@ -1,7 +1,6 @@
 import { ref, computed, watch, type Ref, type ComputedRef } from 'vue'
 import {
   extractVariables,
-  fillPromptTemplate,
   removeVariableFromContent,
   syncVariableValues,
 } from '@/composables/data/usePromptVariables'
@@ -16,10 +15,6 @@ export function useEditorVariables(
   const newVarName = ref('')
 
   const editorVariables = computed(() => extractVariables(editorContent.value))
-
-  const filledPreview = computed(() =>
-    fillPromptTemplate(editorContent.value, editorVariableValues.value),
-  )
 
   watch(editorVariables, vars => {
     editorVariableValues.value = syncVariableValues(vars, editorVariableValues.value)
@@ -67,7 +62,6 @@ export function useEditorVariables(
   return {
     editorVariableValues,
     editorVariables,
-    filledPreview,
     showInsertVar,
     newVarName,
     setVariableValue,

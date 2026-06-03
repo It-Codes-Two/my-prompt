@@ -17,7 +17,6 @@
       :prompt="prompt"
       :variables="variables"
       :variable-values="variableValues"
-      :preview="filledPreview"
       :copy-success="copySuccess"
       :save-success="saveSuccess"
       :saving="saving"
@@ -54,7 +53,6 @@ const {
   prompt,
   variables,
   variableValues,
-  filledPreview,
   copySuccess,
   saveSuccess,
   saving,

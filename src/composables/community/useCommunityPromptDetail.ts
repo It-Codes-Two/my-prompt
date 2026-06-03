@@ -4,7 +4,7 @@ import { useCurrentUser } from 'vuefire'
 import { usePublicPromptBySlug } from './usePublicPrompts'
 import { useCommunityPromptActions } from './useCommunityPromptActions'
 import { useForkPrompt } from './useForkPrompt'
-import { extractVariables, fillPromptTemplate, syncVariableValues } from '@/composables/data/usePromptVariables'
+import { extractVariables, syncVariableValues } from '@/composables/data/usePromptVariables'
 
 export function useCommunityPromptDetail(slug: Ref<string> | ComputedRef<string>) {
   const router = useRouter()
@@ -17,10 +17,6 @@ export function useCommunityPromptDetail(slug: Ref<string> | ComputedRef<string>
 
   const variables = computed(() => extractVariables(prompt.value?.content ?? ''))
   const variableValues = ref<Record<string, string>>({})
-
-  const filledPreview = computed(() =>
-    prompt.value ? fillPromptTemplate(prompt.value.content, variableValues.value) : '',
-  )
 
   const { copySuccess, copyPromptToClipboard } = useCommunityPromptActions()
   const { forkPublicPrompt } = useForkPrompt()
@@ -80,7 +76,6 @@ export function useCommunityPromptDetail(slug: Ref<string> | ComputedRef<string>
     prompt,
     variables,
     variableValues,
-    filledPreview,
     copySuccess,
     saveSuccess,
     saving,
