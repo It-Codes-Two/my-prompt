@@ -13,13 +13,17 @@ export default defineConfig(({ mode }) => ({
       disableAutoLaunch: true,
       skipManifestValidation: true,
       transformManifest(manifest) {
+        if (manifest.permissions) {
+          manifest.permissions = manifest.permissions.filter(p => p !== 'scripting')
+        }
         if (process.env.BROWSER === 'firefox' && manifest.background?.service_worker) {
           manifest.background = { scripts: [manifest.background.service_worker] }
         }
-        if (mode === 'development') {
-          manifest.content_security_policy = {
-            extension_pages: "script-src 'self' http://localhost:5173; object-src 'self'",
-          }
+        manifest.content_security_policy = {
+          extension_pages:
+            mode === 'development'
+              ? "script-src 'self' http://localhost:5173; object-src 'self'"
+              : "script-src 'self'; object-src 'self'",
         }
         return manifest
       },

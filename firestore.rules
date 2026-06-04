@@ -66,21 +66,8 @@ service cloud.firestore {
                && d.title is string && d.title.size() <= 500
                && d.content is string && d.content.size() <= 20000
                && d.description is string && d.description.size() <= 4000
+               && d.tags is list && d.tags.size() <= 20
                && d.status in ['published', 'draft'];
-      }
-
-      // Qualunque utente autenticato può incrementare SOLO i contatori
-      // (fork/copy) su un prompt pubblicato, senza poter decrementare né
-      // toccare altri campi. MVP: per impedire valori arbitrari, migrare a
-      // una Cloud Function con increment lato server.
-      function isCounterOnlyUpdate() {
-        return isSignedIn()
-               && resource.data.status == 'published'
-               && request.resource.data.diff(resource.data).affectedKeys()
-                    .hasOnly(['forkCount', 'copyCount', 'updatedAt'])
-               && request.resource.data.authorId == resource.data.authorId
-               && request.resource.data.forkCount >= resource.data.forkCount
-               && request.resource.data.copyCount >= resource.data.copyCount;
       }
 
       // resource == null → consente il get di uno slug inesistente (ritorna "non
@@ -90,10 +77,14 @@ service cloud.firestore {
                   || resource.data.status == 'published'
                   || isAuthor();
       allow create: if isSignedIn() && validPublic(request.resource.data);
-      allow update: if (isAuthor()
-                        && request.resource.data.authorId == resource.data.authorId
-                        && validPublic(request.resource.data))
-                    || isCounterOnlyUpdate();
+      // I contatori fork/copy sono scrivibili solo lato server (Cloud Function
+      // incrementPromptCounter via Admin SDK): nemmeno l'autore può cambiarli dal
+      // client, così non si possono impostare valori arbitrari.
+      allow update: if isAuthor()
+                    && request.resource.data.authorId == resource.data.authorId
+                    && request.resource.data.forkCount == resource.data.forkCount
+                    && request.resource.data.copyCount == resource.data.copyCount
+                    && validPublic(request.resource.data);
       allow delete: if isAuthor();
     }
 

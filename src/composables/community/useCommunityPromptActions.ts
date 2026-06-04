@@ -1,7 +1,6 @@
 import { ref } from 'vue'
-import { increment, updateDoc } from 'firebase/firestore'
-import { publicPromptRef } from '@/config/firebase'
 import { fillPromptTemplate } from '@/composables/data/usePromptVariables'
+import { incrementPromptCounter } from './incrementPromptCounter'
 import type { PublicPrompt } from '@/types'
 
 const COPY_FLASH_MS = 2000
@@ -16,12 +15,8 @@ export function useCommunityPromptActions() {
     copyTimer = setTimeout(() => { copySuccess.value = false }, COPY_FLASH_MS)
   }
 
-  async function incrementCopyCount(slug: string) {
-    await updateDoc(publicPromptRef(slug), {
-      copyCount: increment(1),
-    }).catch(() => {
-      // best effort
-    })
+  function incrementCopyCount(slug: string) {
+    void incrementPromptCounter(slug, 'copy')
   }
 
   async function copyPromptToClipboard(

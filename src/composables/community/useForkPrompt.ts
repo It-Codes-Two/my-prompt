@@ -1,13 +1,8 @@
-import {
-  addDoc,
-  getDoc,
-  increment,
-  serverTimestamp,
-  updateDoc,
-} from 'firebase/firestore'
+import { addDoc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { useCurrentUser } from 'vuefire'
 import { promptsRef, publicPromptRef } from '@/config/firebase'
 import { findSeedPublicPrompt, seedToForkSource } from '@/utils/communitySeedAdapter'
+import { incrementPromptCounter } from './incrementPromptCounter'
 import type { PublicPrompt } from '@/types'
 
 const FORK_QUERY_KEY = 'fork'
@@ -49,9 +44,7 @@ export function useForkPrompt() {
 
       const newId = await createPrivatePromptFromSource(user.value.uid, source)
 
-      await updateDoc(publicPromptRef(slug), {
-        forkCount: increment(1),
-      }).catch(() => {})
+      void incrementPromptCounter(slug, 'fork')
 
       return newId
     }

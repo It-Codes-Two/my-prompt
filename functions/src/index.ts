@@ -5,3 +5,4 @@ initializeApp()
 setGlobalOptions({ region: 'europe-west1' })
 
 export { ssr } from './ssr'
+export { incrementPromptCounter } from './counters'

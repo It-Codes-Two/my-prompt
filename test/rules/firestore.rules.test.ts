@@ -20,6 +20,13 @@ const PROJECT_ID = 'myprompt-rules-test'
 const ALICE = 'alice'
 const BOB = 'bob'
 
+// `firebase emulators:exec` esporta FIRESTORE_EMULATOR_HOST con la porta reale
+// (da firebase.json). Leggerla qui evita di hardcodare una porta che diverge
+// dalla config dell'emulatore.
+const [EMU_HOST, EMU_PORT] = (
+  process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080'
+).split(':')
+
 let testEnv: RulesTestEnvironment
 
 function db(uid?: string): Firestore {
@@ -59,8 +66,8 @@ beforeAll(async () => {
     projectId: PROJECT_ID,
     firestore: {
       rules: readFileSync(resolve(__dirname, '../../firestore.rules'), 'utf8'),
-      host: '127.0.0.1',
-      port: 8080,
+      host: EMU_HOST,
+      port: Number(EMU_PORT),
     },
   })
 })
@@ -168,32 +175,44 @@ describe('publicPrompts/{slug}', () => {
     await assertFails(updateDoc(doc(db(ALICE), 'publicPrompts/my-slug'), { authorId: BOB }))
   })
 
-  it('any signed-in user can increment forkCount on a published prompt', async () => {
+  it('non-author cannot write counters (server-only via Cloud Function)', async () => {
     await seed('publicPrompts/my-slug', publicPromptDoc())
-    await assertSucceeds(updateDoc(doc(db(BOB), 'publicPrompts/my-slug'), { forkCount: 1 }))
-  })
-
-  it('counter update cannot decrement', async () => {
-    await seed('publicPrompts/my-slug', publicPromptDoc({ forkCount: 5 }))
     await assertFails(updateDoc(doc(db(BOB), 'publicPrompts/my-slug'), { forkCount: 1 }))
-  })
-
-  it('counter-only update cannot piggyback other fields', async () => {
-    await seed('publicPrompts/my-slug', publicPromptDoc())
-    await assertFails(
-      updateDoc(doc(db(BOB), 'publicPrompts/my-slug'), { forkCount: 1, content: 'pwned' }),
-    )
-  })
-
-  it('non-author cannot increment counters on a draft', async () => {
-    await seed('publicPrompts/my-slug', publicPromptDoc({ status: 'draft' }))
     await assertFails(updateDoc(doc(db(BOB), 'publicPrompts/my-slug'), { copyCount: 1 }))
+  })
+
+  it('author cannot change counters from the client', async () => {
+    await seed('publicPrompts/my-slug', publicPromptDoc())
+    await assertFails(updateDoc(doc(db(ALICE), 'publicPrompts/my-slug'), { forkCount: 99 }))
+    await assertFails(updateDoc(doc(db(ALICE), 'publicPrompts/my-slug'), { copyCount: 99 }))
+  })
+
+  it('author can edit content without touching counters', async () => {
+    await seed('publicPrompts/my-slug', publicPromptDoc({ forkCount: 5, copyCount: 3 }))
+    await assertSucceeds(
+      updateDoc(doc(db(ALICE), 'publicPrompts/my-slug'), { content: 'updated body' }),
+    )
   })
 
   it('only the author can delete', async () => {
     await seed('publicPrompts/my-slug', publicPromptDoc())
     await assertFails(deleteDoc(doc(db(BOB), 'publicPrompts/my-slug')))
     await assertSucceeds(deleteDoc(doc(db(ALICE), 'publicPrompts/my-slug')))
+  })
+
+  it('rejects create when tags is not a list', async () => {
+    await assertFails(
+      setDoc(doc(db(ALICE), 'publicPrompts/my-slug'), publicPromptDoc({ tags: 'x' })),
+    )
+  })
+
+  it('rejects create with an oversized tags list', async () => {
+    await assertFails(
+      setDoc(
+        doc(db(ALICE), 'publicPrompts/my-slug'),
+        publicPromptDoc({ tags: Array.from({ length: 21 }, (_, i) => `t${i}`) }),
+      ),
+    )
   })
 })
 

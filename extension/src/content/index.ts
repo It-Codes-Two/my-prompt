@@ -14,12 +14,21 @@ const PLATFORM_MAP: Record<string, { getText(): string; injectText(t: string): v
 }
 const platform = PLATFORM_MAP[window.location.hostname.replace(/^www\./, '')] ?? generic
 
+const MAX_INJECT_LENGTH = 100_000
+
 chrome.runtime.onMessage.addListener(
-  (msg: PopupToContentMessage, _sender, reply: (r: ContentToPopupResponse) => void) => {
+  (msg: PopupToContentMessage, sender, reply: (r: ContentToPopupResponse) => void) => {
+    // Accetta solo messaggi originati dai componenti di questa estensione.
+    if (sender.id !== chrome.runtime.id) return
+
     if (msg.type === 'GET_CURRENT_TEXT') {
       const text = platform.getText()
       reply({ type: 'GET_CURRENT_TEXT_RESPONSE', text, hasText: text.length > 0 })
     } else if (msg.type === 'INJECT_TEXT') {
+      if (typeof msg.text !== 'string' || msg.text.length > MAX_INJECT_LENGTH) {
+        reply({ type: 'INJECT_TEXT_RESPONSE', success: false, error: 'invalid text' })
+        return
+      }
       try {
         platform.injectText(msg.text)
         reply({ type: 'INJECT_TEXT_RESPONSE', success: true })

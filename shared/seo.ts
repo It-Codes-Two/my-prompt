@@ -14,12 +14,12 @@ export function canonicalUrl(path: string): string {
 
 /** URL canonico di un prompt pubblico. */
 export function promptUrl(slug: string): string {
-  return canonicalUrl(`/p/${slug}`)
+  return canonicalUrl(`/p/${encodeURIComponent(slug)}`)
 }
 
 /** URL canonico di una tag-page community. */
 export function tagUrl(tag: string): string {
-  return canonicalUrl(`/community/tag/${tag}`)
+  return canonicalUrl(`/community/tag/${encodeURIComponent(tag)}`)
 }
 
 /** URL canonico della home community. */

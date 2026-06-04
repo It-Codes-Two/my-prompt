@@ -13,9 +13,9 @@ function canonicalUrl(path) {
     return `${exports.SITE_ORIGIN}${clean === '/' ? '' : clean}`;
 }
 function promptUrl(slug) {
-    return canonicalUrl(`/p/${slug}`);
+    return canonicalUrl(`/p/${encodeURIComponent(slug)}`);
 }
 function tagUrl(tag) {
-    return canonicalUrl(`/community/tag/${tag}`);
+    return canonicalUrl(`/community/tag/${encodeURIComponent(tag)}`);
 }
 //# sourceMappingURL=seo.js.map

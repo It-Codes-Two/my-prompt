@@ -45,6 +45,13 @@ function truncate(text: string, max = 160): string {
   return clean.length <= max ? clean : `${clean.slice(0, max - 1).trimEnd()}…`
 }
 
+// Gli slug dei prompt sono generati da MyPrompt e sempre [a-z0-9-]. Qualunque
+// altro input dall'URL è garbage (o un tentativo di injection): lo scartiamo al
+// confine prima di toccare Firestore o costruire HTML.
+function isValidSlug(slug: string): boolean {
+  return /^[a-z0-9-]{1,200}$/i.test(slug)
+}
+
 interface Meta {
   title: string
   description: string
@@ -59,12 +66,12 @@ function renderHtml(template: string, meta: Meta): string {
   const head = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}">`,
-    `<link rel="canonical" href="${meta.canonical}">`,
+    `<link rel="canonical" href="${escapeHtml(meta.canonical)}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="MyPrompt">`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}">`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}">`,
-    `<meta property="og:url" content="${meta.canonical}">`,
+    `<meta property="og:url" content="${escapeHtml(meta.canonical)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}">`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}">`,
@@ -128,7 +135,7 @@ async function renderPrompt(slug: string): Promise<{ html: string; status: numbe
       `<pre>${escapeHtml(data.content)}</pre>` +
       (data.tags?.length
         ? `<nav>${data.tags
-            .map(t => `<a href="${tagUrl(t)}">${escapeHtml(t)}</a>`)
+            .map(t => `<a href="${escapeHtml(tagUrl(t))}">${escapeHtml(t)}</a>`)
             .join(' ')}</nav>`
         : '') +
       `</main>`,
@@ -165,7 +172,7 @@ async function renderCommunity(tag?: string): Promise<{ html: string; status: nu
   const list = prompts
     .map(
       p =>
-        `<li><a href="${promptUrl(p.slug)}">${escapeHtml(p.title)}</a>` +
+        `<li><a href="${escapeHtml(promptUrl(p.slug))}">${escapeHtml(p.title)}</a>` +
         (p.description ? ` — ${escapeHtml(truncate(p.description, 120))}` : '') +
         `</li>`,
     )
@@ -194,7 +201,7 @@ async function renderSitemap(): Promise<string> {
     ...[...tags].map(t => tagUrl(t)),
     ...prompts.map(p => promptUrl(p.slug)),
   ]
-  const body = urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')
+  const body = urls.map(u => `  <url><loc>${escapeHtml(u)}</loc></url>`).join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`
 }
 
@@ -214,7 +221,19 @@ export const ssr = onRequest(async (req, res) => {
 
     const promptMatch = path.match(/^\/p\/([^/]+)\/?$/)
     if (promptMatch) {
-      const { html, status } = await renderPrompt(decodeURIComponent(promptMatch[1]))
+      const slug = decodeURIComponent(promptMatch[1])
+      if (!isValidSlug(slug)) {
+        const meta: Meta = {
+          title: 'Prompt not found — MyPrompt',
+          description: 'This prompt is not available.',
+          canonical: canonicalUrl('/community'),
+        }
+        res.set('Cache-Control', CACHE_HEADER)
+        res.set('Content-Type', 'text/html; charset=utf-8')
+        res.status(404).send(renderHtml(await getTemplate(), meta))
+        return
+      }
+      const { html, status } = await renderPrompt(slug)
       res.set('Cache-Control', CACHE_HEADER)
       res.set('Content-Type', 'text/html; charset=utf-8')
       res.status(status).send(html)
