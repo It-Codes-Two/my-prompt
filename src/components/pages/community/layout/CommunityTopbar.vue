@@ -70,13 +70,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Menu } from '@lucide/vue'
 import { useCurrentUser } from 'vuefire'
 import AppLogo from '@/components/ui/AppLogo.vue'
-import { useCommunityContext } from '@/composables/community/useCommunityContext'
 import { useCommunityRoutes } from '@/composables/community/useCommunityRoutes'
 import { useAuth } from '@/composables/auth/useAuth'
+import { useMobileSidebarToggle } from '@/composables/ui/useMobileSidebarToggle'
 
 const route = useRoute()
 const router = useRouter()
-const { layout } = useCommunityContext()
+// Quando la topbar è embeddata nella DashboardView (tab Community) il drawer
+// effettivamente renderizzato è quello della dashboard: usa il toggle condiviso
+// che preferisce il layout dashboard e ricade su quello community in standalone.
+const layout = useMobileSidebarToggle()
 const { featuredRoute } = useCommunityRoutes()
 const user = useCurrentUser()
 const { logout } = useAuth()

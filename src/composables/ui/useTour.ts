@@ -110,12 +110,16 @@ export function useTour(deps: TourDeps) {
             description: 'Click here to start writing your first prompt.',
             side: 'bottom',
             align: 'end',
-            // On mobile the previous steps live in the sidebar drawer; close it
-            // and reveal the main-column editor before moving on.
+            // Create the demo prompt now so the editor — and its tour targets
+            // (#tour-editor, #tour-content, #tour-actions) — is mounted BEFORE
+            // step 4 highlights it. On mobile, with a non-empty library and no
+            // selection, the editor column isn't rendered until a prompt is
+            // selected, so #tour-editor would otherwise be absent at step 4.
+            // On mobile also close the sidebar drawer first to reveal the editor.
             onNextClick: () => {
-              if (deps.isDesktop.value) { driverObj.moveNext(); return }
-              deps.closeSidebar()
-              waitForElement('#tour-editor')
+              if (!deps.isDesktop.value) deps.closeSidebar()
+              ensureVariablesVisible()
+                .then(() => waitForElement('#tour-editor'))
                 .then(() => driverObj.moveNext())
             },
           },
@@ -127,11 +131,8 @@ export function useTour(deps: TourDeps) {
             description: 'Write your prompt here. Give it a title, add tags, and organize it into a folder.',
             side: 'left',
             align: 'start',
-            onNextClick: () => {
-              ensureVariablesVisible()
-                .then(() => waitForElement('#tour-content'))
-                .then(() => driverObj.moveNext())
-            },
+            // The demo prompt is created on the previous step, so #tour-content
+            // is already mounted here — driver.js can advance normally.
           },
         },
         {

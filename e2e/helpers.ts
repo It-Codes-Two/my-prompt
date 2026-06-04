@@ -19,7 +19,7 @@ export async function dismissTour(page: Page): Promise<void> {
     if (!(await btn.isVisible({ timeout: 2000 }).catch(() => false))) break
 
     const prevProgress = await page
-      .locator('.driver-progress-text')
+      .locator('.driver-popover-progress-text')
       .textContent()
       .catch(() => '')
 
@@ -31,7 +31,7 @@ export async function dismissTour(page: Page): Promise<void> {
         (prev) => {
           const overlay = document.querySelector('.driver-overlay')
           if (!overlay || (overlay as HTMLElement).style.display === 'none') return true
-          const progress = document.querySelector('.driver-progress-text')
+          const progress = document.querySelector('.driver-popover-progress-text')
           return progress?.textContent !== prev
         },
         prevProgress,
