@@ -17,6 +17,9 @@ interface TourDeps {
   handleCreatePrompt: () => Promise<void>
   editorContent: Ref<string>
   editorVariables: Ref<string[]>
+  isDesktop: Ref<boolean>
+  openSidebar: () => void
+  closeSidebar: () => void
 }
 
 export function useTour(deps: TourDeps) {
@@ -25,9 +28,12 @@ export function useTour(deps: TourDeps) {
   const tourScheduled = ref(false)
 
   function markTourSeen() {
+    if (deps.closeSidebar) deps.closeSidebar()
     if (!user.value) return
     updateDoc(doc(db, 'users', user.value.uid), { 'preferences.hasSeenTour': true })
   }
+
+  const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms))
 
   function waitForSelectedPrompt(): Promise<void> {
     return new Promise(resolve => {
@@ -70,10 +76,7 @@ export function useTour(deps: TourDeps) {
   }
 
   async function startTour() {
-    const [{ driver }] = await Promise.all([
-      import('driver.js'),
-      import('driver.js/dist/driver.css'),
-    ])
+    const { driver } = await import('driver.js')
     const driverObj = driver({
       allowClose: false,
       showProgress: true,
@@ -107,6 +110,14 @@ export function useTour(deps: TourDeps) {
             description: 'Click here to start writing your first prompt.',
             side: 'bottom',
             align: 'end',
+            // On mobile the previous steps live in the sidebar drawer; close it
+            // and reveal the main-column editor before moving on.
+            onNextClick: () => {
+              if (deps.isDesktop.value) { driverObj.moveNext(); return }
+              deps.closeSidebar()
+              waitForElement('#tour-editor')
+                .then(() => driverObj.moveNext())
+            },
           },
         },
         {
@@ -146,6 +157,15 @@ export function useTour(deps: TourDeps) {
       ],
       onDestroyed: markTourSeen,
     })
+
+    // On mobile the sidebar (first three steps) is a closed drawer — open it and
+    // wait for the transition to settle so driver.js can highlight its targets.
+    if (!deps.isDesktop.value) {
+      deps.openSidebar()
+      await waitForElement('#tour-sidebar')
+      await delay(250)
+    }
+
     driverObj.drive()
   }
 

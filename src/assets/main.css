@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* driver.js base styles — imported here (before the override block below) so our
+   custom .driver-popover theme always wins by source order, regardless of the
+   lazy-loaded driver.js JS. */
+@import "driver.js/dist/driver.css";
 
 /*
  * Layer hierarchy (darkest → lightest in dark mode):
