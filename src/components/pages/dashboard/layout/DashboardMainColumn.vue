@@ -1,5 +1,7 @@
 <template>
   <div class="flex flex-col flex-1 min-w-0">
+    <DashboardTopbar v-if="!isDesktop" :is-dark="isDark" @toggle-theme="toggleTheme" />
+
     <div class="flex flex-1 overflow-hidden min-h-0">
       <DashboardPromptList v-if="showList" />
 
@@ -18,9 +20,12 @@ import DashboardPromptList from '@/components/pages/DashboardPromptList.vue'
 import DashboardWelcome from '@/components/pages/DashboardWelcome.vue'
 import DashboardEmptyEditor from '@/components/pages/DashboardEmptyEditor.vue'
 import PromptEditor from '@/components/pages/dashboard/editor/PromptEditor.vue'
+import DashboardTopbar from '@/components/pages/DashboardTopbar.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
+import { useTheme } from '@/composables/ui/useTheme'
 
 const { user, filters, selection, layout } = useDashboardContext()
+const { isDark, toggleTheme } = useTheme()
 
 const firstName = user.firstName
 const isLibraryEmpty = filters.isLibraryEmpty

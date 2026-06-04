@@ -35,6 +35,9 @@ useTour({
   handleCreatePrompt: dashboard.editor.handleCreatePrompt,
   editorContent: dashboard.editor.editorContent,
   editorVariables: dashboard.editor.editorVariables,
+  isDesktop: dashboard.layout.isDesktop,
+  openSidebar: dashboard.layout.openSidebar,
+  closeSidebar: dashboard.layout.closeSidebar,
 })
 
 const isCommunityMode = computed(() => isDashboardCommunityPath(route.path))
