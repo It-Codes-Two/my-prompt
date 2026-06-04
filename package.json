@@ -9,6 +9,7 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
+    "deploy": "npm run build && firebase deploy --only hosting:app",
     "type-check": "vue-tsc --build",
     "seed:community": "node scripts/seed-public-prompts.mjs",
     "seed:community:local": "VITE_USE_EMULATORS=true SEED_EMAIL=seed@example.com SEED_PASSWORD=Password123! node scripts/seed-public-prompts.mjs",
