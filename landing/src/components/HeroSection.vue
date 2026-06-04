@@ -36,13 +36,13 @@
           <ArrowRight :size="18" />
         </a>
         <a
-          href="https://chromewebstore.google.com"
+          :href="extensionUrl"
           target="_blank"
           rel="noopener"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base border transition-colors hover:border-white/30"
           style="border-color: var(--border); color: var(--fg-secondary)"
         >
-          <Chrome :size="18" />
+          <component :is="isFirefox ? Globe : Chrome" :size="18" />
           Install extension
         </a>
       </div>
@@ -63,11 +63,13 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, Chrome, Check } from 'lucide-vue-next'
+import { ArrowRight, Chrome, Globe, Check } from 'lucide-vue-next'
 import { useTypewriter } from '../composables/useTypewriter'
+import { useBrowserExtension } from '../composables/useBrowserExtension'
 
 defineProps<{ introDone: boolean }>()
 
+const { extensionUrl, isFirefox } = useBrowserExtension()
 const platforms = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity']
 const { displayed } = useTypewriter(
   ['organized.', 'always ready.', 'never lost.', 'at your fingertips.'],

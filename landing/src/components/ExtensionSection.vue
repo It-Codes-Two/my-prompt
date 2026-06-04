@@ -158,14 +158,14 @@
       <!-- CTA -->
       <div class="text-center mt-14">
         <a
-          href="https://chromewebstore.google.com"
+          :href="extensionUrl"
           target="_blank"
           rel="noopener"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white text-base transition-opacity hover:opacity-90"
           style="background: var(--accent)"
         >
-          <Chrome :size="18" />
-          Install for Chrome — it's free
+          <component :is="isFirefox ? Globe : Chrome" :size="18" />
+          Install for {{ browserName }} — it's free
         </a>
         <p class="mt-4 text-sm" style="color: var(--muted)">
           Works on ChatGPT · Claude · Gemini · Perplexity
@@ -177,7 +177,10 @@
 </template>
 
 <script setup lang="ts">
-import { Lock, Search, ArrowRight, ChevronRight, Download, BookOpen, Zap, Chrome, Mail, Code2, PenLine, FileText, PuzzleIcon } from 'lucide-vue-next'
+import { Lock, Search, ArrowRight, ChevronRight, Download, BookOpen, Zap, Chrome, Globe, Mail, Code2, PenLine, FileText, PuzzleIcon } from 'lucide-vue-next'
+import { useBrowserExtension } from '../composables/useBrowserExtension'
+
+const { extensionUrl, browserName, isFirefox } = useBrowserExtension()
 
 const mockPrompts = [
   { label: 'Email rewriter', icon: Mail, active: false },

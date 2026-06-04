@@ -26,7 +26,7 @@
           >Community</a
         >
         <a
-          href="https://chromewebstore.google.com"
+          :href="extensionUrl"
           target="_blank"
           rel="noopener"
           class="hover:text-white transition-colors"
@@ -54,6 +54,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
+import { useBrowserExtension } from '../composables/useBrowserExtension'
+
+const { extensionUrl } = useBrowserExtension()
 
 const scrolled = ref(false);
 

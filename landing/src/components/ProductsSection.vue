@@ -57,16 +57,20 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Monitor, PuzzleIcon, Smartphone, ArrowRight } from 'lucide-vue-next'
+import { useBrowserExtension } from '../composables/useBrowserExtension'
 
-const products = [
+const { extensionUrl, browserName } = useBrowserExtension()
+
+const products = computed(() => [
   {
     icon: PuzzleIcon,
     name: 'Browser Extension',
     description: 'Access your entire library inside ChatGPT, Claude, Gemini, and Perplexity. Select a prompt and it fills the chat input instantly — no copy-pasting.',
     badge: 'Our differentiator',
-    cta: 'Install for Chrome',
-    href: 'https://chromewebstore.google.com',
+    cta: `Install for ${browserName}`,
+    href: extensionUrl,
     external: true,
     comingSoon: false,
   },
@@ -90,5 +94,5 @@ const products = [
     external: false,
     comingSoon: true,
   },
-]
+])
 </script>
