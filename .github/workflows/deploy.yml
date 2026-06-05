@@ -1,0 +1,38 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm ci
+        working-directory: landing
+      - run: npm ci
+        working-directory: functions
+
+      - run: npm run test:run
+
+      - run: npm run build
+      - run: npm run build
+        working-directory: landing
+      - run: npm run build
+        working-directory: functions
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - run: npm install -g firebase-tools
+
+      - run: firebase deploy --only hosting:app,hosting:landing,functions,firestore:rules --project my-prompt-265e8
