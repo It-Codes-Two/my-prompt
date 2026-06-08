@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { initializeAuth, indexedDBLocalPersistence } from 'firebase/auth'
+import { getAuth } from 'firebase/auth/web-extension'
 import { getFirestore, collection, doc } from 'firebase/firestore'
 
 const firebaseConfig = {
@@ -14,10 +14,8 @@ const firebaseConfig = {
 // Named 'myprompt-extension' to avoid conflicts if Firebase is also loaded on the page
 export const firebaseApp = initializeApp(firebaseConfig, 'myprompt-extension')
 
-// indexedDBLocalPersistence is required in MV3 service workers — localStorage is not available
-export const auth = initializeAuth(firebaseApp, {
-  persistence: indexedDBLocalPersistence,
-})
+// web-extension build: MV3-compliant, no remote script loading, uses indexedDB by default
+export const auth = getAuth(firebaseApp)
 
 export const db = getFirestore(firebaseApp)
 

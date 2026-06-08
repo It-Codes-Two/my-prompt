@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth/web-extension'
 import { auth } from '../../firebase'
 
 export type StoredUser = {

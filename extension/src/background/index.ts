@@ -1,4 +1,4 @@
-import { onAuthStateChanged } from 'firebase/auth'
+import { onAuthStateChanged } from 'firebase/auth/web-extension'
 import { auth } from '../firebase'
 
 export type StoredAuthUser = {
