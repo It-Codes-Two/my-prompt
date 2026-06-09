@@ -5,7 +5,7 @@ import { COMMUNITY_NAV_ITEMS, type CommunitySection } from '@/constants/communit
 import { usePublicPrompts } from './usePublicPrompts'
 import { useCommunityExplore } from './useCommunityExplore'
 import { useCommunityLayout } from './useCommunityLayout'
-import type { CommunityContext } from './types'
+import type { CommunityContext, CommunitySortMode } from './types'
 import type { PublicPromptWithId } from './usePublicPrompts'
 
 function usageScore(prompt: PublicPromptWithId): number {
@@ -29,6 +29,7 @@ export function useCommunity(): CommunityContext {
   const { categoriesWithCounts } = useCommunityExplore({ prompts: publicPrompts })
 
   const searchQuery = ref('')
+  const sortMode = ref<CommunitySortMode>('trending')
 
   watch(
     () => route.query.q,
@@ -100,7 +101,11 @@ export function useCommunity(): CommunityContext {
       )
     }
 
-    list = [...list].sort((a, b) => usageScore(b) - usageScore(a))
+    if (sortMode.value === 'top-rated') {
+      list = [...list].sort((a, b) => (b.avgRating ?? 0) - (a.avgRating ?? 0))
+    } else {
+      list = [...list].sort((a, b) => usageScore(b) - usageScore(a))
+    }
 
     return filterBySearch(list, searchQuery.value)
   })
@@ -119,6 +124,7 @@ export function useCommunity(): CommunityContext {
       publicPrompts,
       pending,
       searchQuery,
+      sortMode,
       displayPrompts,
       categoriesWithCounts,
     },

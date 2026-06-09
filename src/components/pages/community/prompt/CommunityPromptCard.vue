@@ -23,22 +23,28 @@
     >{{ contentPreview }}</div>
 
     <div class="flex items-center gap-2 mt-auto pt-0.5">
-      <img
-        v-if="prompt.authorPhotoURL"
-        :src="prompt.authorPhotoURL"
-        :alt="prompt.authorName"
-        class="w-5 h-5 rounded-full shrink-0 object-cover"
-      />
-      <div
-        v-else
-        class="w-5 h-5 rounded-full grid place-items-center text-white text-[9px] font-bold shrink-0"
-        :style="{ background: authorColor }"
+      <RouterLink
+        :to="`/u/${prompt.authorId}`"
+        class="flex items-center gap-1.5 min-w-0 flex-1 no-underline hover:opacity-80 transition-opacity"
+        @click.stop
       >
-        {{ authorInitials }}
-      </div>
-      <span class="text-[12px] font-medium truncate flex-1" :style="{ color: authorColor }">
-        {{ prompt.authorName }}
-      </span>
+        <img
+          v-if="prompt.authorPhotoURL"
+          :src="prompt.authorPhotoURL"
+          :alt="prompt.authorName"
+          class="w-5 h-5 rounded-full shrink-0 object-cover"
+        />
+        <div
+          v-else
+          class="w-5 h-5 rounded-full grid place-items-center text-white text-[9px] font-bold shrink-0"
+          :style="{ background: authorColor }"
+        >
+          {{ authorInitials }}
+        </div>
+        <span class="text-[12px] font-medium truncate" :style="{ color: authorColor }">
+          {{ prompt.authorName }}
+        </span>
+      </RouterLink>
       <span class="inline-flex items-center gap-1 text-[11px] text-[var(--muted)] shrink-0">
         <Copy :size="11" />
         {{ prompt.copyCount ?? 0 }}

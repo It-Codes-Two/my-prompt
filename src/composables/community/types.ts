@@ -22,10 +22,13 @@ export interface CommunityNavigationContext {
   sectionDescription: ComputedRef<string>
 }
 
+export type CommunitySortMode = 'trending' | 'top-rated'
+
 export interface CommunityDataContext {
   publicPrompts: ComputedRef<PublicPromptWithId[]>
   pending: Ref<boolean>
   searchQuery: Ref<string>
+  sortMode: Ref<CommunitySortMode>
   displayPrompts: ComputedRef<PublicPromptWithId[]>
   categoriesWithCounts: ComputedRef<Array<CommunityCategory & { count: number }>>
 }

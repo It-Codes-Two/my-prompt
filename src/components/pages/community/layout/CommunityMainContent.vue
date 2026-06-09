@@ -116,6 +116,25 @@
         </div>
       </section>
 
+      <!-- Sort controls -->
+      <div class="px-6 pt-6 max-w-7xl mx-auto flex items-center gap-2">
+        <span class="text-[12px] text-[var(--muted)] mr-1">Sort:</span>
+        <button
+          v-for="opt in sortOptions"
+          :key="opt.value"
+          type="button"
+          :class="[
+            'px-3 py-1.5 text-[12px] rounded-full border transition-colors cursor-pointer',
+            data.sortMode.value === opt.value
+              ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+              : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)]',
+          ]"
+          @click="data.sortMode.value = opt.value"
+        >
+          {{ opt.label }}
+        </button>
+      </div>
+
       <!-- Category sections -->
       <div v-if="pending" class="px-6 py-12 max-w-7xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
@@ -188,6 +207,11 @@ useSeoHead({
 const displayPrompts = data.displayPrompts;
 const pending = data.pending;
 const categoriesWithCounts = data.categoriesWithCounts;
+
+const sortOptions = [
+  { value: 'trending' as const, label: 'Trending' },
+  { value: 'top-rated' as const, label: '⭐ Top rated' },
+]
 
 const isFiltered = computed(
   () =>

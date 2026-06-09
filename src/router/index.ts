@@ -75,6 +75,20 @@ const router = createRouter({
       redirect: (to) => `/p/${to.params.slug}`,
     },
 
+    // --- Profilo autore pubblico ---
+    {
+      path: '/u/:uid',
+      name: 'author-profile',
+      component: () => import('@/views/AuthorProfileView.vue'),
+    },
+
+    // --- Condivisione diretta (link privato) ---
+    {
+      path: '/share/:token',
+      name: 'shared-prompt',
+      component: () => import('@/views/SharedPromptView.vue'),
+    },
+
     // --- Pagine legali (pubbliche) ---
     {
       path: '/privacy',

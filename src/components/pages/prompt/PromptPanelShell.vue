@@ -45,6 +45,10 @@
         </div>
       </section>
     </div>
+
+    <div v-if="$slots.footer" class="shrink-0 mt-4 border-t border-[var(--border)] pt-4">
+      <slot name="footer" />
+    </div>
   </div>
 </template>
 

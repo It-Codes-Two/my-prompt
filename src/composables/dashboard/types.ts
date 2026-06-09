@@ -2,6 +2,7 @@ import type { Ref, ComputedRef } from 'vue'
 import type { User as FirebaseUser } from 'firebase/auth'
 import type { Folder, Prompt } from '@/types'
 import type { EditorPublish } from './editor/useEditorPublish'
+import type { EditorShareLink } from '@/composables/community/useShareLink'
 
 export type DashboardFilter = 'all' | 'favorites' | 'recent'
 
@@ -86,6 +87,7 @@ export interface DashboardEditorContext {
   duplicatePrompt: (prompt: Prompt & { id: string }) => Promise<void>
   toggleFavoritePrompt: (prompt: Prompt & { id: string }) => Promise<void>
   publish: EditorPublish
+  shareLink: EditorShareLink
 }
 
 export interface DashboardFoldersContext {

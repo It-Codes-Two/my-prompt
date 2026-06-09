@@ -27,7 +27,7 @@ if (import.meta.env.VITE_USE_EMULATORS === 'true') {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
     connectFirestoreEmulator(db, '127.0.0.1', 8081)
     // eslint-disable-next-line no-console
-    console.info('[firebase] Connesso agli emulatori locali (auth:9099, firestore:8080)')
+    console.info('[firebase] Connesso agli emulatori locali (auth:9099, firestore:8090)')
 }
 export const storage = getStorage(firebaseApp)
 export const functions = getFunctions(firebaseApp, 'europe-west1')
@@ -47,3 +47,14 @@ export const folderRef = (id: string) => doc(db, 'folders', id)
 
 export const publicPromptsRef = () => collection(db, 'publicPrompts')
 export const publicPromptRef = (slug: string) => doc(db, 'publicPrompts', slug)
+
+export const publicUsersRef = () => collection(db, 'publicUsers')
+export const publicUserRef = (uid: string) => doc(db, 'publicUsers', uid)
+
+export const shareLinksRef = () => collection(db, 'shareLinks')
+export const shareLinkRef = (token: string) => doc(db, 'shareLinks', token)
+
+export const promptRatingsRef = (slug: string) => collection(db, 'publicPrompts', slug, 'ratings')
+export const promptRatingRef = (slug: string, userId: string) => doc(db, 'publicPrompts', slug, 'ratings', userId)
+export const promptCommentsRef = (slug: string) => collection(db, 'publicPrompts', slug, 'comments')
+export const promptCommentRef = (slug: string, commentId: string) => doc(db, 'publicPrompts', slug, 'comments', commentId)

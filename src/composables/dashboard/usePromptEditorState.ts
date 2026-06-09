@@ -6,6 +6,7 @@ import { useEditorTags } from './editor/useEditorTags'
 import { useEditorDeleteModal } from './editor/useEditorDeleteModal'
 import { useEditorActions } from './editor/useEditorActions'
 import { useEditorPublish } from './editor/useEditorPublish'
+import { useShareLink } from '@/composables/community/useShareLink'
 import { usePlan } from '@/composables/usePlan'
 
 export type { PromptEditorDeps } from './editor/types'
@@ -23,11 +24,18 @@ export function usePromptEditorState(deps: PromptEditorDeps): DashboardEditorCon
     form,
     variables,
   })
+  const shareLink = useShareLink({ selectedPrompt: deps.selectedPrompt })
 
   const baseSave = actions.saveCurrentPrompt
   async function saveCurrentPrompt() {
     await baseSave()
     await publish.syncPublishedIfNeeded()
+    await shareLink.syncIfNeeded(
+      form.editorTitle.value,
+      form.editorContent.value,
+      variables.editorVariableValues.value,
+      form.editorTags.value,
+    )
   }
 
   return {
@@ -39,5 +47,6 @@ export function usePromptEditorState(deps: PromptEditorDeps): DashboardEditorCon
     saveCurrentPrompt,
     deleteCurrentPrompt: deleteModal.confirmDelete,
     publish,
+    shareLink,
   }
 }

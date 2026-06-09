@@ -11,10 +11,19 @@
 
     <template #meta>
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[11px] text-[var(--muted)] inline-flex items-center gap-1">
+        <RouterLink
+          :to="`/u/${prompt.authorId}`"
+          class="text-[11px] text-[var(--muted)] inline-flex items-center gap-1 no-underline hover:text-[var(--fg)] transition-colors"
+        >
           <User :size="12" />
           {{ prompt.authorName }}
-        </span>
+        </RouterLink>
+        <RatingStars
+          :model-value="Math.round(avgRating)"
+          :count="ratingCount"
+          :show-count="true"
+          :size="13"
+        />
         <span
           v-for="tag in prompt.tags"
           :key="tag"
@@ -72,17 +81,51 @@
         <p class="text-[14px] leading-[1.7] text-[var(--fg)] whitespace-pre-wrap">{{ prompt.content }}</p>
       </div>
     </template>
+
+    <template #footer>
+      <div class="space-y-6">
+        <!-- Rating -->
+        <div class="flex items-center gap-3">
+          <span class="text-[13px] text-[var(--muted)]">Rate this prompt:</span>
+          <RatingStars
+            :model-value="myScore"
+            :interactive="isLoggedIn"
+            :size="20"
+            @rate="onRate"
+          />
+          <span v-if="!isLoggedIn" class="text-[12px] text-[var(--muted)]">
+            <RouterLink to="/login" class="text-[var(--accent)] no-underline hover:opacity-80">Sign in</RouterLink> to rate
+          </span>
+        </div>
+
+        <!-- Comments -->
+        <PromptCommentSection
+          :comments="comments"
+          :pending="commentsPending"
+          :current-user-id="currentUserId"
+          v-model:new-text="newText"
+          :submitting="submitting"
+          @submit="submit"
+          @delete="removeComment"
+        />
+      </div>
+    </template>
   </PromptPanelShell>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useCurrentUser } from 'vuefire'
 import { Check, Copy, Library, Loader2, User } from '@lucide/vue'
 import PromptPanelShell from '@/components/pages/prompt/PromptPanelShell.vue'
+import RatingStars from '@/components/ui/RatingStars.vue'
+import PromptCommentSection from './PromptCommentSection.vue'
+import { usePromptRating } from '@/composables/community/usePromptRating'
+import { usePromptComments } from '@/composables/community/usePromptComments'
 import type { PublicPrompt } from '@/types'
 
 const props = defineProps<{
-  prompt: PublicPrompt
+  prompt: PublicPrompt & { id: string }
   variables: string[]
   variableValues: Record<string, string>
   copySuccess: boolean
@@ -96,6 +139,13 @@ const emit = defineEmits<{
   save: []
   'update:variableValues': [value: Record<string, string>]
 }>()
+
+const user = useCurrentUser()
+const currentUserId = computed(() => user.value?.uid ?? null)
+const slug = computed(() => props.prompt.id)
+
+const { myScore, avgRating, ratingCount, rate: onRate } = usePromptRating(slug)
+const { comments, pending: commentsPending, newText, submitting, submit, remove: removeComment } = usePromptComments(slug)
 
 const hasVariables = computed(() => props.variables.length > 0)
 

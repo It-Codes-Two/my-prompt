@@ -46,6 +46,7 @@ export function usePrompts() {
       lastOpenedAt: null,
       usageCount: 0,
       publishedSlug: null,
+      shareToken: null,
     })
     return ref.id
   }

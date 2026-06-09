@@ -80,12 +80,68 @@ service cloud.firestore {
       // I contatori fork/copy sono scrivibili solo lato server (Cloud Function
       // incrementPromptCounter via Admin SDK): nemmeno l'autore può cambiarli dal
       // client, così non si possono impostare valori arbitrari.
-      allow update: if isAuthor()
+      allow update: if (isAuthor()
                     && request.resource.data.authorId == resource.data.authorId
                     && request.resource.data.forkCount == resource.data.forkCount
                     && request.resource.data.copyCount == resource.data.copyCount
-                    && validPublic(request.resource.data);
+                    && validPublic(request.resource.data))
+                    // Qualunque utente autenticato può aggiornare avgRating e ratingCount
+                    || (isSignedIn()
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(['avgRating', 'ratingCount']));
       allow delete: if isAuthor();
+
+      // --- ratings subcollection ---
+      match /ratings/{userId} {
+        allow read: if true;
+        allow create, update: if isSignedIn()
+                              && request.auth.uid == userId
+                              && request.resource.data.score is int
+                              && request.resource.data.score >= 1
+                              && request.resource.data.score <= 5;
+        allow delete: if isSignedIn() && request.auth.uid == userId;
+      }
+
+      // --- comments subcollection ---
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isSignedIn()
+                      && request.resource.data.authorId == request.auth.uid
+                      && request.resource.data.text is string
+                      && request.resource.data.text.size() >= 1
+                      && request.resource.data.text.size() <= 1000;
+        allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+        allow update: if false;
+      }
+    }
+
+    // --- shareLinks/{token} -----------------------------------------------
+    match /shareLinks/{token} {
+      function validShareLink(d) {
+        return d.ownerId == request.auth.uid
+               && d.title is string && d.title.size() <= 500
+               && d.content is string && d.content.size() <= 20000;
+      }
+      allow read: if true;
+      allow create: if isSignedIn() && validShareLink(request.resource.data);
+      allow update: if isSignedIn() && resource.data.ownerId == request.auth.uid
+                    && request.resource.data.ownerId == resource.data.ownerId
+                    && validShareLink(request.resource.data);
+      allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // --- publicUsers/{uid} ------------------------------------------------
+    // Sottoinsieme pubblico e sicuro del profilo utente (no email, no apiKey).
+    // Scritto da savePublicProfile() lato client insieme a users/{uid}.
+    match /publicUsers/{uid} {
+      function validPublicUser(d) {
+        return d.uid == uid
+               && (!('bio' in d) || (d.bio is string && d.bio.size() <= 200))
+               && (!('website' in d) || (d.website is string && d.website.size() <= 500));
+      }
+      allow read: if resource != null && resource.data.publicProfile == true;
+      allow create, update: if isOwner(uid) && validPublicUser(request.resource.data);
+      allow delete: if isOwner(uid);
     }
 
     // --- default deny ------------------------------------------------------

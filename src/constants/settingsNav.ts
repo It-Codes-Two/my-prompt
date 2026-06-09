@@ -1,7 +1,7 @@
-import { User, Palette, Plug, Shield, CreditCard } from '@lucide/vue'
+import { User, Palette, Plug, Shield, CreditCard, Globe } from '@lucide/vue'
 import type { LucideIcon } from '@lucide/vue'
 
-export type SettingsSection = 'profile' | 'appearance' | 'integrations' | 'subscription' | 'account'
+export type SettingsSection = 'profile' | 'public-profile' | 'appearance' | 'integrations' | 'subscription' | 'account'
 
 export interface SettingsNavItem {
   id: SettingsSection
@@ -19,6 +19,7 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
     label: 'General',
     items: [
       { id: 'profile', label: 'Profile', icon: User },
+      { id: 'public-profile', label: 'Public profile', icon: Globe },
     ],
   },
   {
@@ -51,6 +52,10 @@ export const SETTINGS_SECTION_LABELS: Record<SettingsSection, { title: string; d
   profile: {
     title: 'Profile',
     description: 'Name, email, and avatar.',
+  },
+  'public-profile': {
+    title: 'Public profile',
+    description: 'Bio, website, and public visibility.',
   },
   appearance: {
     title: 'Appearance',

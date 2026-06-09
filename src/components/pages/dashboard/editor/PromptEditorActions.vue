@@ -17,6 +17,21 @@
     @publish="publish.openPublishModal()"
     @unpublish="publish.unpublishCurrent()"
   />
+
+  <button
+    type="button"
+    :class="[
+      'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-sm)] text-[13px] font-medium border transition-all duration-200 cursor-pointer',
+      shareLink.shareToken.value
+        ? 'bg-[var(--accent-bg)] text-[var(--accent)] border-[var(--accent)]/30'
+        : 'bg-[var(--surface)] text-[var(--fg)] border-[var(--border)] hover:bg-[var(--hover)]',
+    ]"
+    @click="showShareModal = true"
+  >
+    <Link2 :size="15" class="shrink-0" />
+    Share
+  </button>
+
   <button
     type="button"
     :class="[
@@ -63,14 +78,25 @@
     @close="showAIModal = false"
     @apply="editor.editorContent.value = $event"
   />
+
+  <ShareLinkModal
+    :open="showShareModal"
+    :share-url="shareLink.shareUrl.value"
+    :generating="shareLink.generating.value"
+    :revoking="shareLink.revoking.value"
+    @close="showShareModal = false"
+    @generate="shareLink.generate()"
+    @revoke="shareLink.revoke()"
+  />
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Check, Copy, Save, Sparkles } from '@lucide/vue'
+import { Check, Copy, Save, Sparkles, Link2 } from '@lucide/vue'
 import PromptEditorPublishMenu from './PromptEditorPublishMenu.vue'
 import PublishPromptModal from './PublishPromptModal.vue'
 import EditWithAIModal from './EditWithAIModal.vue'
+import ShareLinkModal from '@/components/ui/ShareLinkModal.vue'
 import { useDashboardContext } from '@/composables/dashboard/useDashboardContext'
 
 const { editor } = useDashboardContext()
@@ -78,5 +104,7 @@ const { editor } = useDashboardContext()
 const saveSuccess = editor.saveSuccess
 const copySuccess = editor.copySuccess
 const publish = editor.publish
+const shareLink = editor.shareLink
 const showAIModal = ref(false)
+const showShareModal = ref(false)
 </script>

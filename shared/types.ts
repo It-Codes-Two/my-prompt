@@ -10,6 +10,9 @@ export interface User {
   aiProvider?: { id: string; apiKey: string }
   plan?: 'free' | 'pro'
   stripeCustomerId?: string
+  bio?: string
+  website?: string
+  publicProfile?: boolean
 }
 
 export interface Folder {
@@ -36,4 +39,5 @@ export interface Prompt {
   lastOpenedAt: Timestamp | null
   usageCount: number
   publishedSlug: string | null
+  shareToken: string | null
 }
