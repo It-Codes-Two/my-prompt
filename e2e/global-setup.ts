@@ -46,4 +46,7 @@ export default async function globalSetup() {
   // destinatario del test "password dimenticata" (l'emulatore Auth richiede che
   // l'email esista, a differenza della produzione che risponde sempre OK)
   await seedUser('recovery@example.com', 'Password123!')
+  // utente dedicato al flusso completo di reset password: gli cambiamo davvero
+  // la password, quindi non può essere TEST_EMAIL (i test girano in parallelo)
+  await seedUser('reset-flow@example.com', 'OldPassword123!')
 }

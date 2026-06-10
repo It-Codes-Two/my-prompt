@@ -1,5 +1,20 @@
 <template>
   <div class="w-full divide-y divide-[var(--border)]">
+    <SettingsRow
+      v-if="hasPasswordProvider"
+      label="Change password"
+      description="We'll email you a link to set a new password"
+    >
+      <button
+        type="button"
+        :disabled="sendingReset"
+        class="px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        @click="sendReset"
+      >
+        {{ resetSent ? 'Email sent ✓' : 'Send reset link' }}
+      </button>
+    </SettingsRow>
+
     <SettingsRow label="Export data" description="Download prompts and settings as JSON">
       <button
         type="button"
@@ -53,13 +68,35 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useCurrentUser } from 'vuefire'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
+import { useAuth } from '@/composables/auth/useAuth'
 import { scheduleTourRestart } from '@/composables/ui/useTour'
 
 defineEmits<{ 'delete-account': [] }>()
 
 const router = useRouter()
+const user = useCurrentUser()
+const { sendPasswordReset } = useAuth()
+
+// Gli account solo-Google non hanno una password da resettare
+const hasPasswordProvider = computed(() =>
+  user.value?.providerData.some(p => p.providerId === 'password') ?? false,
+)
+
+const sendingReset = ref(false)
+const resetSent = ref(false)
+
+async function sendReset() {
+  if (!user.value?.email || sendingReset.value) return
+  sendingReset.value = true
+  await sendPasswordReset(user.value.email)
+  sendingReset.value = false
+  resetSent.value = true
+  setTimeout(() => { resetSent.value = false }, 3000)
+}
 
 function restartTour() {
   scheduleTourRestart()
