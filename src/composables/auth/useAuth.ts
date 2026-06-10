@@ -5,6 +5,8 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   sendPasswordResetEmail,
+  verifyPasswordResetCode,
+  confirmPasswordReset,
   signInWithPopup,
   GoogleAuthProvider,
   type AuthError,
@@ -63,6 +65,34 @@ export function useAuth() {
     }
   }
 
+  /** Valida l'oobCode del link email e restituisce l'email dell'account, o null se invalido/scaduto. */
+  async function verifyResetCode(oobCode: string): Promise<string | null> {
+    loading.value = true
+    error.value = null
+    try {
+      return await verifyPasswordResetCode(auth, oobCode)
+    } catch (err) {
+      error.value = mapAuthError((err as AuthError).code)
+      return null
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function confirmPasswordResetWith(oobCode: string, newPassword: string): Promise<boolean> {
+    loading.value = true
+    error.value = null
+    try {
+      await confirmPasswordReset(auth, oobCode, newPassword)
+      return true
+    } catch (err) {
+      error.value = mapAuthError((err as AuthError).code)
+      return false
+    } finally {
+      loading.value = false
+    }
+  }
+
   async function loginWithGoogle() {
     loading.value = true
     error.value = null
@@ -97,7 +127,7 @@ export function useAuth() {
     localStorage.removeItem('mp-accent')
   }
 
-  return { login, register, loginWithGoogle, sendPasswordReset, logout, loading, error }
+  return { login, register, loginWithGoogle, sendPasswordReset, verifyResetCode, confirmPasswordResetWith, logout, loading, error }
 }
 
 function mapAuthError(code: string): string {
@@ -109,6 +139,8 @@ function mapAuthError(code: string): string {
     case 'auth/email-already-in-use': return 'Email already registered'
     case 'auth/weak-password':        return 'Password is too weak'
     case 'auth/too-many-requests':    return 'Too many attempts. Try again in a few minutes.'
+    case 'auth/expired-action-code':  return 'This link has expired'
+    case 'auth/invalid-action-code':  return 'This link is invalid or has already been used'
     default:                          return 'An error occurred'
   }
 }

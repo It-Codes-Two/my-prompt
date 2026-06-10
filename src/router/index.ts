@@ -119,6 +119,15 @@ const router = createRouter({
       component: () => import('@/views/ForgotPasswordView.vue'),
       meta: { guestOnly: true },
     },
+    // Handler dei link nelle email Firebase (reset password). L'action URL del
+    // template email in Console va puntato a https://app.myprompt.dev/auth/action.
+    // Niente guestOnly: anche un utente loggato può arrivarci dal link email.
+    {
+      path: '/auth/action',
+      name: 'auth-action',
+      component: () => import('@/views/ResetPasswordView.vue'),
+      beforeEnter: to => (to.query.mode === 'resetPassword' ? true : { name: 'login' }),
+    },
     {
       path: '/dashboard',
       name: 'dashboard',

@@ -67,6 +67,57 @@ test.describe('Password dimenticata', () => {
   })
 })
 
+test.describe('Reset password', () => {
+  test('flusso completo: richiesta → link email → nuova password → login', async ({ page, request }) => {
+    // Utente dedicato (seminato in global-setup): gli cambiamo davvero la
+    // password, quindi non può essere TEST_EMAIL (i test girano in parallelo).
+    const email = 'reset-flow@example.com'
+    const newPassword = 'NewPassword456!'
+
+    await page.goto('/forgot-password')
+    await page.fill('[name="email"]', email)
+    await page.getByRole('button', { name: 'Send recovery link' }).click()
+    await expect(page.getByRole('heading', { name: 'Email sent' })).toBeVisible()
+
+    // L'emulatore Auth non invia email: l'oobCode si recupera dalla sua REST API
+    const res = await request.get(
+      'http://127.0.0.1:9099/emulator/v1/projects/demo-myprompt/oobCodes',
+    )
+    const { oobCodes } = await res.json() as {
+      oobCodes: { email: string; requestType: string; oobCode: string }[]
+    }
+    const code = oobCodes
+      .filter(c => c.email === email && c.requestType === 'PASSWORD_RESET')
+      .pop()
+    expect(code).toBeTruthy()
+
+    await page.goto(`/auth/action?mode=resetPassword&oobCode=${code!.oobCode}`)
+    await page.fill('[name="password"]', newPassword)
+    await page.fill('[name="confirm"]', newPassword)
+    await page.getByRole('button', { name: 'Set new password' }).click()
+    await expect(page.getByRole('heading', { name: 'Password updated' })).toBeVisible()
+
+    // Login con la nuova password
+    await page.getByRole('button', { name: 'Back to sign in' }).click()
+    await expect(page).toHaveURL(/\/login/)
+    await page.fill('[name="email"]', email)
+    await page.fill('[name="password"]', newPassword)
+    await page.click('button[type="submit"]')
+    await expect(page).toHaveURL(/\/dashboard/)
+  })
+
+  test('oobCode invalido mostra la schermata link scaduto', async ({ page }) => {
+    await page.goto('/auth/action?mode=resetPassword&oobCode=codice-inventato')
+    await expect(page.getByRole('heading', { name: 'Link expired' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Request a new link' })).toBeVisible()
+  })
+
+  test('mode diverso da resetPassword reindirizza al login', async ({ page }) => {
+    await page.goto('/auth/action?mode=verifyEmail&oobCode=qualcosa')
+    await expect(page).toHaveURL(/\/login/)
+  })
+})
+
 test.describe('Registrazione', () => {
   test('errore se le password non coincidono', async ({ page }) => {
     await page.goto('/register')
