@@ -4,13 +4,13 @@
     <!-- Browser Extension -->
     <SettingsRow label="Browser extension" description="Paste prompts directly into ChatGPT, Claude, Gemini and others">
       <a
-        href="https://chromewebstore.google.com/detail/myprompt/TODO"
+        :href="extensionUrl"
         target="_blank"
         rel="noopener"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors cursor-pointer no-underline"
       >
         <ExternalLink :size="12" />
-        Install extension
+        Install for {{ browserName }}
       </a>
     </SettingsRow>
 
@@ -110,9 +110,11 @@ import { ref, computed } from 'vue'
 import { Eye, EyeOff, ExternalLink } from '@lucide/vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
 import { useUserProfile } from '@/composables/data/useUserProfile'
+import { useBrowserExtension } from '@/composables/settings/useBrowserExtension'
 import { AI_PROVIDERS } from '@/composables/useAiEdit'
 
 const { profile, saveAiProvider, clearAiProvider } = useUserProfile()
+const { extensionUrl, browserName } = useBrowserExtension()
 
 const selectedProviderId = ref(profile.value?.aiProvider?.id ?? '')
 const apiKeyInput = ref('')
