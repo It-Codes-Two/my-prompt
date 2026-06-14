@@ -9,6 +9,11 @@ try {
 
 export default defineConfig({
   testDir: './e2e',
+  // I test dell'estensione girano SOLO via `npm run test:e2e:extension`
+  // (playwright.extension.config.ts): richiedono Chrome headful con l'estensione
+  // caricata e una build in mode=test che punta agli emulatori. Eseguirli con
+  // questo config (web app) userebbe la dist di produzione → login fallito.
+  testIgnore: '**/extension/**',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
