@@ -3,7 +3,8 @@ const TRIGGER_ID = 'myprompt-trigger'
 const INPUT_SELECTORS = [
   '#prompt-textarea',                           // ChatGPT
   'div[contenteditable="true"].ProseMirror',    // Claude
-  'rich-textarea div[contenteditable="true"]',  // Gemini
+  'rich-textarea .ql-editor[contenteditable="true"]', // Gemini
+  '.ql-editor[contenteditable="true"]',               // Gemini (fallback)
   'textarea[placeholder]',                      // Perplexity
   'div[contenteditable="true"]',
   'textarea',
