@@ -7,7 +7,9 @@
     "dev": "vite --mode development",
     "build": "node_modules/.bin/vite build",
     "build:firefox": "BROWSER=firefox node_modules/.bin/vite build",
-    "zip:firefox": "BROWSER=firefox node_modules/.bin/vite build && cd dist && zip -r ../myprompt-firefox.zip ."
+    "zip:firefox": "BROWSER=firefox STORE=1 node_modules/.bin/vite build && cd dist && zip -r ../myprompt-firefox.zip .",
+    "zip:chrome": "STORE=1 node_modules/.bin/vite build && cd dist && zip -r ../myprompt-chrome.zip .",
+    "release": "node scripts/bump-version.mjs && npm run zip:chrome && npm run zip:firefox"
   },
   "dependencies": {
     "@lucide/vue": "^1.16.0",

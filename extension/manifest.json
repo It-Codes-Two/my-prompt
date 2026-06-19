@@ -2,9 +2,13 @@
   "manifest_version": 3,
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0av8o/DNYd3syWEtmhFpSI06t2jb7cWs8kySZpVkLdsnKMCXBTtHdTqXka1eE5NCVTkcIcZlBf7QCXGktO6XHvihlgx4nWSFCSnfk3MG20s6jo7aWUnwB1aCGxMcrDxJPKoldrj7y4LbgOMFPsgLlkW7oCwJMbSnAXYC4Bi5IQq0nz1mqDPBKvNQnbvgjph0+cOnHj3yTa5CHG21DYzM55sKHTBT082FJUDhVcGddlh8UIIqaR9x0Wa0dpauk26tlL9yc86YtOtrwBkdc9JigMW/FILHoZ9xOSwgYP9UKxKP3J+pcyKhS3qqyiLCvcc3nylrC0Bnls3ZUyoemAKIFQIDAQAB",
   "name": "MyPrompt",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Save and inject your prompts on any AI platform.",
-  "permissions": ["storage", "activeTab", "identity"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "identity"
+  ],
   "host_permissions": [
     "https://chatgpt.com/*",
     "https://claude.ai/*",
@@ -23,7 +27,9 @@
         "https://gemini.google.com/*",
         "https://www.perplexity.ai/*"
       ],
-      "js": ["src/content/index.ts"],
+      "js": [
+        "src/content/index.ts"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -44,7 +50,10 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["icons/icon16.png", "icons/icon32.png"],
+      "resources": [
+        "icons/icon16.png",
+        "icons/icon32.png"
+      ],
       "matches": [
         "https://chatgpt.com/*",
         "https://claude.ai/*",
@@ -58,7 +67,9 @@
       "id": "myprompt@myprompt.app",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"],
+        "required": [
+          "none"
+        ],
         "optional": []
       }
     }

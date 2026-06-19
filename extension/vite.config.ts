@@ -13,6 +13,11 @@ export default defineConfig(({ mode }) => ({
       disableAutoLaunch: true,
       skipManifestValidation: true,
       transformManifest(manifest) {
+        // Il campo `key` fissa l'ID solo per il dev locale (unpacked). Gli store lo
+        // rifiutano: STORE=1 (build per il pacchetto) lo rimuove.
+        if (process.env.STORE === '1') {
+          delete manifest.key
+        }
         if (manifest.permissions) {
           manifest.permissions = manifest.permissions.filter(p => p !== 'scripting')
         }
