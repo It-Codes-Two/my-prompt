@@ -53,3 +53,7 @@ test-results/
 
 # Graphify — file auto-generati, ricostruibili con `graphify update .`
 graphify-out/
+
+# Chiave privata per ID estensione stabile — segreto, mai in git
+extension/extension-key.pem
+extension-key.pem
