@@ -47,13 +47,23 @@ __screenshots__/
 *.pem
 *.crx
 
-# Playwright — report e artefatti generati dai test e2e
-playwright-report/
-test-results/
-
 # Graphify — file auto-generati, ricostruibili con `graphify update .`
 graphify-out/
 
 # Chiave privata per ID estensione stabile — segreto, mai in git
 extension/extension-key.pem
 extension-key.pem
+
+# Cloud Functions — output di build
+functions/lib/
+
+# Estensione — pacchetti generati per la distribuzione
+extension-chrome.zip
+extension-chrome-new.zip
+extension-source.zip
+extension/myprompt-chrome.zip
+extension/myprompt-firefox.zip
+extension/myprompt-source.zip
+
+# Firebase CLI — cache locale dei deploy
+.firebase/

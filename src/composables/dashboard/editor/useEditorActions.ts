@@ -1,4 +1,4 @@
-import { ref, type ComputedRef } from 'vue'
+import { ref } from 'vue'
 import { fillPromptTemplate } from '@/composables/data/usePromptVariables'
 import type { Prompt } from '@/types'
 import type { PromptEditorDeps, EditorForm } from './types'
@@ -10,13 +10,11 @@ interface EditorActionsInput {
   deps: PromptEditorDeps
   form: EditorForm
   variables: Pick<EditorVariables, 'editorVariableValues' | 'clearVariableValues'>
-  canCreatePrompt: ComputedRef<boolean>
 }
 
-export function useEditorActions({ deps, form, variables, canCreatePrompt }: EditorActionsInput) {
+export function useEditorActions({ deps, form, variables }: EditorActionsInput) {
   const saveSuccess = ref(false)
   const copySuccess = ref(false)
-  const showUpgradeModal = ref(false)
 
   let saveTimer: ReturnType<typeof setTimeout> | undefined
   let copyTimer: ReturnType<typeof setTimeout> | undefined
@@ -34,10 +32,6 @@ export function useEditorActions({ deps, form, variables, canCreatePrompt }: Edi
   }
 
   async function handleCreatePrompt() {
-    if (!canCreatePrompt.value) {
-      showUpgradeModal.value = true
-      return
-    }
     const id = await deps.createPrompt(deps.activeFolderId.value)
     form.resetForNewPrompt(deps.activeFolderId.value)
     variables.clearVariableValues()
@@ -97,7 +91,6 @@ export function useEditorActions({ deps, form, variables, canCreatePrompt }: Edi
   return {
     saveSuccess,
     copySuccess,
-    showUpgradeModal,
     handleCreatePrompt,
     saveCurrentPrompt,
     copyCurrentPrompt,

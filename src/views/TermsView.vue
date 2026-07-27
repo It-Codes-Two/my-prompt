@@ -87,7 +87,7 @@
     <h2>Contact</h2>
     <p>
       For questions about these terms:
-      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
+      <a :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>.
     </p>
   </LegalLayout>
 </template>
@@ -95,6 +95,7 @@
 <script setup lang="ts">
 import LegalLayout from '@/components/pages/LegalLayout.vue'
 import { useSeoHead } from '@/composables/seo/useSeoHead'
+import { SUPPORT_EMAIL } from '@/constants/contact'
 
 const LAST_UPDATED = 'June 3, 2026'
 

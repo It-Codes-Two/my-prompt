@@ -7,18 +7,16 @@ import { useEditorDeleteModal } from './editor/useEditorDeleteModal'
 import { useEditorActions } from './editor/useEditorActions'
 import { useEditorPublish } from './editor/useEditorPublish'
 import { useShareLink } from '@/composables/community/useShareLink'
-import { usePlan } from '@/composables/usePlan'
 
 export type { PromptEditorDeps } from './editor/types'
 
 export function usePromptEditorState(deps: PromptEditorDeps): DashboardEditorContext {
-  const { canCreatePrompt } = usePlan()
   const { resetForNewPrompt, ...formFields } = useEditorForm(deps.selectedPrompt)
   const form = { ...formFields, resetForNewPrompt }
   const variables = useEditorVariables(form.editorContent, deps.selectedPrompt)
   const tags = useEditorTags(form.editorTags)
   const deleteModal = useEditorDeleteModal(deps)
-  const actions = useEditorActions({ deps, form, variables, canCreatePrompt })
+  const actions = useEditorActions({ deps, form, variables })
   const publish = useEditorPublish({
     selectedPrompt: deps.selectedPrompt,
     form,

@@ -35,23 +35,12 @@
       </button>
     </SettingsRow>
 
-    <SettingsRow label="Support" description="Need help? Contact us at support@myprompt.dev">
+    <SettingsRow label="Support" :description="`Need help? Contact us at ${SUPPORT_EMAIL}`">
       <a
-        href="mailto:support@myprompt.dev"
+        :href="`mailto:${SUPPORT_EMAIL}`"
         class="px-3 py-1.5 text-[12px] rounded-sm border border-(--border) text-(--fg) hover:bg-(--hover) transition-colors cursor-pointer"
       >
         Contact
-      </a>
-    </SettingsRow>
-
-    <SettingsRow label="Support MyPrompt" description="If you find it useful, buy us a coffee ☕">
-      <a
-        href="https://paypal.me/PLACEHOLDER"
-        target="_blank"
-        rel="noopener"
-        class="px-3 py-1.5 text-[12px] rounded-sm border border-(--border) text-(--fg) hover:bg-(--hover) transition-colors cursor-pointer"
-      >
-        Donate
       </a>
     </SettingsRow>
 
@@ -74,6 +63,7 @@ import { useCurrentUser } from 'vuefire'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
 import { useAuth } from '@/composables/auth/useAuth'
 import { scheduleTourRestart } from '@/composables/ui/useTour'
+import { SUPPORT_EMAIL } from '@/constants/contact'
 
 defineEmits<{ 'delete-account': [] }>()
 

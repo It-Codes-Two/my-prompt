@@ -1,20 +1,9 @@
-import { getDocs, getDoc, query, where, addDoc, updateDoc, Timestamp, doc } from 'firebase/firestore'
-import { db, promptsRef, foldersRef, promptRef } from '../../firebase'
+import { getDocs, query, where, addDoc, updateDoc, Timestamp } from 'firebase/firestore'
+import { promptsRef, foldersRef, promptRef } from '../../firebase'
 import type { Folder, Prompt } from '@shared/types'
 
 export type FolderWithId = Folder & { id: string }
 export type PromptWithId = Prompt & { id: string }
-
-export async function getUserPlan(uid: string): Promise<'free' | 'pro'> {
-  const snap = await getDoc(doc(db, 'users', uid))
-  return (snap.data()?.plan as 'free' | 'pro') ?? 'free'
-}
-
-export async function getPromptsCount(uid: string): Promise<number> {
-  const q = query(promptsRef(), where('userId', '==', uid))
-  const snap = await getDocs(q)
-  return snap.size
-}
 
 export async function getFolders(uid: string): Promise<FolderWithId[]> {
   const q = query(foldersRef(), where('userId', '==', uid))

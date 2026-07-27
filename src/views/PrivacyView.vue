@@ -11,7 +11,7 @@
       The Service is operated as <strong>joint controllers</strong> by
       <strong>Alessio Allegrini</strong> and <strong>Tommaso Musetti</strong>, natural
       persons based in Italy. For any request regarding your data you can reach us at
-      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
+      <a :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>.
     </p>
 
     <h2>Data we collect</h2>
@@ -75,7 +75,7 @@
       As a data subject you have the right to access, rectify, erase, restrict or object
       to the processing of your data, as well as the right to data portability, under
       Articles 15-22 GDPR. You can exercise these rights by writing to
-      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>. You also have the
+      <a :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>. You also have the
       right to lodge a complaint with the Italian Data Protection Authority
       (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).
     </p>
@@ -119,7 +119,7 @@
     <h2>Contact</h2>
     <p>
       For any request regarding data processing:
-      <a href="mailto:support@myprompt.dev">support@myprompt.dev</a>.
+      <a :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>.
     </p>
   </LegalLayout>
 </template>
@@ -127,6 +127,7 @@
 <script setup lang="ts">
 import LegalLayout from '@/components/pages/LegalLayout.vue'
 import { useSeoHead } from '@/composables/seo/useSeoHead'
+import { SUPPORT_EMAIL } from '@/constants/contact'
 
 const LAST_UPDATED = 'June 3, 2026'
 

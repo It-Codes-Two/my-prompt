@@ -4,7 +4,6 @@
     <DashboardCommunityColumn v-if="isCommunityMode" />
     <DashboardMainColumn v-else />
     <DashboardFeedbackModal />
-    <DashboardUpgradeModal />
   </div>
 </template>
 
@@ -15,7 +14,6 @@ import DashboardSidebar from '@/components/pages/dashboard/sidebar/DashboardSide
 import DashboardMainColumn from '@/components/pages/dashboard/layout/DashboardMainColumn.vue'
 import DashboardCommunityColumn from '@/components/pages/dashboard/layout/DashboardCommunityColumn.vue'
 import DashboardFeedbackModal from '@/components/pages/dashboard/editor/DashboardFeedbackModal.vue'
-import DashboardUpgradeModal from '@/components/pages/dashboard/editor/DashboardUpgradeModal.vue'
 import { provideDashboard } from '@/composables/dashboard/useDashboardContext'
 import { provideCommunity } from '@/composables/community/useCommunityContext'
 import { useDashboardForkHandler } from '@/composables/dashboard/useDashboardForkHandler'

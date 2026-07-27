@@ -1,10 +1,8 @@
-// Canonical production origin della web app (sottodominio `app`).
-// Single source of truth SEO: canonical URL, sitemap, OpenGraph.
-//
-// NOTE: `functions/` non può importare fuori dal suo `rootDir: src`, quindi
-// tiene una copia sincronizzata in `functions/src/seo.ts`. Se cambi qui,
-// aggiorna anche lì.
-export const SITE_ORIGIN = 'https://app.myprompt.dev'
+// Canonical origin della web app, usato per canonical URL, sitemap, OpenGraph.
+// `functions/` non può importare fuori dal suo `rootDir: src`, quindi tiene
+// una copia sincronizzata in `functions/src/seo.ts` che legge SITE_ORIGIN
+// dal proprio env.
+export const SITE_ORIGIN = import.meta.env.VITE_SITE_ORIGIN || 'http://localhost:5173'
 
 /** Costruisce un URL assoluto canonico da un path applicativo. */
 export function canonicalUrl(path: string): string {

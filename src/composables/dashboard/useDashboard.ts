@@ -7,7 +7,6 @@ import { useDashboardSelection } from './useDashboardSelection'
 import { usePromptEditorState } from './usePromptEditorState'
 import { useFolderManager } from './useFolderManager'
 import { useDashboardLayout } from './useDashboardLayout'
-import { usePlan } from '@/composables/usePlan'
 import type { DashboardContext } from './types'
 
 export type { DashboardContext, DashboardFilter } from './types'
@@ -17,7 +16,6 @@ export function useDashboard(): DashboardContext {
   const { prompts, promptsPending, createPrompt, updatePrompt, deletePrompt, touchPrompt } = usePrompts()
   const { folders, createFolder, deleteFolder } = useFolders()
 
-  const { canCreateFolder } = usePlan()
   const user = useDashboardUser(userRef)
 
   const selection = useDashboardSelection(prompts, touchPrompt)
@@ -45,7 +43,6 @@ export function useDashboard(): DashboardContext {
     setFolderFilter: filters.setFolderFilter,
     clearSelection: selection.clearSelection,
     activeFolderId: filters.activeFolderId,
-    canCreateFolder,
   })
 
   const layout = useDashboardLayout()

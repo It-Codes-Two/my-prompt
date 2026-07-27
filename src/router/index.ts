@@ -120,7 +120,7 @@ const router = createRouter({
       meta: { guestOnly: true },
     },
     // Handler dei link nelle email Firebase (reset password). L'action URL del
-    // template email in Console va puntato a https://app.myprompt.dev/auth/action.
+    // template email in Console va puntato a <SITE_ORIGIN>/auth/action.
     // Niente guestOnly: anche un utente loggato può arrivarci dal link email.
     {
       path: '/auth/action',

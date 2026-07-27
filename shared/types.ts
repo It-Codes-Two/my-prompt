@@ -8,8 +8,6 @@ export interface User {
   lastLogin: Timestamp
   preferences: Record<string, unknown>
   aiProvider?: { id: string; apiKey: string }
-  plan?: 'free' | 'pro'
-  stripeCustomerId?: string
   bio?: string
   website?: string
   publicProfile?: boolean

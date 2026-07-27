@@ -46,27 +46,6 @@
     <p v-if="saving" class="px-3.5 py-2.5 text-[12px] text-ext-muted text-center">
       Saving...
     </p>
-
-    <!-- Upgrade overlay -->
-    <div
-      v-if="showUpgrade"
-      class="absolute inset-0 bg-(--bg)/90 backdrop-blur-sm flex items-center justify-center p-4"
-    >
-      <div class="bg-ext-surface border border-ext rounded-ext-sm p-4 flex flex-col gap-3">
-        <div>
-          <p class="text-[13px] font-semibold text-ext-fg">Pro plan</p>
-          <p class="text-[11px] text-ext-muted mt-1 leading-relaxed">
-            Unlimited prompts and folders. Coming soon.
-          </p>
-        </div>
-        <button
-          @click="showUpgrade = false"
-          class="bg-transparent border border-ext rounded-ext-sm py-2 text-[12px] text-ext-fg hover:bg-ext-hover transition-colors"
-        >
-          OK
-        </button>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -87,7 +66,6 @@ const folders = ref<FolderWithId[]>([])
 const loading = ref(true)
 const saving = ref(false)
 const error = ref('')
-const showUpgrade = ref(false)
 
 onMounted(async () => {
   const uid = currentUser.value?.uid
