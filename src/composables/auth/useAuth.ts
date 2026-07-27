@@ -7,11 +7,9 @@ import {
   sendPasswordResetEmail,
   verifyPasswordResetCode,
   confirmPasswordReset,
-  signInWithPopup,
-  GoogleAuthProvider,
   type AuthError,
 } from 'firebase/auth'
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '@/config/firebase'
 
 export function useAuth() {
@@ -44,7 +42,6 @@ export function useAuth() {
         createdAt: serverTimestamp(),
         lastLogin: serverTimestamp(),
         preferences: {},
-        plan: 'free',
       })
     } catch (err) {
       error.value = mapAuthError((err as AuthError).code)
@@ -93,41 +90,13 @@ export function useAuth() {
     }
   }
 
-  async function loginWithGoogle() {
-    loading.value = true
-    error.value = null
-    try {
-      const { user } = await signInWithPopup(auth, new GoogleAuthProvider())
-      const userDocRef = doc(db, 'users', user.uid)
-      const userDoc = await getDoc(userDocRef)
-      if (!userDoc.exists()) {
-        await setDoc(userDocRef, {
-          displayName: user.displayName ?? '',
-          email: user.email ?? '',
-          photoURL: user.photoURL ?? null,
-          createdAt: serverTimestamp(),
-          lastLogin: serverTimestamp(),
-          preferences: {},
-          plan: 'free',
-        })
-      } else {
-        await setDoc(userDocRef, { lastLogin: serverTimestamp() }, { merge: true })
-      }
-    } catch (err) {
-      const code = (err as AuthError).code
-      if (code !== 'auth/popup-closed-by-user') error.value = mapAuthError(code)
-    } finally {
-      loading.value = false
-    }
-  }
-
   async function logout() {
     await signOut(auth)
     localStorage.removeItem('mp-theme')
     localStorage.removeItem('mp-accent')
   }
 
-  return { login, register, loginWithGoogle, sendPasswordReset, verifyResetCode, confirmPasswordResetWith, logout, loading, error }
+  return { login, register, sendPasswordReset, verifyResetCode, confirmPasswordResetWith, logout, loading, error }
 }
 
 function mapAuthError(code: string): string {

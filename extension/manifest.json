@@ -1,13 +1,11 @@
 {
   "manifest_version": 3,
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0av8o/DNYd3syWEtmhFpSI06t2jb7cWs8kySZpVkLdsnKMCXBTtHdTqXka1eE5NCVTkcIcZlBf7QCXGktO6XHvihlgx4nWSFCSnfk3MG20s6jo7aWUnwB1aCGxMcrDxJPKoldrj7y4LbgOMFPsgLlkW7oCwJMbSnAXYC4Bi5IQq0nz1mqDPBKvNQnbvgjph0+cOnHj3yTa5CHG21DYzM55sKHTBT082FJUDhVcGddlh8UIIqaR9x0Wa0dpauk26tlL9yc86YtOtrwBkdc9JigMW/FILHoZ9xOSwgYP9UKxKP3J+pcyKhS3qqyiLCvcc3nylrC0Bnls3ZUyoemAKIFQIDAQAB",
   "name": "MyPrompt",
   "version": "1.1.1",
   "description": "Save and inject your prompts on any AI platform.",
   "permissions": [
     "storage",
-    "activeTab",
-    "identity"
+    "activeTab"
   ],
   "host_permissions": [
     "https://chatgpt.com/*",

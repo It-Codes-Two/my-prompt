@@ -32,15 +32,6 @@
       >
         {{ loading ? 'Signing in...' : 'Sign in' }}
       </button>
-
-      <button
-        type="button"
-        @click="handleGoogle"
-        :disabled="loading"
-        class="w-full bg-ext-surface text-ext-fg border border-ext rounded-ext-sm py-2.5 text-[13px] font-medium transition-opacity disabled:opacity-50"
-      >
-        Continue with Google
-      </button>
     </form>
   </div>
 </template>
@@ -48,7 +39,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { login } from '../composables/useExtensionAuth'
-import { loginWithGoogle } from '../composables/googleSignIn'
 import { usePopupNavigation } from '../composables/usePopupNavigation'
 import { getTextFromActiveTab } from '../composables/useContentScript'
 
@@ -79,20 +69,6 @@ async function handleLogin() {
     } else {
       error.value = 'Sign-in error. Please try again'
     }
-  } finally {
-    loading.value = false
-  }
-}
-
-async function handleGoogle() {
-  loading.value = true
-  error.value = ''
-  try {
-    await loginWithGoogle()
-    await goHome()
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err)
-    error.value = msg.includes('cancelled') ? '' : 'Google sign-in failed. Please try again'
   } finally {
     loading.value = false
   }
