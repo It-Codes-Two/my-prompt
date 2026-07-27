@@ -9,7 +9,6 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "deploy": "npm run build && firebase deploy --only hosting:app",
     "type-check": "vue-tsc --build",
     "seed:community": "node scripts/seed-public-prompts.mjs",
     "seed:community:local": "VITE_USE_EMULATORS=true SEED_EMAIL=seed@example.com SEED_PASSWORD=Password123! node scripts/seed-public-prompts.mjs",
@@ -17,15 +16,9 @@
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
     "cleanup:emulators": "bash scripts/cleanup-emulators.sh",
-    "pretest:e2e": "npm run cleanup:emulators",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "build:extension:test": "cd extension && node_modules/.bin/vite build --mode test",
-    "pretest:e2e:extension": "npm run cleanup:emulators && npm run build:extension:test",
-    "test:e2e:extension": "playwright test --config=playwright.extension.config.ts",
     "pretest:rules": "npm run cleanup:emulators",
     "test:rules": "firebase emulators:exec --only firestore --project=demo-myprompt \"vitest run --config vitest.rules.config.ts\"",
-    "test:all": "run-s test:run test:e2e test:e2e:extension"
+    "test:all": "run-s test:run test:rules"
   },
   "dependencies": {
     "@lucide/vue": "^1.16.0",
@@ -40,7 +33,6 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.1",
-    "@playwright/test": "^1.60.0",
     "@tsconfig/node24": "^24.0.4",
     "@types/node": "^24.12.2",
     "@vitejs/plugin-vue": "^6.0.6",

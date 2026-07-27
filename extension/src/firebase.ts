@@ -19,10 +19,9 @@ export const auth = getAuth(firebaseApp)
 
 export const db = getFirestore(firebaseApp)
 
-// In build di test (mode=test → .env.test) ci si connette al Firebase Local
-// Emulator Suite invece che a produzione, così gli e2e dell'estensione girano
-// contro l'emulatore seminato da Playwright (vedi playwright.extension.config.ts).
-// I build normali NON hanno il flag → usano sempre il Firebase reale.
+// Con VITE_USE_EMULATORS=true (vedi extension/.env) ci si connette al Firebase
+// Local Emulator Suite invece che a produzione. I build normali NON hanno il
+// flag → usano sempre il Firebase reale.
 if (import.meta.env.VITE_USE_EMULATORS === 'true') {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
   connectFirestoreEmulator(db, '127.0.0.1', 8081)

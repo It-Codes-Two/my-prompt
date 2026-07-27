@@ -5,10 +5,7 @@
     "vite.config.*",
     "vitest.config.*",
     "cypress.config.*",
-    "playwright.config.*",
-    "playwright.extension.config.*",
-    "eslint.config.*",
-    "e2e/**/*.ts"
+    "eslint.config.*"
   ],
   "compilerOptions": {
     // Most tools use transpilation instead of Node.js's native type-stripping.
@@ -19,9 +16,7 @@
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
     "types": ["node"],
 
-    // e2e/ contiene callback eseguite NEL browser (page.evaluate / waitForFunction)
-    // che usano `document`, `HTMLElement`, ecc. → serve la lib DOM oltre a ESNext.
-    "lib": ["ESNext", "DOM"],
+    "lib": ["ESNext"],
 
     // Disable emitting output during `vue-tsc --build`, which is used for type-checking only.
     "noEmit": true,
