@@ -15,16 +15,6 @@
       </button>
     </SettingsRow>
 
-    <SettingsRow label="Export data" description="Download prompts and settings as JSON">
-      <button
-        type="button"
-        disabled
-        class="px-3 py-1.5 text-[12px] rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--muted)] cursor-not-allowed"
-      >
-        Coming soon
-      </button>
-    </SettingsRow>
-
     <SettingsRow label="Guided tour" description="Replay the intro tour of the app">
       <button
         type="button"
