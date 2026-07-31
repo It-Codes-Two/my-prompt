@@ -77,10 +77,6 @@ npm run test:all  # both
 
 Run the tests above before opening a PR — they gate CI. Responses may be slow since the project isn't in active development, but PRs and issues are welcome.
 
-## Support
-
-If you find MyPrompt useful, you can [buy us a coffee ☕](https://www.paypal.com/paypalme/myprompt).
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
