@@ -65,3 +65,18 @@ TypeScript types and utilities shared between the web app and the extension.
 - `shared/utils/promptVariables.ts` — `extractVariables`, `fillPromptTemplate`, etc.
 
 Imported via the `@shared` alias in both projects.
+
+---
+
+## Contesto privato (fuori dal repo)
+
+Questo repo è pubblico: lo stato del progetto e le note che non riguardano il codice
+non stanno qui. Prima di riprendere il lavoro leggere:
+
+- `~/.dsh/memory/project-my-prompt-opensource.md` — stato del passaggio a open source,
+  organizzazione GitHub, cosa resta aperto (l'add-on Firefox su AMO)
+- `~/.dsh/memory/feedback-no-co-authored-by.md` — vale anche qui: niente trailer
+  `Co-Authored-By` nei commit
+
+`.claude/skills/` è una cartella di documenti di riferimento del progetto
+(`conventions.md`, `db.md`): i file restano dove sono, si leggono quando servono.
